@@ -29,16 +29,16 @@
   };
 
   const CATEGORY_LABELS = {
-    1: "Product Portal",
+    1: "Docs-as-Code",
     2: "API Documentation",
     3: "Structured Authoring",
     4: "Manual Overhaul",
     5: "Visual Diagrams",
-    6: "Release Engineering",
+    6: "Release Notes",
     7: "Governance & SOP",
     8: "Docs Automation",
-    9: "AI Content Audit",
-    10: "UX Writing"
+    9: "Editorial & RAG Audit",
+    10: "UX Microcopy"
   };
 
   const PROJECT_MOTIFS = {

@@ -1,167 +1,17 @@
 [
   {
-    "id": 1,
-    "folder": "01-docs-as-code-portal",
-    "title": "Syncthing Docs-as-Code Product Portal",
+    "id": 4,
+    "folder": "04-before-after-manual-overhaul",
+    "title": "Hardware Datasheet Overhaul (DS18B20 Before & After)",
     "wave": 1,
     "tracks": [
-      "software",
       "enterprise",
       "freelance"
     ],
     "featured": true,
     "status": "Published",
-    "summary": "Multi-device workstation operators and headless Linux administrators need structured, verified guidance across architecture, configuration, and recovery workflows. This project delivers a nine-page Diátaxis MkDocs Material portal with two original SVG diagrams, automated link/anchor validation, and a GitHub Actions Pages pipeline.",
-    "cardSummary": "Nine-page Diátaxis MkDocs Material portal with two original SVG diagrams, automated link validation, and GitHub Actions CI.",
-    "tools": [
-      "MkDocs Material",
-      "Diátaxis",
-      "SVG",
-      "Markdown",
-      "Python QA",
-      "GitHub Actions"
-    ],
-    "metric": "9 Diátaxis pages · 2 SVGs · 542 links verified",
-    "formats": [
-      "HTML Portal",
-      "2× SVG"
-    ],
-    "thumbnail": "./assets/thumbnails/01-docs-as-code-portal.png",
-    "thumbnailAlt": "Preview of the Syncthing Operations and Administration MkDocs Material portal showing the System Architecture Overview and Diátaxis navigation table",
-    "liveUrl": "./deliverables/01-docs-as-code-portal/index.html",
-    "sourceUrl": "../01-docs-as-code-portal/",
-    "extraLinks": [
-      {
-        "label": "Open Static Portal (HTML)",
-        "url": "./deliverables/01-docs-as-code-portal/index.html"
-      },
-      {
-        "label": "Architecture SVG",
-        "url": "./deliverables/01-docs-as-code-portal/assets/images/syncthing-architecture.svg"
-      },
-      {
-        "label": "Sync Flow SVG",
-        "url": "./deliverables/01-docs-as-code-portal/assets/images/syncthing-sync-flow.svg"
-      }
-    ],
-    "caseStudy": {
-      "projectGoalAndAudience": "Desktop workstation operators and Linux server administrators synchronizing folders across laptops, NAS hosts, and firewalled servers needed structured guidance separating protocol concepts, first-run pairing, and operational recovery.",
-      "scopeAndOwnership": "Planned and authored a complete product documentation portal from scratch: a persona-driven documentation plan, a one-page style guide with reusable task and reference templates, nine Diátaxis topics, and two original vector architecture diagrams.",
-      "toolsAndWorkflow": "Published with MkDocs Material and GitHub Actions; verified every CLI flag, configuration key, port number, and UI label against upstream Syncthing documentation alongside automated link, anchor, and SVG accessibility checks across 542 targets.",
-      "keyEditorialDecisions": "Mapped all nine topics cleanly across Diátaxis—separating Block Exchange Protocol concepts and a two-device quickstart from four task how-to guides and three reference/troubleshooting tables—and paired high-contrast SVGs with accessible companion tables.",
-      "deliverableLinks": "Static HTML Portal · System Architecture SVG · Block Sync Flow SVG"
-    }
-  },
-  {
-    "id": 2,
-    "folder": "02-rest-api-reference",
-    "title": "Open-Meteo OpenAPI 3.0 REST Reference & Quickstart",
-    "wave": 1,
-    "tracks": [
-      "software"
-    ],
-    "featured": true,
-    "status": "Published",
-    "summary": "Backend and frontend developers integrating Open-Meteo weather forecasts encounter undocumented edge cases around grid snapping, unit labels, and batch response shapes. This project delivers a live-tested OpenAPI 3.0.3 YAML specification, ten schema-validated JSON payloads, executable curl and Python examples, and a static Redoc portal.",
-    "cardSummary": "Live-tested OpenAPI 3.0.3 spec, ten schema-validated payloads, executable curl/Python examples, and a static Redoc portal.",
-    "tools": [
-      "OpenAPI 3.0.3",
-      "Redoc",
-      "Redocly CLI",
-      "Python requests",
-      "JSON Schema",
-      "curl"
-    ],
-    "metric": "OpenAPI 3.0.3 · 10 live payloads · Redoc",
-    "formats": [
-      "Redoc HTML",
-      "YAML Spec"
-    ],
-    "thumbnail": "./assets/thumbnails/02-rest-api-reference.png",
-    "thumbnailAlt": "Preview of the Open-Meteo REST API developer quickstart and interactive OpenAPI 3.0.3 Redoc portal",
-    "liveUrl": "./deliverables/02-rest-api-reference/index.html",
-    "sourceUrl": "../02-rest-api-reference/",
-    "extraLinks": [
-      {
-        "label": "Developer Quickstart (HTML)",
-        "url": "./deliverables/02-rest-api-reference/index.html"
-      },
-      {
-        "label": "Interactive Redoc API Reference",
-        "url": "./deliverables/02-rest-api-reference/api-reference.html"
-      },
-      {
-        "label": "OpenAPI 3.0.3 YAML Spec",
-        "url": "./deliverables/02-rest-api-reference/openapi.yaml"
-      }
-    ],
-    "caseStudy": {
-      "projectGoalAndAudience": "Backend and frontend developers integrating Open-Meteo weather forecasts over HTTPS needed a contract-verified REST reference and quickstart free of undocumented payload surprises.",
-      "scopeAndOwnership": "Probed live forecast endpoints, hand-authored an OpenAPI 3.0.3 YAML specification, captured ten real forecast and HTTP error payloads, wrote runnable curl and Python examples, and published an HTML Quickstart paired with an interactive Redoc reference.",
-      "toolsAndWorkflow": "Tested live HTTPS endpoints with curl and Python requests, linted the OpenAPI 3.0.3 contract with Redocly CLI, and validated all ten captured JSON responses against the specification schemas.",
-      "keyEditorialDecisions": "Surfaced empirically observed behaviors that commonly break client parsers—grid-cell coordinate snapping, \"mp/h\" unit strings when wind_speed_unit=mph, integer epoch timestamps under timeformat=unixtime, top-level arrays on batch queries, and exact HTTP 400/404 error envelopes.",
-      "deliverableLinks": "Developer Quickstart (HTML) · Interactive Redoc Reference · OpenAPI 3.0.3 YAML Spec"
-    }
-  },
-  {
-    "id": 3,
-    "folder": "03-dita-xml-manual",
-    "title": "Raspberry Pi Headless Server DITA 1.3 XML Manual",
-    "wave": 1,
-    "tracks": [
-      "enterprise"
-    ],
-    "featured": true,
-    "status": "Published",
-    "summary": "Enterprise documentation teams managing multi-channel output face costly copy drift when warnings and product variables are duplicated across topics. This project compiles nine strict OASIS DITA 1.3 topics with keyref variables, conref safety warnings, and a reltable into both an HTML5 portal and a bookmarked PDF via DITA-OT 4.4.2.",
-    "cardSummary": "Nine strict OASIS DITA 1.3 topics with keyref variables and conref warnings compiled to HTML5 and bookmarked PDF via DITA-OT.",
-    "tools": [
-      "DITA 1.3 XML",
-      "DITA-OT 4.4.2",
-      "conref / keyref",
-      "Apache FOP PDF",
-      "HTML5",
-      "Java 25"
-    ],
-    "metric": "9 DITA topics · conref & keyref · 11-pp. PDF",
-    "formats": [
-      "HTML5",
-      "Bookmarked PDF"
-    ],
-    "thumbnail": "./assets/thumbnails/03-dita-xml-manual.png",
-    "thumbnailAlt": "Preview of the compiled DITA 1.3 HTML5 Raspberry Pi headless server manual",
-    "liveUrl": "./deliverables/03-dita-xml-manual/html5/index.html",
-    "sourceUrl": "../03-dita-xml-manual/",
-    "extraLinks": [
-      {
-        "label": "Compiled HTML5 Manual",
-        "url": "./deliverables/03-dita-xml-manual/html5/index.html"
-      },
-      {
-        "label": "Bookmarked PDF Manual",
-        "url": "./deliverables/03-dita-xml-manual/pdf/manual.pdf"
-      }
-    ],
-    "caseStudy": {
-      "projectGoalAndAudience": "Linux system administrators provisioning headless Raspberry Pi 4 and 5 servers needed a modular, single-sourced manual demonstrating strict structured authoring and multi-channel publishing without copy drift.",
-      "scopeAndOwnership": "Authored nine strict OASIS DITA 1.3 topics (three Concept, four Task, two Reference), a root ditamap with relationship tables, a key-definitions map for product variables, and a centralized safety warnings warehouse reused via conref.",
-      "toolsAndWorkflow": "Validated all XML against OASIS DITA 1.3 DTDs in strict processing mode using DITA Open Toolkit 4.4.2 and published both a styled HTML5 portal and an 11-page bookmarked PDF via Apache FOP from the same XML source.",
-      "keyEditorialDecisions": "Enforced strict Concept/Task/Reference separation, centralized recurring SSH lockout, firewall, overwrite, and power-loss warnings in a single warehouse topic, and isolated Debian 12 Bookworm configuration paths inside keyref variables.",
-      "deliverableLinks": "Compiled HTML5 Manual · Bookmarked PDF Manual"
-    }
-  },
-  {
-    "id": 4,
-    "folder": "04-before-after-manual-overhaul",
-    "title": "DS18B20 Legacy Datasheet Overhaul (Before & After)",
-    "wave": 2,
-    "tracks": [
-      "freelance"
-    ],
-    "featured": false,
-    "status": "Published",
-    "summary": "The legacy 22-page Maxim DS18B20 datasheet lacks PDF bookmarks, mixes column layouts, buries seven electrical traps in footnotes, and contains four text errata. This overhaul rebuilds all specifications verbatim into a 16-page bookmarked PDF, an editable Word handbook, and a 2-page annotated visual comparison showcase.",
-    "cardSummary": "Rebuilt a dense 22-page Maxim datasheet verbatim into a 16-page bookmarked PDF, editable Word handbook, and 2-page comparison.",
+    "summary": "The legacy 22-page Maxim DS18B20 datasheet lacks PDF bookmarks, mixes column layouts, buries seven electrical traps in footnotes, and contains four text errata. This overhaul rebuilds every specification verbatim into a 16-page bookmarked PDF, an editable Word handbook, and a 2-page visual comparison.",
+    "cardSummary": "Rebuilt a dense 22-page hardware datasheet verbatim into a 16-page bookmarked PDF, editable Word handbook, and 2-page visual redline.",
     "tools": [
       "python-docx",
       "Print CSS",
@@ -202,17 +52,218 @@
       }
     ],
     "caseStudy": {
-      "projectGoalAndAudience": "Hardware and firmware engineers designing 1-Wire sensing circuits struggled with a 22-page legacy Maxim DS18B20 datasheet that lacked PDF bookmarks, mixed column grids, buried seven operational traps in footnotes, and contained four text errata.",
-      "scopeAndOwnership": "Audited every electrical and timing specification verbatim, reorganized the manual into eight structured chapters across matching 16-page bookmarked PDF and editable Word handbooks, and created a 2-page annotated Before/After visual redline.",
-      "toolsAndWorkflow": "Produced single-sourced Word (.docx) and print-CSS PDF editions with hierarchical bookmarks, repeating table headers, and automated pagination checks confirming zero clipped tables or orphan headings.",
-      "keyEditorialDecisions": "Elevated seven buried electrical pitfalls into color-coded warning callouts, consolidated fragmented pinouts and hex command descriptions into scannable reference tables, preserved all ratings verbatim, and corrected four legacy errata.",
+      "projectGoalAndAudience": "Hardware and firmware engineers designing 1-Wire circuits rely on the Maxim DS18B20 datasheet, but the 22-page legacy PDF lacks bookmarks, mixes column layouts, buries seven electrical traps in footnotes, and contains four text errata.",
+      "scopeAndOwnership": "Audited every electrical, register, and timing specification verbatim, reorganized the manual into eight structured chapters across matching 16-page PDF and Word editions, and built a 2-page annotated Before/After redline.",
+      "toolsAndWorkflow": "Generated synchronized editable Word (.docx) and print-CSS PDF handbooks with hierarchical bookmarks, repeating table headers, and automated layout checks verifying zero clipped tables or orphan headings.",
+      "keyEditorialDecisions": "Elevated seven buried electrical pitfalls into color-coded warning callouts, consolidated fragmented pinouts and hex commands into scannable reference tables, preserved all ratings verbatim, and logged four legacy errata fixes.",
       "deliverableLinks": "2-Page Visual Comparison (HTML & PDF) · Rebuilt 16-Page Handbook (PDF & Word) · Legacy Source Datasheet"
+    }
+  },
+  {
+    "id": 2,
+    "folder": "02-rest-api-reference",
+    "title": "REST API Reference & Developer Quickstart (Open-Meteo)",
+    "wave": 1,
+    "tracks": [
+      "software"
+    ],
+    "featured": true,
+    "status": "Published",
+    "summary": "Developers integrating Open-Meteo weather forecasts encounter undocumented edge cases around grid snapping, unit labels, and batch response shapes. This project delivers a live-tested OpenAPI 3.0.3 YAML specification, ten schema-validated JSON payloads, executable curl and Python examples, and a static Redoc portal.",
+    "cardSummary": "Live-tested OpenAPI 3.0.3 spec, ten schema-validated payloads, runnable curl/Python examples, and a static Redoc portal.",
+    "tools": [
+      "OpenAPI 3.0.3",
+      "Redoc",
+      "Redocly CLI",
+      "Python requests",
+      "JSON Schema",
+      "curl"
+    ],
+    "metric": "OpenAPI 3.0.3 · 10 live payloads · Redoc",
+    "formats": [
+      "Redoc HTML",
+      "YAML Spec"
+    ],
+    "thumbnail": "./assets/thumbnails/02-rest-api-reference.png",
+    "thumbnailAlt": "Preview of the Open-Meteo REST API developer quickstart and interactive OpenAPI 3.0.3 Redoc portal",
+    "liveUrl": "./deliverables/02-rest-api-reference/index.html",
+    "sourceUrl": "../02-rest-api-reference/",
+    "extraLinks": [
+      {
+        "label": "Developer Quickstart (HTML)",
+        "url": "./deliverables/02-rest-api-reference/index.html"
+      },
+      {
+        "label": "Interactive Redoc API Reference",
+        "url": "./deliverables/02-rest-api-reference/api-reference.html"
+      },
+      {
+        "label": "OpenAPI 3.0.3 YAML Spec",
+        "url": "./deliverables/02-rest-api-reference/openapi.yaml"
+      }
+    ],
+    "caseStudy": {
+      "projectGoalAndAudience": "Backend and frontend developers integrating Open-Meteo over HTTPS frequently hit undocumented edge cases such as coordinate grid snapping and batch array responses. This reference documents the live contract clearly.",
+      "scopeAndOwnership": "Probed live forecast endpoints, wrote an OpenAPI 3.0.3 YAML spec by hand, captured ten real forecast and HTTP error payloads, tested runnable curl and Python snippets, and published a Quickstart paired with an interactive Redoc portal.",
+      "toolsAndWorkflow": "Tested live HTTPS endpoints with curl and Python requests, linted the OpenAPI 3.0.3 specification with Redocly CLI, and validated all ten captured JSON responses against the schema.",
+      "keyEditorialDecisions": "Documented empirically observed behaviors that break client parsers: grid-cell coordinate snapping, \"mp/h\" unit strings under wind_speed_unit=mph, integer epoch timestamps under timeformat=unixtime, top-level JSON arrays on batch queries, and exact HTTP 400/404 error envelopes.",
+      "deliverableLinks": "Developer Quickstart (HTML) · Interactive Redoc Reference · OpenAPI 3.0.3 YAML Spec"
+    }
+  },
+  {
+    "id": 3,
+    "folder": "03-dita-xml-manual",
+    "title": "Single-Sourced DITA 1.3 XML Manual (Raspberry Pi Server)",
+    "wave": 1,
+    "tracks": [
+      "enterprise"
+    ],
+    "featured": true,
+    "status": "Published",
+    "summary": "Multi-channel technical manuals drift quickly when safety warnings and product variables are duplicated across files. This project compiles nine strict OASIS DITA 1.3 topics with keyref variables, conref safety warnings, and a reltable into both an HTML5 portal and a bookmarked PDF via DITA-OT 4.4.2.",
+    "cardSummary": "Nine strict OASIS DITA 1.3 topics with keyref variables and conref warnings compiled to HTML5 and bookmarked PDF via DITA-OT.",
+    "tools": [
+      "DITA 1.3 XML",
+      "DITA-OT 4.4.2",
+      "conref / keyref",
+      "Apache FOP PDF",
+      "HTML5",
+      "Java 25"
+    ],
+    "metric": "9 DITA topics · conref & keyref · 11-pp. PDF",
+    "formats": [
+      "HTML5",
+      "Bookmarked PDF"
+    ],
+    "thumbnail": "./assets/thumbnails/03-dita-xml-manual.png",
+    "thumbnailAlt": "Preview of the compiled DITA 1.3 HTML5 Raspberry Pi headless server manual",
+    "liveUrl": "./deliverables/03-dita-xml-manual/html5/index.html",
+    "sourceUrl": "../03-dita-xml-manual/",
+    "extraLinks": [
+      {
+        "label": "Compiled HTML5 Manual",
+        "url": "./deliverables/03-dita-xml-manual/html5/index.html"
+      },
+      {
+        "label": "Bookmarked PDF Manual",
+        "url": "./deliverables/03-dita-xml-manual/pdf/manual.pdf"
+      }
+    ],
+    "caseStudy": {
+      "projectGoalAndAudience": "Built for Linux administrators setting up headless Raspberry Pi 4 and 5 servers, demonstrating modular single-sourcing and multi-channel XML publishing without copy drift.",
+      "scopeAndOwnership": "Authored nine strict OASIS DITA 1.3 topics (three Concept, four Task, two Reference), a root ditamap with relationship tables, a key-definitions map for product variables, and a centralized warnings warehouse reused via conref.",
+      "toolsAndWorkflow": "Validated all XML against OASIS DITA 1.3 DTDs in strict mode with DITA Open Toolkit 4.4.2, compiling both a styled HTML5 portal and an 11-page bookmarked PDF via Apache FOP from one source.",
+      "keyEditorialDecisions": "Enforced strict Concept/Task/Reference separation, centralized recurring SSH lockout, firewall, overwrite, and power-loss warnings in one warehouse topic, and isolated Debian 12 Bookworm paths in keyref variables.",
+      "deliverableLinks": "Compiled HTML5 Manual · Bookmarked PDF Manual"
+    }
+  },
+  {
+    "id": 8,
+    "folder": "08-doc-automation-utility",
+    "title": "doccheck — Python Documentation Linter & CLI Guide",
+    "wave": 2,
+    "tracks": [
+      "software"
+    ],
+    "featured": false,
+    "status": "Published",
+    "summary": "Manual reviews across growing Markdown and DITA repositories miss broken relative links, skipped heading levels, and tedious table formatting errors. This project delivers a zero-dependency Python CLI utility (doccheck) verified by nineteen pytest tests and live portal scans, paired with a complete CLI reference guide.",
+    "cardSummary": "Zero-dependency Python CLI checking Markdown/DITA links and headings, converting CSV to tables, and documented with a full CLI guide.",
+    "tools": [
+      "Python 3",
+      "argparse",
+      "pytest",
+      "DITA CALS XML",
+      "CLI Reference"
+    ],
+    "metric": "Zero-dep Python CLI · 19 pytest tests · DITA CALS",
+    "formats": [
+      "HTML CLI Guide",
+      "Python CLI"
+    ],
+    "thumbnail": "./assets/thumbnails/08-doc-automation-utility.png",
+    "thumbnailAlt": "Preview of the doccheck Python CLI reference documentation covering scan flags, exit codes, and CSV-to-table conversion",
+    "liveUrl": "./deliverables/08-doc-automation-utility/index.html",
+    "sourceUrl": "../08-doc-automation-utility/",
+    "extraLinks": [
+      {
+        "label": "CLI Reference & Verified Output (HTML)",
+        "url": "./deliverables/08-doc-automation-utility/index.html"
+      },
+      {
+        "label": "Sample CSV Fixture",
+        "url": "./deliverables/08-doc-automation-utility/samples/tables/cli-exit-codes.csv"
+      },
+      {
+        "label": "Package Manifest (pyproject.toml)",
+        "url": "./deliverables/08-doc-automation-utility/pyproject.toml"
+      }
+    ],
+    "caseStudy": {
+      "projectGoalAndAudience": "Large Markdown and DITA documentation repos accumulate broken relative links, skipped headings, and hand-edited tables. doccheck automates those checks in CI and converts CSV files directly into Markdown or DITA CALS tables.",
+      "scopeAndOwnership": "Built the zero-dependency Python CLI utility, nineteen pytest unit and integration tests, sample Markdown/DITA/CSV fixtures, and a full CLI reference guide covering installation, flags, rule IDs, exit codes, and verified terminal output.",
+      "toolsAndWorkflow": "Implemented with Python 3.10+ standard library modules (argparse, csv, urllib, xml.parsers.expat), tested every CLI flag and error message against live runs, and verified HTTP HEAD-to-GET link checking with pytest.",
+      "keyEditorialDecisions": "Excluded fenced and inline code spans from Markdown link scanning to avoid false positives, emitted deterministic CI exit codes (0, 1, 2) with exact file:line diagnostics, and separated reference tables by subcommand and error class.",
+      "deliverableLinks": "CLI Reference Guide (HTML) · Sample CSV Fixture · Package Manifest (pyproject.toml)"
+    }
+  },
+  {
+    "id": 1,
+    "folder": "01-docs-as-code-portal",
+    "title": "Docs-as-Code Product Portal (MkDocs Material)",
+    "wave": 2,
+    "tracks": [
+      "software",
+      "enterprise",
+      "freelance"
+    ],
+    "featured": false,
+    "status": "Published",
+    "summary": "Workstation operators and headless Linux administrators configuring Syncthing need structured, verified guidance across architecture, configuration, and recovery workflows. This project delivers a nine-page Diátaxis MkDocs Material portal with two original SVG diagrams, automated link/anchor validation, and a GitHub Actions Pages pipeline.",
+    "cardSummary": "Nine-page Diátaxis MkDocs Material operations portal with two original SVG diagrams, automated link checks, and GitHub Actions CI.",
+    "tools": [
+      "MkDocs Material",
+      "Diátaxis",
+      "SVG",
+      "Markdown",
+      "Python QA",
+      "GitHub Actions"
+    ],
+    "metric": "9 Diátaxis pages · 2 SVGs · 542 links verified",
+    "formats": [
+      "HTML Portal",
+      "2× SVG"
+    ],
+    "thumbnail": "./assets/thumbnails/01-docs-as-code-portal.png",
+    "thumbnailAlt": "Preview of the Syncthing Operations and Administration MkDocs Material portal showing the System Architecture Overview and Diátaxis navigation table",
+    "liveUrl": "./deliverables/01-docs-as-code-portal/index.html",
+    "sourceUrl": "../01-docs-as-code-portal/",
+    "extraLinks": [
+      {
+        "label": "Open Static Portal (HTML)",
+        "url": "./deliverables/01-docs-as-code-portal/index.html"
+      },
+      {
+        "label": "Architecture SVG",
+        "url": "./deliverables/01-docs-as-code-portal/assets/images/syncthing-architecture.svg"
+      },
+      {
+        "label": "Sync Flow SVG",
+        "url": "./deliverables/01-docs-as-code-portal/assets/images/syncthing-sync-flow.svg"
+      }
+    ],
+    "caseStudy": {
+      "projectGoalAndAudience": "Written for desktop operators and Linux server administrators deploying Syncthing across laptops, NAS hosts, and firewalled servers, separating protocol concepts, first-run pairing, and operational recovery.",
+      "scopeAndOwnership": "Planned and authored a complete Docs-as-Code portal from scratch: a persona-based doc plan, a one-page style guide with reusable templates, nine Diátaxis pages, and two original vector architecture diagrams.",
+      "toolsAndWorkflow": "Built with MkDocs Material and GitHub Actions; verified CLI flags, config keys, ports, and UI labels against upstream Syncthing docs alongside automated link, anchor, and SVG accessibility checks across 542 targets.",
+      "keyEditorialDecisions": "Mapped all nine topics cleanly across Diátaxis—separating Block Exchange Protocol concepts and a two-device quickstart from four task how-to guides and three reference/troubleshooting tables—and paired high-contrast SVGs with accessible companion tables.",
+      "deliverableLinks": "Static HTML Portal · System Architecture SVG · Block Sync Flow SVG"
     }
   },
   {
     "id": 5,
     "folder": "05-visual-architecture-pack",
-    "title": "Syncthing Visual Architecture & Quick-Start Pack",
+    "title": "System Architecture Diagrams & Quick-Start Card",
     "wave": 2,
     "tracks": [
       "enterprise",
@@ -220,7 +271,7 @@
     ],
     "featured": false,
     "status": "Published",
-    "summary": "Solutions architects and Linux operators struggle to trace Syncthing's decentralized discovery, relay fallback, and conflict triage logic from prose manuals alone. This pack delivers three original accessible SVG diagrams with numbered callouts, 2x PNG previews, and a print-ready 2-page Quick-Start Reference Card PDF.",
+    "summary": "Tracing decentralized peer discovery, relay fallback, and conflict triage logic from prose alone slows down onboarding and troubleshooting. This pack delivers three original accessible SVG diagrams with numbered callouts, 2x PNG previews, and a print-ready 2-page Quick-Start Reference Card PDF.",
     "cardSummary": "Three accessible vector SVG architecture and triage diagrams paired with 2× PNG previews and a print-ready 2-page reference PDF.",
     "tools": [
       "SVG 1.1",
@@ -261,25 +312,25 @@
       }
     ],
     "caseStudy": {
-      "projectGoalAndAudience": "Solutions architects, security reviewers, and Linux administrators needed a visual reference explaining Syncthing's decentralized discovery, relay fallback, and conflict triage without wading through dense prose manuals.",
-      "scopeAndOwnership": "Designed three accessible vector SVG diagrams with numbered callouts (System Architecture, Sync & Discovery Pipeline, and Conflict Triage Decision Tree), paired with a print-ready 2-page Quick-Start Reference Card PDF and visual rationale notes.",
-      "toolsAndWorkflow": "Hand-authored semantic SVG 1.1 markup with screen-reader <title> and <desc> metadata, compiled a 2-page Letter print-CSS reference card, and inspected 2× rasterized previews to verify zero label clipping or overlap.",
-      "keyEditorialDecisions": "Standardized a five-color semantic palette paired with monochrome-safe stroke patterns and numbered callouts, separated discovery/relay control traffic from direct TLS sync tunnels spatially, and gated destructive conflict fixes behind decision-tree checks.",
+      "projectGoalAndAudience": "Created for architects, security reviewers, and Linux administrators who need a fast visual reference for peer discovery, relay fallback, and sync-conflict triage without wading through long text manuals.",
+      "scopeAndOwnership": "Designed three accessible vector SVG diagrams with numbered callouts (System Architecture, Sync & Discovery Pipeline, and Conflict Triage Decision Tree), paired with a print-ready 2-page Quick-Start Reference Card PDF and design rationale.",
+      "toolsAndWorkflow": "Authored semantic SVG 1.1 markup with screen-reader <title> and <desc> metadata, compiled a 2-page Letter print-CSS reference card, and inspected 2× rasterized previews to confirm zero label clipping or overlap.",
+      "keyEditorialDecisions": "Standardized a five-color semantic palette with monochrome-safe stroke styles and numbered callouts, separated discovery/relay control traffic from direct TLS sync tunnels spatially, and gated destructive conflict fixes behind decision-tree checks.",
       "deliverableLinks": "2-Page Quick-Start Card (HTML & PDF) · System Architecture SVG · Sync Pipeline SVG · Conflict Decision Tree SVG"
     }
   },
   {
     "id": 6,
     "folder": "06-release-notes-series",
-    "title": "Syncthing Release Notes & Source-to-Draft Series",
-    "wave": 2,
+    "title": "Release Notes Series & Commit-to-Copy Audit",
+    "wave": 3,
     "tracks": [
       "software"
     ],
     "featured": false,
     "status": "Published",
-    "summary": "Auto-generated GitHub release lists bury security fixes and operator migration notices inside terse engineering commit titles. This series audits authentic GitHub API commit diffs across Syncthing v2.1.6, v2.1.7, and v2.2.0 into customer-facing release notes, a five-item Source-to-Draft rationale table, and a filterable HTML showcase.",
-    "cardSummary": "Audited GitHub API diffs across three Syncthing releases into customer-facing notes, a Source-to-Draft table, and HTML showcase.",
+    "summary": "Auto-generated GitHub release lists bury security fixes and operator migration notices inside terse engineering commit titles. This series audits authentic GitHub API commit diffs across v2.1.6, v2.1.7, and v2.2.0 into customer-facing release notes, a five-item Source-to-Draft rationale table, and a filterable HTML showcase.",
+    "cardSummary": "Translated raw Git commit diffs across three releases (v2.1.6–v2.2.0) into customer-facing notes, an editorial diff table, and HTML showcase.",
     "tools": [
       "GitHub API",
       "Keep a Changelog",
@@ -293,7 +344,7 @@
       "CHANGELOG.md"
     ],
     "thumbnail": "./assets/thumbnails/06-release-notes-series.png",
-    "thumbnailAlt": "Preview of the filterable Syncthing customer-facing release notes and Source-to-Draft HTML showcase",
+    "thumbnailAlt": "Preview of the filterable customer-facing release notes and Source-to-Draft HTML showcase",
     "liveUrl": "./deliverables/06-release-notes-series/html/index.html",
     "sourceUrl": "../06-release-notes-series/",
     "extraLinks": [
@@ -311,25 +362,25 @@
       }
     ],
     "caseStudy": {
-      "projectGoalAndAudience": "Desktop users, server administrators, and DevOps teams needed customer-facing release notes translating terse open-source Git commits across Syncthing v2.1.6, v2.1.7, and v2.2.0 into clear upgrade guidance.",
-      "scopeAndOwnership": "Audited upstream commit diffs and pull requests across three consecutive releases, authored customer-facing release notes and a consolidated CHANGELOG.md, built a five-item Source-to-Draft editorial rationale table, and created a filterable HTML showcase.",
-      "toolsAndWorkflow": "Retrieved release tags, commit comparisons, and pull request context via the GitHub REST API, structured editions around Keep a Changelog categories, and built a static HTML5/CSS/JS changelog viewer.",
-      "keyEditorialDecisions": "Inspected full commit diffs rather than relying on auto-generated PR titles—surfacing an unlisted folder auto-accept bug fix, elevating a terse buffer patch into a top-of-release security notice, and translating internal protocol changes into operator compatibility guidance.",
+      "projectGoalAndAudience": "Translates terse upstream engineering commits across Syncthing v2.1.6, v2.1.7, and v2.2.0 into clear, actionable upgrade guidance for desktop users, server admins, and DevOps teams.",
+      "scopeAndOwnership": "Audited upstream commit diffs and pull requests across three consecutive releases, wrote customer-facing release notes and a consolidated CHANGELOG.md, built a five-item Source-to-Draft editorial rationale table, and created a filterable HTML viewer.",
+      "toolsAndWorkflow": "Pulled release tags, commit comparisons, and PR context via the GitHub REST API, organized entries using Keep a Changelog categories, and built a static HTML5/CSS/JS showcase.",
+      "keyEditorialDecisions": "Inspected full commit diffs instead of copying auto-generated PR titles—surfacing an unlisted folder auto-accept bug fix, elevating a terse buffer patch into a top-of-release security advisory, and translating internal protocol changes into operator compatibility guidance.",
       "deliverableLinks": "Interactive Changelog Showcase (HTML) · Consolidated CHANGELOG.md · Source-to-Draft Editorial Table"
     }
   },
   {
     "id": 7,
     "folder": "07-compliance-sop-playbook",
-    "title": "Technical Documentation Review, Approval & Release SOP",
-    "wave": 2,
+    "title": "Documentation Review, Approval & Release SOP (ISO 9001 / SOC 2)",
+    "wave": 3,
     "tracks": [
       "enterprise",
       "freelance"
     ],
     "featured": false,
     "status": "Published",
-    "summary": "Regulated engineering teams need auditable review gates, unambiguous role accountability, and rollback controls to satisfy ISO 9001 Clause 7.5 and SOC 2 CC8.1 audits. This playbook delivers a controlled 10-page SOP (DOCX + bookmarked PDF), an original 1-page SVG lifecycle flowchart, and a reusable 1-page Pre-Release QA Checklist.",
+    "summary": "Regulated engineering teams need auditable review gates, clear role accountability, and rollback controls to satisfy ISO 9001 Clause 7.5 and SOC 2 CC8.1 audits. This playbook delivers a controlled 10-page SOP (DOCX + bookmarked PDF), an original 1-page SVG lifecycle flowchart, and a 1-page Pre-Release QA Checklist.",
     "cardSummary": "Controlled 10-page ISO 9001/SOC 2 SOP (DOCX + PDF) with RACI matrix, 1-page SVG lifecycle flowchart, and 1-page QA checklist.",
     "tools": [
       "python-docx",
@@ -373,67 +424,17 @@
       }
     ],
     "caseStudy": {
-      "projectGoalAndAudience": "Engineering organizations and compliance auditors needed a repeatable, audit-ready procedure governing how technical documentation is reviewed, approved, and released under ISO 9001:2015 Clause 7.5 and SOC 2 CC8.1 controls.",
+      "projectGoalAndAudience": "Defines a repeatable, audit-ready workflow for how engineering documentation is reviewed, approved, and released under ISO 9001:2015 Clause 7.5 and SOC 2 CC8.1 controls.",
       "scopeAndOwnership": "Authored a controlled 10-page Standard Operating Procedure (SOP-DOC-001 v2.0) covering Document Control, RACI accountability, six numbered quality gates (G0–G5), exception handling, and rollback rules, paired with a 1-page SVG swimlane flowchart and a 1-page Pre-Release QA Checklist.",
-      "toolsAndWorkflow": "Published synchronized editable Word (.docx) and bookmarked 10-page PDF deliverables alongside an accessible four-swimlane vector SVG flowchart and a standalone print-ready QA checklist.",
-      "keyEditorialDecisions": "Enforced single-Accountable (A) RACI rows, mandated Segregation of Duties between authors and approvers, separated the 48-hour retroactive hotfix path visually on the flowchart, and formatted the QA checklist to fit on a single printable page.",
+      "toolsAndWorkflow": "Built synchronized editable Word (.docx) and bookmarked 10-page PDF deliverables alongside an accessible four-swimlane vector SVG flowchart and a standalone print-ready QA checklist.",
+      "keyEditorialDecisions": "Enforced single-Accountable (A) RACI rows, required Segregation of Duties between authors and approvers, separated the 48-hour retroactive hotfix path visually on the flowchart, and constrained the QA checklist to one printable page.",
       "deliverableLinks": "Controlled SOP (HTML, 10-Page PDF & Word) · 1-Page Lifecycle Flowchart SVG · 1-Page Pre-Release QA Checklist PDF"
-    }
-  },
-  {
-    "id": 8,
-    "folder": "08-doc-automation-utility",
-    "title": "doccheck — Documentation Audit & CSV-to-Table CLI",
-    "wave": 3,
-    "tracks": [
-      "software"
-    ],
-    "featured": false,
-    "status": "Published",
-    "summary": "Manual reviews across growing Markdown and DITA repositories miss broken relative links, skipped heading levels, and tedious table formatting errors. This project delivers a zero-dependency Python CLI utility (doccheck) verified by nineteen pytest tests and live portal scans, paired with a complete CLI reference guide.",
-    "cardSummary": "Zero-dependency Python CLI checking Markdown/DITA links and headings, converting CSV to tables, and documented with a full CLI guide.",
-    "tools": [
-      "Python 3",
-      "argparse",
-      "pytest",
-      "DITA CALS XML",
-      "CLI Reference"
-    ],
-    "metric": "Zero-dep Python CLI · 19 pytest tests · DITA CALS",
-    "formats": [
-      "HTML CLI Guide",
-      "Python CLI"
-    ],
-    "thumbnail": "./assets/thumbnails/08-doc-automation-utility.png",
-    "thumbnailAlt": "Preview of the doccheck Python CLI reference documentation covering scan flags, exit codes, and CSV-to-table conversion",
-    "liveUrl": "./deliverables/08-doc-automation-utility/index.html",
-    "sourceUrl": "../08-doc-automation-utility/",
-    "extraLinks": [
-      {
-        "label": "CLI Reference & Verified Output (HTML)",
-        "url": "./deliverables/08-doc-automation-utility/index.html"
-      },
-      {
-        "label": "Sample CSV Fixture",
-        "url": "./deliverables/08-doc-automation-utility/samples/tables/cli-exit-codes.csv"
-      },
-      {
-        "label": "Package Manifest (pyproject.toml)",
-        "url": "./deliverables/08-doc-automation-utility/pyproject.toml"
-      }
-    ],
-    "caseStudy": {
-      "projectGoalAndAudience": "Technical writers and documentation engineers maintaining Markdown and DITA XML repositories needed a lightweight CLI utility to catch broken links, missing anchors, and heading skips in CI while converting CSV data into Markdown or OASIS DITA CALS tables.",
-      "scopeAndOwnership": "Built the zero-dependency doccheck Python CLI utility, nineteen pytest unit and integration tests, sample Markdown/DITA/CSV fixtures, and a comprehensive CLI reference guide covering installation, flag tables, rule IDs, exit codes, and verified terminal output.",
-      "toolsAndWorkflow": "Implemented with Python 3.10+ standard library modules (argparse, csv, urllib, xml.parsers.expat), verified every CLI flag and error message against live runs, and tested HTTP HEAD-to-GET link checking with automated pytest suites.",
-      "keyEditorialDecisions": "Excluded fenced and inline code spans from Markdown link scanning to eliminate false positives, emitted deterministic CI exit codes (0, 1, 2) with exact file:line diagnostics, and separated reference tables by subcommand and error class.",
-      "deliverableLinks": "CLI Reference Guide (HTML) · Sample CSV Fixture · Package Manifest (pyproject.toml)"
     }
   },
   {
     "id": 9,
     "folder": "09-ai-draft-audit",
-    "title": "AI Draft Fact-Check & RAG-Ready Restructuring Audit",
+    "title": "Technical Fact-Check & RAG-Ready Rewrite",
     "wave": 3,
     "tracks": [
       "software",
@@ -441,8 +442,8 @@
     ],
     "featured": false,
     "status": "Published",
-    "summary": "Unverified AI technical drafts frequently inject plausible syntax errors and dangerous defaults such as Staggered maxAge unit mismatches. This project audits an unedited AI draft on Syncthing ignore patterns and file versioning against upstream documentation, logging twelve defects in HTML/PDF reports and delivering a RAG-ready replacement guide.",
-    "cardSummary": "Fact-checked an unedited AI draft against upstream docs, logging 12 defects in HTML/PDF reports and rewriting a RAG-ready guide.",
+    "summary": "Unverified AI technical drafts frequently inject plausible syntax errors and silent data-loss traps such as Staggered maxAge unit mismatches. This project audits an unedited technical draft against upstream documentation, logs twelve defects in HTML/PDF reports, and rewrites the guide for clean retrieval (RAG).",
+    "cardSummary": "Fact-checked an unverified technical draft against upstream docs, logging 12 defects in HTML/PDF reports and rewriting a RAG-ready guide.",
     "tools": [
       "Empirical Audit",
       "RAG Architecture",
@@ -457,7 +458,7 @@
       "RAG Guide"
     ],
     "thumbnail": "./assets/thumbnails/09-ai-draft-audit.png",
-    "thumbnailAlt": "Preview of the side-by-side AI Draft vs. Verified Revision technical accuracy audit report",
+    "thumbnailAlt": "Preview of the side-by-side Draft vs. Verified Revision technical accuracy audit report",
     "liveUrl": "./deliverables/09-ai-draft-audit/report/audit-comparison.html",
     "sourceUrl": "../09-ai-draft-audit/",
     "extraLinks": [
@@ -475,25 +476,25 @@
       }
     ],
     "caseStudy": {
-      "projectGoalAndAudience": "Documentation leads and AI-platform teams evaluating LLM-assisted authoring needed a concrete demonstration of empirical technical fact-checking and retrieval-ready (RAG) content restructuring.",
-      "scopeAndOwnership": "Audited an unedited AI draft on Syncthing ignore patterns (.stignore) and file versioning against official documentation, logged twelve technical defects in side-by-side HTML and PDF audit reports, and rewrote the material into a retrieval-ready reference guide.",
-      "toolsAndWorkflow": "Verified every command, pattern prefix, XML unit, file path, and UI label against upstream specifications and compiled responsive light/dark HTML and print-ready 5-page PDF side-by-side audit reports.",
-      "keyEditorialDecisions": "Ranked all twelve defects by operational severity—exposing silent data-loss traps such as Staggered maxAge=\"365\" purging versions after 6 minutes 5 seconds—and structured every H2/H3 section in the rewritten guide as a self-contained, pronoun-free RAG chunk.",
+      "projectGoalAndAudience": "Demonstrates empirical fact-checking of an unverified AI-generated technical draft and restructuring the verified output so every section works cleanly as a standalone retrieval (RAG) chunk.",
+      "scopeAndOwnership": "Checked every syntax rule, CLI command, XML unit, and UI label in an unedited draft on ignore patterns (.stignore) and file versioning against official docs, logged twelve defects in HTML and PDF reports, and wrote a clean replacement guide.",
+      "toolsAndWorkflow": "Verified each claim against upstream specifications and compiled responsive light/dark HTML and print-ready 5-page PDF side-by-side audit reports.",
+      "keyEditorialDecisions": "Ranked all twelve defects by operational risk—catching silent data-loss traps such as Staggered maxAge=\"365\" purging versions after 6 minutes 5 seconds—and structured every H2/H3 section in the rewritten guide as a self-contained, pronoun-free RAG chunk.",
       "deliverableLinks": "Side-by-Side Audit Report (HTML & PDF) · Final Retrieval-Ready Guide (Markdown)"
     }
   },
   {
     "id": 10,
     "folder": "10-in-app-microcopy-pack",
-    "title": "Syncthing Web GUI In-App Microcopy & UX Help Pack",
+    "title": "In-App Error Recovery & UX Microcopy Pack",
     "wave": 3,
     "tracks": [
       "freelance"
     ],
     "featured": false,
     "status": "Published",
-    "summary": "Dense empty states and terse sync errors force Syncthing desktop users and server admins to abandon the Web GUI and search forums. Grounded in upstream lang-en.json strings, this pack pairs three annotated SVG screen mockups with a 16-item Microcopy Matrix, a 5-step onboarding checklist, and an interactive HTML/PDF showcase.",
-    "cardSummary": "Audited upstream Syncthing UI strings into 3 annotated SVG mockups, a 16-item Microcopy Matrix, checklist, and HTML/PDF pack.",
+    "summary": "Dense empty states and terse sync errors force desktop users and server admins out of the interface to search forums. Grounded in real upstream UI strings, this pack pairs three annotated SVG screen mockups with a 16-item Microcopy Matrix, a 5-step onboarding checklist, and an interactive HTML/PDF showcase.",
+    "cardSummary": "Rewrote 16 web-app alerts, tooltips, and empty states with 3 annotated SVG mockups, an onboarding checklist, and HTML/PDF showcase.",
     "tools": [
       "UX Microcopy",
       "SVG Mockups",
@@ -508,7 +509,7 @@
       "3× SVG"
     ],
     "thumbnail": "./assets/thumbnails/10-in-app-microcopy-pack.png",
-    "thumbnailAlt": "Annotated Syncthing Web GUI error-recovery alert screen mockup with numbered microcopy callouts",
+    "thumbnailAlt": "Annotated web UI error-recovery alert screen mockup with numbered microcopy callouts",
     "liveUrl": "./deliverables/10-in-app-microcopy-pack/showcase/index.html",
     "sourceUrl": "../10-in-app-microcopy-pack/",
     "extraLinks": [
@@ -526,10 +527,10 @@
       }
     ],
     "caseStudy": {
-      "projectGoalAndAudience": "First-time desktop users and server administrators encountering terse alerts in the Syncthing Web GUI needed clear point-of-need tooltips, empty states, and actionable error-recovery guidance inside the interface.",
-      "scopeAndOwnership": "Audited verbatim UI strings from Syncthing's upstream localization catalog, created three annotated SVG interface mockups with numbered callouts, authored a 16-item Microcopy Matrix and 5-step onboarding checklist, and published an HTML and 6-page PDF showcase.",
-      "toolsAndWorkflow": "Designed accessible vector UI illustrations, mapped before-and-after copy against strict per-element character limits, and verified character budgets and layout across interactive HTML and print PDF editions.",
-      "keyEditorialDecisions": "Replaced dead-end empty states with exact UI navigation paths and structured all six critical alerts around What happened → Why → Exact next action, placing a disk-mount check ahead of .stfolder recreation to prevent accidental data deletion.",
+      "projectGoalAndAudience": "Improves point-of-need clarity for first-time desktop users and server admins encountering terse alerts, unlabeled fields, and dead-end empty states in a real open-source web interface.",
+      "scopeAndOwnership": "Audited verbatim UI strings from Syncthing's upstream localization catalog, built three annotated SVG screen mockups with numbered callouts, wrote a 16-item Microcopy Matrix and 5-step onboarding checklist, and published an HTML and 6-page PDF showcase.",
+      "toolsAndWorkflow": "Designed accessible vector UI illustrations, checked before-and-after copy against strict per-control character budgets, and verified layout across interactive HTML and print PDF editions.",
+      "keyEditorialDecisions": "Replaced dead-end empty states with exact UI navigation paths and structured all six critical alerts around What happened → Why → Exact next action, placing a disk-mount check ahead of .stfolder recreation to prevent accidental data loss.",
       "deliverableLinks": "Interactive Microcopy Showcase (HTML) · Compiled Microcopy Pack (PDF) · Microcopy Matrix (Markdown)"
     }
   }
