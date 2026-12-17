@@ -472,23 +472,25 @@ body.is-filter-open .page-sticky-header::after {
 
 /* ==========================================================================
    Option 3: Left-Side Vertical Viewport-Window Progress Rail
-   Projects: Segmented clickable pills (Core Work / Hands-On Build / Active Learning)
+   Projects: Non-clickable segmented pills (Core Work / Hands-On Build / Active Learning)
    Work Experience: Single undivided Viewport-Window progress rail
+   Desktop/Fine Pointer: Glowing active pill can be dragged vertically to scroll
    ========================================================================== */
 .vertical-progress-rail {
   position: fixed;
-  inset-block-start: var(--rail-top, 4.75rem);
-  height: var(--rail-height, calc(100dvh - 6rem));
-  inset-inline-start: max(0.45rem, calc((100vw - 76rem) / 2 - 1.55rem));
+  inset-block-start: var(--rail-top, 22vh);
+  height: var(--rail-height, 48vh);
+  inset-inline-start: max(0.75rem, calc((100vw - 76rem) / 2 - 2.65rem));
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.45rem;
   z-index: 42;
+  pointer-events: none;
 }
 
 .subpage-body[data-page="experience"] .vertical-progress-rail {
-  inset-inline-start: max(0.45rem, calc((100vw - 54rem) / 2 - 1.55rem));
+  inset-inline-start: max(0.75rem, calc((100vw - 54rem) / 2 - 2.65rem));
 }
 
 body.is-scroll-ready .vertical-progress-rail {
@@ -498,34 +500,24 @@ body.is-scroll-ready .vertical-progress-rail {
     opacity 180ms ease;
 }
 
-.v-progress-seg,
-.v-progress-seg-btn {
+.v-progress-seg {
   position: relative;
   display: flex;
   justify-content: center;
-  width: 0.95rem;
-  min-height: 1.5rem;
+  flex: 1 1 0%;
+  width: 1.15rem;
+  min-height: 1.25rem;
   padding: 0;
-  border: 0;
-  background: transparent;
   color: inherit;
   font-family: inherit;
   --seg-color: var(--accent);
 }
 
-.v-progress-seg {
-  flex: 1 1 0%;
-}
-
-.v-progress-seg-btn {
-  cursor: pointer;
-}
-
-.v-progress-seg-btn[data-provenance="build"] {
+.v-progress-seg[data-provenance="build"] {
   --seg-color: light-dark(#0f766e, #5eead4);
 }
 
-.v-progress-seg-btn[data-provenance="learning"] {
+.v-progress-seg[data-provenance="learning"] {
   --seg-color: light-dark(#9a4408, #fcd34d);
 }
 
@@ -535,7 +527,6 @@ body.is-scroll-ready .vertical-progress-rail {
   height: 100%;
   border-radius: var(--radius-pill);
   background-color: light-dark(rgb(17 19 24 / 0.13), rgb(244 244 245 / 0.13));
-  overflow: hidden;
   transition: width 150ms ease;
 }
 
@@ -558,6 +549,8 @@ body.is-scroll-ready .vertical-progress-rail {
   background-color: var(--seg-color);
   box-shadow: 0 0 8px color-mix(in srgb, var(--seg-color) 42%, transparent);
   opacity: 0;
+  pointer-events: none;
+  touch-action: none;
   will-change: top, height, opacity;
 }
 
@@ -584,10 +577,30 @@ body.is-scroll-ready .vertical-progress-rail.is-viewport-resizing .v-progress-wi
     opacity 180ms ease;
 }
 
+/* Zero-latency 1:1 cursor tracking while dragging the pill on desktop */
+body.is-rail-dragging {
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grabbing !important;
+}
+
+body.is-rail-dragging .v-progress-trail,
+body.is-rail-dragging .v-progress-window {
+  transition: none !important;
+}
+
+body.is-rail-dragging .vertical-progress-rail .v-progress-track {
+  width: 0.4375rem;
+}
+
+body.is-rail-dragging .v-progress-window.is-draggable {
+  cursor: grabbing;
+}
+
 .v-progress-tip {
   position: absolute;
   inset-block-start: 50%;
-  inset-inline-start: calc(100% + 0.45rem);
+  inset-inline-start: calc(100% + 0.4rem);
   transform: translate(-3px, -50%);
   padding: 0.18rem 0.54rem;
   border-radius: var(--radius-pill);
@@ -603,46 +616,52 @@ body.is-scroll-ready .vertical-progress-rail.is-viewport-resizing .v-progress-wi
   z-index: 50;
 }
 
-.v-progress-seg-btn:focus-visible {
-  outline: none;
-}
-
-.v-progress-seg-btn:focus-visible .v-progress-track {
-  outline: 2px solid var(--seg-color);
-  outline-offset: 2px;
-}
-
-.v-progress-seg-btn:focus-visible .v-progress-tip {
-  opacity: 1;
-  transform: translate(0, -50%);
-}
-
-body.is-filter-open .v-progress-tip {
+body.is-filter-open .v-progress-tip,
+body.is-rail-dragging .v-progress-tip {
   opacity: 0;
 }
 
-/* Keep left rail completely clear of cards & Experience timeline on narrower widths */
-@media (max-width: 1279px) {
+/* Generous, balanced breathing room between left rail and page content */
+@media (max-width: 1319px) {
+  .subpage-body[data-page="samples"] .vertical-progress-rail {
+    inset-inline-start: 0.65rem;
+  }
+
   .subpage-body[data-page="samples"].has-progress-rail .subpage-main {
-    padding-inline-start: 0.95rem;
+    padding-inline-start: 1.65rem;
   }
 }
 
-@media (max-width: 959px) {
+@media (max-width: 979px) {
+  .subpage-body[data-page="experience"] .vertical-progress-rail {
+    inset-inline-start: 0.65rem;
+  }
+
   .subpage-body[data-page="experience"].has-progress-rail .subpage-main {
-    padding-inline-start: 0.95rem;
+    padding-inline-start: 1.65rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .subpage-body[data-page="samples"] .vertical-progress-rail,
+  .subpage-body[data-page="experience"] .vertical-progress-rail {
+    inset-inline-start: 0.5rem;
+  }
+
+  .subpage-body.has-progress-rail .subpage-main {
+    padding-inline-start: 1.4rem;
   }
 }
 
 @media (max-width: 559px) {
   .vertical-progress-rail,
+  .subpage-body[data-page="samples"] .vertical-progress-rail,
   .subpage-body[data-page="experience"] .vertical-progress-rail {
-    inset-inline-start: 0.2rem;
-    gap: 0.3rem;
+    inset-inline-start: 0.35rem;
+    gap: 0.32rem;
   }
 
-  .v-progress-seg,
-  .v-progress-seg-btn {
+  .v-progress-seg {
     width: 0.65rem;
   }
 
@@ -651,19 +670,19 @@ body.is-filter-open .v-progress-tip {
   }
 
   .subpage-body.has-progress-rail .subpage-main {
-    padding-inline-start: 0.65rem;
+    padding-inline-start: 1.15rem;
   }
 }
 
 @media (min-width: 560px) and (max-height: 435px) and (min-aspect-ratio: 16/10) {
   .vertical-progress-rail,
+  .subpage-body[data-page="samples"] .vertical-progress-rail,
   .subpage-body[data-page="experience"] .vertical-progress-rail {
-    inset-inline-start: calc(0.28rem + env(safe-area-inset-left, 0px));
+    inset-inline-start: calc(0.45rem + env(safe-area-inset-left, 0px));
     gap: 0.3rem;
   }
 
-  .v-progress-seg,
-  .v-progress-seg-btn {
+  .v-progress-seg {
     width: 0.7rem;
   }
 
@@ -672,7 +691,7 @@ body.is-filter-open .v-progress-tip {
   }
 
   .subpage-body.has-progress-rail .subpage-main {
-    padding-inline-start: calc(0.85rem + env(safe-area-inset-left, 0px));
+    padding-inline-start: calc(1.35rem + env(safe-area-inset-left, 0px));
   }
 }
 
@@ -1851,13 +1870,20 @@ body.about-body.is-about-scrollable .split-canvas {
         var(--bg-stage);
     }
 
-  .v-progress-seg-btn:hover .v-progress-track {
-      width: 0.4375rem;
+  .v-progress-window.is-draggable {
+      pointer-events: auto;
+      cursor: grab;
     }
 
-  .v-progress-seg-btn:hover .v-progress-tip {
-      opacity: 1;
-      transform: translate(0, -50%);
+  .v-progress-window.is-draggable::after {
+      content: "";
+      position: absolute;
+      inset-inline: -7px;
+      inset-block: -2px;
+    }
+
+  .vertical-progress-rail:has(.v-progress-window.is-draggable:hover) .v-progress-track {
+      width: 0.4375rem;
     }
 
   a.card-motif-banner:hover .card-motif-art > svg {

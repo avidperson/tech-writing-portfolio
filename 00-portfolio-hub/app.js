@@ -511,6 +511,7 @@
 
   let lastViewportHeight = 0;
   let viewportResizeTimer = 0;
+  let railDragState = null;
 
   function getLiveViewportHeight() {
     if (window.visualViewport && window.visualViewport.height > 0) {
@@ -519,16 +520,97 @@
     return window.innerHeight;
   }
 
+  function isDesktopPointer() {
+    return (
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
+      window.innerWidth >= 560 &&
+      !(window.innerHeight <= 435 && window.innerWidth / Math.max(1, window.innerHeight) >= 1.6)
+    );
+  }
+
+  function bindPillDrag(railEl, winEl) {
+    if (!railEl || !winEl || winEl.dataset.dragBound === "true") return;
+    winEl.dataset.dragBound = "true";
+
+    winEl.addEventListener("pointerdown", (event) => {
+      if (event.pointerType === "touch" || event.button !== 0) return;
+      if (!isDesktopPointer() || !winEl.classList.contains("is-draggable")) return;
+
+      event.preventDefault();
+
+      const docEl = document.documentElement;
+      const viewportH = getLiveViewportHeight();
+      const scrollH = Math.max(viewportH, docEl.scrollHeight);
+      const maxScroll = Math.max(0, scrollH - viewportH);
+      if (maxScroll <= 0) return;
+
+      const railRect = railEl.getBoundingClientRect();
+      const trackTravelPx = Math.max(24, railRect.height * (maxScroll / scrollH));
+
+      railDragState = {
+        pointerId: event.pointerId,
+        winEl,
+        startY: event.clientY,
+        startScrollY: window.scrollY || docEl.scrollTop || 0,
+        maxScroll,
+        trackTravelPx
+      };
+
+      if (typeof winEl.setPointerCapture === "function") {
+        try {
+          winEl.setPointerCapture(event.pointerId);
+        } catch (_) {}
+      }
+      if (document.body) {
+        document.body.classList.add("is-rail-dragging");
+      }
+    });
+
+    winEl.addEventListener("pointermove", (event) => {
+      if (!railDragState || railDragState.pointerId !== event.pointerId) return;
+      const deltaY = event.clientY - railDragState.startY;
+      const nextScrollY = Math.min(
+        railDragState.maxScroll,
+        Math.max(0, railDragState.startScrollY + (deltaY / railDragState.trackTravelPx) * railDragState.maxScroll)
+      );
+      window.scrollTo({ top: nextScrollY, behavior: "instant" });
+      updatePageScrollFades();
+    });
+
+    const endDrag = (event) => {
+      if (!railDragState || railDragState.pointerId !== event.pointerId) return;
+      if (typeof winEl.releasePointerCapture === "function") {
+        try {
+          winEl.releasePointerCapture(event.pointerId);
+        } catch (_) {}
+      }
+      railDragState = null;
+      if (document.body) {
+        document.body.classList.remove("is-rail-dragging");
+      }
+    };
+
+    winEl.addEventListener("pointerup", endDrag);
+    winEl.addEventListener("pointercancel", endDrag);
+  }
+
   function syncVerticalRailGeometry(railEl) {
     if (!railEl) return { headerBottom: 0, viewportH: getLiveViewportHeight() };
 
     const viewportH = getLiveViewportHeight();
     const headerBottom = dom.stickyHeader ? dom.stickyHeader.getBoundingClientRect().bottom : 0;
-    const compact = window.innerWidth <= 559 || viewportH <= 435;
-    const gapTop = compact ? 10 : 16;
-    const gapBottom = compact ? 12 : 18;
-    const topPx = Math.round(headerBottom + gapTop);
-    const heightPx = Math.max(72, Math.round(viewportH - topPx - gapBottom));
+    const availH = Math.max(120, viewportH - headerBottom);
+
+    let heightPx;
+    if (viewportH <= 435 && window.innerWidth >= 560) {
+      heightPx = Math.round(Math.min(180, Math.max(100, availH * 0.54)));
+    } else if (window.innerWidth <= 559) {
+      heightPx = Math.round(Math.min(310, Math.max(150, availH * 0.44)));
+    } else {
+      heightPx = Math.round(Math.min(380, Math.max(180, availH * 0.52)));
+    }
+
+    const topPx = Math.round(headerBottom + (availH - heightPx) / 2);
 
     if (lastViewportHeight > 0 && Math.abs(viewportH - lastViewportHeight) > 2) {
       railEl.classList.add("is-viewport-resizing");
@@ -552,6 +634,8 @@
     const win = dom.pageProgressRail.querySelector(".v-progress-window");
     const target = dom.expCardList || document.getElementById("main-content");
     if (!trail || !win || !target) return;
+
+    bindPillDrag(dom.pageProgressRail, win);
 
     const docEl = document.documentElement;
     const viewportH = getLiveViewportHeight();
@@ -584,11 +668,13 @@
       win.style.top = `${topPct.toFixed(2)}%`;
       win.style.height = `${heightPct.toFixed(2)}%`;
       win.style.opacity = "1";
+      win.classList.add("is-draggable");
       dom.pageProgressRail.setAttribute("aria-valuenow", String(Math.round(bottomPct)));
     } else {
       win.style.top = rect.bottom <= viewTop ? "100%" : "0%";
       win.style.height = "0%";
       win.style.opacity = "0";
+      win.classList.remove("is-draggable");
       dom.pageProgressRail.setAttribute("aria-valuenow", rect.bottom <= viewTop ? "100" : "0");
     }
   }
@@ -610,16 +696,11 @@
       const title = section.dataset.groupTitle || "Projects";
       const count = Math.max(1, Number(section.dataset.groupCount || 1));
 
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "v-progress-seg-btn";
-      btn.dataset.provenance = key;
-      btn.dataset.secIdx = String(idx);
-      btn.style.flex = `${count} 1 0%`;
-      btn.setAttribute(
-        "aria-label",
-        `Jump to ${title} (${count} ${count === 1 ? "project" : "projects"})`
-      );
+      const seg = document.createElement("div");
+      seg.className = "v-progress-seg";
+      seg.dataset.provenance = key;
+      seg.dataset.secIdx = String(idx);
+      seg.style.flex = `${count} 1 0%`;
 
       const track = document.createElement("span");
       track.className = "v-progress-track";
@@ -630,6 +711,7 @@
 
       const win = document.createElement("span");
       win.className = "v-progress-window";
+      bindPillDrag(dom.sectionProgressRail, win);
 
       track.append(trail, win);
 
@@ -638,26 +720,8 @@
       tip.setAttribute("aria-hidden", "true");
       tip.textContent = title;
 
-      btn.append(track, tip);
-
-      btn.addEventListener("click", () => {
-        if (dom.filterPopoverMenu && !dom.filterPopoverMenu.hidden) {
-          setFilterPopoverOpen(false);
-        }
-        const docEl = document.documentElement;
-        const maxScroll = Math.max(0, docEl.scrollHeight - window.innerHeight);
-        if (idx === 0) {
-          window.scrollTo({ top: 0, behavior: "smooth" });
-          return;
-        }
-        const headerH = dom.stickyHeader ? dom.stickyHeader.getBoundingClientRect().height : 0;
-        const rect = section.getBoundingClientRect();
-        const absTop = rect.top + (window.scrollY || docEl.scrollTop || 0);
-        const targetTop = Math.min(maxScroll, Math.max(0, Math.round(absTop - headerH - 28)));
-        window.scrollTo({ top: targetTop, behavior: "smooth" });
-      });
-
-      dom.sectionProgressRail.appendChild(btn);
+      seg.append(track, tip);
+      dom.sectionProgressRail.appendChild(seg);
     });
 
     updateSectionProgressRail();
@@ -668,8 +732,8 @@
     if (document.body && document.body.classList.contains("is-modal-open")) return;
 
     const sections = Array.from(dom.catalogGroups.querySelectorAll(".project-group"));
-    const buttons = Array.from(dom.sectionProgressRail.querySelectorAll(".v-progress-seg-btn"));
-    if (sections.length === 0 || buttons.length !== sections.length) {
+    const segments = Array.from(dom.sectionProgressRail.querySelectorAll(".v-progress-seg"));
+    if (sections.length === 0 || segments.length !== sections.length) {
       dom.sectionProgressRail.hidden = true;
       if (document.body) document.body.classList.remove("has-progress-rail");
       return;
@@ -690,13 +754,10 @@
     const viewTop = headerBottom;
     const viewBottom = viewportH;
 
-    let bestIdx = -1;
-    let bestVisible = 0;
-
     sections.forEach((section, idx) => {
-      const btn = buttons[idx];
-      const trail = btn.querySelector(".v-progress-trail");
-      const win = btn.querySelector(".v-progress-window");
+      const seg = segments[idx];
+      const trail = seg.querySelector(".v-progress-trail");
+      const win = seg.querySelector(".v-progress-window");
       if (!trail || !win) return;
 
       const rect = section.getBoundingClientRect();
@@ -704,11 +765,6 @@
       const visStart = Math.max(rect.top, viewTop);
       const visEnd = Math.min(rect.bottom, viewBottom);
       const visiblePx = Math.max(0, visEnd - visStart);
-
-      if (visiblePx > bestVisible) {
-        bestVisible = visiblePx;
-        bestIdx = idx;
-      }
 
       const seenRatio = Math.min(1, Math.max(0, (viewBottom - rect.top) / rectH));
       trail.style.transform = `scaleY(${seenRatio.toFixed(4)})`;
@@ -720,18 +776,12 @@
         win.style.top = `${topPct.toFixed(2)}%`;
         win.style.height = `${heightPct.toFixed(2)}%`;
         win.style.opacity = "1";
+        win.classList.add("is-draggable");
       } else {
         win.style.top = rect.bottom <= viewTop ? "100%" : "0%";
         win.style.height = "0%";
         win.style.opacity = "0";
-      }
-    });
-
-    buttons.forEach((btn, idx) => {
-      if (idx === bestIdx) {
-        btn.setAttribute("aria-current", "true");
-      } else {
-        btn.removeAttribute("aria-current");
+        win.classList.remove("is-draggable");
       }
     });
   }
