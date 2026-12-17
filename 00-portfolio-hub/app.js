@@ -644,28 +644,24 @@
       const visStart = Math.max(rect.top, viewTop);
       const visEnd = Math.min(rect.bottom, viewBottom);
       const visiblePx = Math.max(0, visEnd - visStart);
-      const hasMeaningfulOverlap = visiblePx > 24;
 
       if (visiblePx > bestVisible) {
         bestVisible = visiblePx;
         bestIdx = idx;
       }
 
-      let seenRatio = Math.min(1, Math.max(0, (viewBottom - rect.top) / rectH));
-      if (!hasMeaningfulOverlap && rect.top >= viewBottom - 24) {
-        seenRatio = 0;
-      }
+      const seenRatio = Math.min(1, Math.max(0, (viewBottom - rect.top) / rectH));
       trail.style.transform = `scaleX(${seenRatio.toFixed(4)})`;
 
-      if (hasMeaningfulOverlap) {
-        const rawLeft = ((visStart - rect.top) / rectH) * 100;
-        const rawRight = ((visEnd - rect.top) / rectH) * 100;
-        const widthPct = Math.min(100, Math.max(10, rawRight - rawLeft));
-        const leftPct = Math.min(100 - widthPct, Math.max(0, rawLeft));
+      if (visiblePx > 0) {
+        const leftPct = Math.min(100, Math.max(0, ((visStart - rect.top) / rectH) * 100));
+        const rightPct = Math.min(100, Math.max(leftPct, ((visEnd - rect.top) / rectH) * 100));
+        const widthPct = rightPct - leftPct;
         win.style.left = `${leftPct.toFixed(2)}%`;
         win.style.width = `${widthPct.toFixed(2)}%`;
         win.style.opacity = "1";
       } else {
+        win.style.left = rect.bottom <= viewTop ? "100%" : "0%";
         win.style.width = "0%";
         win.style.opacity = "0";
       }

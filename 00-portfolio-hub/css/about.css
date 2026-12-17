@@ -157,7 +157,7 @@
 .split-tag-row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 0.75rem;
   min-block-size: 2.2rem;
   padding-inline-end: 0;
@@ -544,7 +544,7 @@
     inset-inline: 1.35rem;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     width: auto;
     min-block-size: 2.2rem;
     padding: 0;
@@ -724,14 +724,14 @@
     display: contents;
   }
 
-  /* Transparent corner overlay pixel-aligned with subpages' About Me & theme toggle (no header bar) */
+  /* Transparent corner overlay pixel-aligned with subpages' theme toggle (no header bar) */
   .split-tag-row {
     position: absolute;
     inset-block-start: 0;
     inset-inline: 0.75rem;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     width: auto;
     min-block-size: 3.125rem;
     padding-block: 0.38rem;
@@ -739,14 +739,6 @@
     margin: 0;
     pointer-events: none;
     z-index: 3;
-  }
-
-  .split-pill {
-    font-size: 0.8rem;
-    font-weight: 600;
-    letter-spacing: 0;
-    line-height: 1.1;
-    padding-inline: calc(0.72rem + 1px);
   }
 
   /* Calm Unified Hero: Portrait + Name + Accent Role + Credentials + Contact Pills (Zero Heavy Box) */
@@ -1121,7 +1113,7 @@
       "aside cta";
   }
 
-  /* Pixel-align About Me text (X & Y) and Theme Toggle (Y only, inside profile panel) with subpage headers */
+  /* Pixel-align Theme Toggle vertically with subpage headers inside the profile panel */
   .split-tag-row {
     --landscape-inset-start: max(1.125rem, calc((100% - 76rem) / 2));
     position: absolute;
@@ -1131,7 +1123,7 @@
     width: calc(var(--landscape-aside-w) - var(--landscape-inset-start) - 0.6rem);
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     min-block-size: 2.75rem;
     padding-block: 0.28rem;
     padding-inline: 0;
@@ -1139,15 +1131,6 @@
     margin: 0;
     pointer-events: none;
     z-index: 3;
-  }
-
-  .split-pill {
-    display: inline-block;
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0;
-    line-height: 1.1;
-    padding-inline: calc(0.7rem + 1px);
   }
 
   .split-theme-toggle {
