@@ -38,6 +38,35 @@
   --accent-contrast: light-dark(#ffffff, #0c111d);
   --accent-soft: light-dark(rgb(37 99 235 / 0.10), rgb(122 162 247 / 0.14));
 
+  /* Option 12: Tactile Linear Bevel Button System (Charcoal / Graphite Depth) */
+  --btn-pri-top: light-dark(#343a49, #353b4b);
+  --btn-pri-bot: light-dark(#1c202a, #242936);
+  --btn-pri-top-h: light-dark(#404759, #41485b);
+  --btn-pri-bot-h: light-dark(#242936, #2c3242);
+  --btn-pri-fg: light-dark(#ffffff, #f4f4f5);
+  --btn-pri-bd: light-dark(#171a22, #464e63);
+  --btn-pri-rim: light-dark(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.16));
+  --btn-pri-rim-h: light-dark(rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.22));
+  --btn-pri-drop: light-dark(rgb(17 19 24 / 0.22), rgb(0 0 0 / 0.45));
+  --btn-pri-drop-h: light-dark(rgb(17 19 24 / 0.24), rgb(0 0 0 / 0.55));
+
+  --btn-sec-top: light-dark(#ffffff, #21252f);
+  --btn-sec-bot: light-dark(#f4f5f8, #191c24);
+  --btn-sec-top-h: light-dark(#ffffff, #292e3b);
+  --btn-sec-bot-h: light-dark(#eaedf3, #1f232d);
+  --btn-sec-fg: light-dark(#181a20, #dcdfe7);
+  --btn-sec-fg-h: light-dark(#111318, #ffffff);
+  --btn-sec-bd: light-dark(#c2c8d4, #313645);
+  --btn-sec-bd-h: light-dark(#9ba4b5, #4a5268);
+  --btn-sec-rim: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.06));
+  --btn-sec-drop: light-dark(rgb(17 19 24 / 0.06), rgb(0 0 0 / 0.32));
+
+  --btn-gho-fg: light-dark(#3e4452, #a9aebc);
+  --btn-gho-fg-h: light-dark(#111318, #f4f4f5);
+  --btn-gho-bd: light-dark(#d4d8e2, #282c36);
+  --btn-gho-bg-h: light-dark(#eef0f4, #222631);
+  --btn-gho-bd-h: light-dark(#b7bfcf, #3d4354);
+
   --shadow-card:
     0 1px 2px light-dark(rgb(17 19 24 / 0.05), rgb(0 0 0 / 0.36)),
     0 12px 28px -12px light-dark(rgb(17 19 24 / 0.12), rgb(0 0 0 / 0.62));
@@ -332,12 +361,13 @@ body.has-fade-bottom .edge-fade-bottom {
   min-block-size: 2.2rem;
   min-inline-size: 2.2rem;
   padding: 0.38rem;
-  color: var(--text-secondary);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
+  color: var(--btn-sec-fg);
+  background: linear-gradient(180deg, var(--btn-sec-top) 0%, var(--btn-sec-bot) 100%);
+  border: 1px solid var(--btn-sec-bd);
   border-radius: var(--radius-pill);
+  box-shadow: inset 0 1px 0 var(--btn-sec-rim), 0 1px 2px var(--btn-sec-drop);
   cursor: pointer;
-  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+  transition: color 140ms ease, background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
 }
 
 .theme-toggle:active .theme-icon {
@@ -387,17 +417,18 @@ body.has-fade-bottom .edge-fade-bottom {
   min-block-size: 2.25rem;
   padding: 0.42rem 1rem;
   border-radius: var(--radius-pill);
-  background-color: var(--accent);
+  background: linear-gradient(180deg, var(--btn-pri-top) 0%, var(--btn-pri-bot) 100%);
   background-clip: padding-box;
-  color: var(--accent-contrast);
-  border: 1px solid transparent;
+  color: var(--btn-pri-fg);
+  border: 1px solid var(--btn-pri-bd);
+  box-shadow: inset 0 1px 0 var(--btn-pri-rim), 0 1px 4px var(--btn-pri-drop);
   font-family: inherit;
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 140ms ease;
+  transition: background 140ms ease, border-color 140ms ease, box-shadow 140ms ease, transform 90ms ease;
 }
 
 .btn-primary:active {
@@ -415,15 +446,15 @@ body.has-fade-bottom .edge-fade-bottom {
   padding: 0.42rem 0.95rem;
   border-radius: var(--radius-pill);
   background: transparent;
-  color: var(--text-secondary);
-  border: 1px solid var(--border-hairline);
+  color: var(--btn-gho-fg);
+  border: 1px solid var(--btn-gho-bd);
   font-family: inherit;
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
-  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease, transform 90ms ease;
 }
 
 .btn-ghost:active {
@@ -440,16 +471,17 @@ body.has-fade-bottom .edge-fade-bottom {
   min-block-size: 2.25rem;
   padding: 0.42rem 1rem;
   border-radius: var(--radius-pill);
-  background-color: var(--bg-surface);
-  color: var(--text-primary);
-  border: 1px solid var(--border-medium);
+  background: linear-gradient(180deg, var(--btn-sec-top) 0%, var(--btn-sec-bot) 100%);
+  color: var(--btn-sec-fg);
+  border: 1px solid var(--btn-sec-bd);
+  box-shadow: inset 0 1px 0 var(--btn-sec-rim), 0 1px 2px var(--btn-sec-drop);
   font-family: inherit;
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
   cursor: pointer;
   white-space: nowrap;
-  transition: border-color 140ms ease, color 140ms ease;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease, box-shadow 140ms ease, transform 90ms ease;
 }
 
 .btn-secondary:active {
@@ -513,24 +545,26 @@ body.is-modal-open #page-back-to-top {
 /* Consolidated pointer-only hover states for base controls */
 @media (hover: hover) and (pointer: fine) {
   .theme-toggle:hover {
-    color: var(--accent);
-    background-color: var(--bg-subtle);
-    border-color: var(--border-medium);
+    color: var(--btn-sec-fg-h);
+    background: linear-gradient(180deg, var(--btn-sec-top-h) 0%, var(--btn-sec-bot-h) 100%);
+    border-color: var(--btn-sec-bd-h);
   }
 
   .btn-primary:hover {
-    background-color: var(--accent-hover);
+    background: linear-gradient(180deg, var(--btn-pri-top-h) 0%, var(--btn-pri-bot-h) 100%);
+    box-shadow: inset 0 1px 0 var(--btn-pri-rim-h), 0 3px 9px var(--btn-pri-drop-h);
   }
 
   .btn-ghost:hover {
-    color: var(--text-primary);
-    background-color: var(--bg-subtle);
-    border-color: var(--border-medium);
+    color: var(--btn-gho-fg-h);
+    background-color: var(--btn-gho-bg-h);
+    border-color: var(--btn-gho-bd-h);
   }
 
   .btn-secondary:hover {
-    border-color: var(--accent);
-    color: var(--accent);
+    background: linear-gradient(180deg, var(--btn-sec-top-h) 0%, var(--btn-sec-bot-h) 100%);
+    border-color: var(--btn-sec-bd-h);
+    color: var(--btn-sec-fg-h);
   }
 
   .back-to-top-btn:hover {

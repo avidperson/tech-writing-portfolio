@@ -51,8 +51,9 @@
 .page-sticky-header .theme-toggle,
 .page-sticky-header .filter-popover-btn:not(.is-filtered),
 .page-sticky-header .filter-tab:not([aria-selected="true"]) {
-  background-color: light-dark(#ffffff, #12141a);
-  border-color: light-dark(#b7bfcf, #303543);
+  background: linear-gradient(180deg, var(--btn-sec-top) 0%, var(--btn-sec-bot) 100%);
+  border-color: light-dark(#b7bfcf, #333949);
+  box-shadow: inset 0 1px 0 var(--btn-sec-rim), 0 1px 2px var(--btn-sec-drop);
 }
 
 /* Downward fade starts flush at the bottom of the borderless opaque header */
@@ -220,10 +221,11 @@ body.is-filter-open .page-sticky-header::after {
 }
 
 .filter-tab[aria-selected="true"] {
-  background-color: var(--accent);
+  background: linear-gradient(180deg, var(--btn-pri-top) 0%, var(--btn-pri-bot) 100%);
   background-clip: padding-box;
-  border-color: transparent;
-  color: var(--accent-contrast);
+  border-color: var(--btn-pri-bd);
+  color: var(--btn-pri-fg);
+  box-shadow: inset 0 1px 0 var(--btn-pri-rim), 0 1px 4px var(--btn-pri-drop);
 }
 
 .filter-popover-btn {
@@ -247,8 +249,8 @@ body.is-filter-open .page-sticky-header::after {
 }
 
 .filter-popover-btn[aria-expanded="true"] {
-  border-color: var(--accent);
-  color: var(--accent);
+  border-color: var(--btn-sec-bd-h);
+  color: var(--btn-sec-fg-h);
 }
 
 .filter-popover-btn:active {
@@ -256,9 +258,10 @@ body.is-filter-open .page-sticky-header::after {
 }
 
 .filter-popover-btn.is-filtered {
-  background-color: var(--accent-soft);
-  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
-  color: var(--accent);
+  background: linear-gradient(180deg, var(--btn-pri-top) 0%, var(--btn-pri-bot) 100%);
+  border-color: var(--btn-pri-bd);
+  color: var(--btn-pri-fg);
+  box-shadow: inset 0 1px 0 var(--btn-pri-rim), 0 1px 4px var(--btn-pri-drop);
 }
 
 .filter-btn-icon {
@@ -1604,12 +1607,13 @@ body.is-modal-open {
   padding: 0.5rem 0.86rem;
   font-size: 0.81rem;
   font-weight: 600;
-  color: var(--accent);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-medium);
+  color: var(--btn-sec-fg);
+  background: linear-gradient(180deg, var(--btn-sec-top) 0%, var(--btn-sec-bot) 100%);
+  border: 1px solid var(--btn-sec-bd);
+  box-shadow: inset 0 1px 0 var(--btn-sec-rim), 0 1px 2px var(--btn-sec-drop);
   border-radius: var(--radius-pill);
   text-decoration: none;
-  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
 }
 
 .artifact-link:active {
@@ -1818,18 +1822,31 @@ body.about-body.is-about-scrollable .split-canvas {
 /* Consolidated pointer-only hover states for subpages & modal */
 @media (hover: hover) and (pointer: fine) {
   .back-link:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+      background: linear-gradient(180deg, var(--btn-sec-top-h) 0%, var(--btn-sec-bot-h) 100%);
+      border-color: var(--btn-sec-bd-h);
+      color: var(--btn-sec-fg-h);
     }
 
-  .filter-tab:hover {
-      color: var(--text-primary);
-      border-color: var(--border-medium);
+  .filter-tab:not([aria-selected="true"]):hover {
+      background: linear-gradient(180deg, var(--btn-sec-top-h) 0%, var(--btn-sec-bot-h) 100%);
+      color: var(--btn-sec-fg-h);
+      border-color: var(--btn-sec-bd-h);
     }
 
-  .filter-popover-btn:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+  .filter-tab[aria-selected="true"]:hover {
+      background: linear-gradient(180deg, var(--btn-pri-top-h) 0%, var(--btn-pri-bot-h) 100%);
+      box-shadow: inset 0 1px 0 var(--btn-pri-rim-h), 0 3px 9px var(--btn-pri-drop-h);
+    }
+
+  .filter-popover-btn:not(.is-filtered):hover {
+      background: linear-gradient(180deg, var(--btn-sec-top-h) 0%, var(--btn-sec-bot-h) 100%);
+      border-color: var(--btn-sec-bd-h);
+      color: var(--btn-sec-fg-h);
+    }
+
+  .filter-popover-btn.is-filtered:hover {
+      background: linear-gradient(180deg, var(--btn-pri-top-h) 0%, var(--btn-pri-bot-h) 100%);
+      box-shadow: inset 0 1px 0 var(--btn-pri-rim-h), 0 3px 9px var(--btn-pri-drop-h);
     }
 
   .filter-menu-item:hover {
@@ -1879,8 +1896,9 @@ body.about-body.is-about-scrollable .split-canvas {
     }
 
   .artifact-link:hover {
-      background-color: var(--accent);
-      color: var(--accent-contrast);
-      border-color: var(--accent);
+      background: linear-gradient(180deg, var(--btn-pri-top) 0%, var(--btn-pri-bot) 100%);
+      color: var(--btn-pri-fg);
+      border-color: var(--btn-pri-bd);
+      box-shadow: inset 0 1px 0 var(--btn-pri-rim), 0 2px 6px var(--btn-pri-drop);
     }
 }
