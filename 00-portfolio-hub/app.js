@@ -594,7 +594,7 @@
     winEl.addEventListener("pointercancel", endDrag);
   }
 
-  function syncVerticalRailGeometry(railEl) {
+  function syncVerticalRailGeometry(railEl, contentEl) {
     if (!railEl) return { headerBottom: 0, viewportH: getLiveViewportHeight() };
 
     const viewportH = getLiveViewportHeight();
@@ -622,6 +622,12 @@
     }
     lastViewportHeight = viewportH;
 
+    if (contentEl) {
+      const contentRect = contentEl.getBoundingClientRect();
+      const gutterCenter = Math.max(8, contentRect.left / 2);
+      railEl.style.setProperty("--rail-center-x", `${gutterCenter.toFixed(2)}px`);
+    }
+
     railEl.style.setProperty("--rail-top", `${topPx}px`);
     railEl.style.setProperty("--rail-height", `${heightPx}px`);
 
@@ -648,7 +654,7 @@
     }
     if (!shouldShow) return;
 
-    const { headerBottom } = syncVerticalRailGeometry(dom.pageProgressRail);
+    const { headerBottom } = syncVerticalRailGeometry(dom.pageProgressRail, target);
     const viewTop = headerBottom;
     const viewBottom = viewportH;
 
@@ -750,7 +756,7 @@
     }
     if (!shouldShow) return;
 
-    const { headerBottom } = syncVerticalRailGeometry(dom.sectionProgressRail);
+    const { headerBottom } = syncVerticalRailGeometry(dom.sectionProgressRail, dom.catalogGroups);
     const viewTop = headerBottom;
     const viewBottom = viewportH;
 

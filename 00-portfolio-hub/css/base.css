@@ -22,7 +22,7 @@
   --bg-subtle: light-dark(#eef0f4, #22252e);
   --bg-stage: light-dark(#f3f5f8, #14161b);
   --bg-header: light-dark(#cdd2dc, #1d2027);
-  --shadow-header: 0 5px 20px -4px light-dark(rgb(17 19 24 / 0.16), rgb(0 0 0 / 0.58));
+  --shadow-header: 0 3px 12px -4px light-dark(rgb(17 19 24 / 0.08), rgb(0 0 0 / 0.54));
 
   --text-primary: light-dark(#111318, #f4f4f5);
   --text-secondary: light-dark(#3e4452, #c2c4cc);
@@ -57,6 +57,16 @@
   --radius-md: 0.85rem;
   --radius-lg: 1.05rem;
   --radius-pill: 999px;
+
+  /* Theme-resolved fade stops (same-hue 0-alpha end prevents dark gray sRGB banding in Light mode) */
+  --fade-stop-100: light-dark(rgb(228 230 235 / 1), rgb(16 17 20 / 1));
+  --fade-stop-92: light-dark(rgb(228 230 235 / 0.94), rgb(16 17 20 / 0.92));
+  --fade-stop-84: light-dark(rgb(228 230 235 / 0.86), rgb(16 17 20 / 0.86));
+  --fade-stop-66: light-dark(rgb(228 230 235 / 0.68), rgb(16 17 20 / 0.66));
+  --fade-stop-52: light-dark(rgb(228 230 235 / 0.52), rgb(16 17 20 / 0.54));
+  --fade-stop-32: light-dark(rgb(228 230 235 / 0.32), rgb(16 17 20 / 0.32));
+  --fade-stop-16: light-dark(rgb(228 230 235 / 0.16), rgb(16 17 20 / 0.18));
+  --fade-stop-0: light-dark(rgb(228 230 235 / 0), rgb(16 17 20 / 0));
 
   /* Consistent proportional fade tokens across all pages & modals */
   --fade-v: 3.25rem;
@@ -233,11 +243,11 @@ body.is-scroll-ready .edge-fade {
   inset-block-start: 0;
   background: linear-gradient(
     to bottom,
-    var(--fade-bg, var(--bg-canvas)) 0%,
-    color-mix(in srgb, var(--fade-bg, var(--bg-canvas)) 80%, transparent) 24%,
-    color-mix(in srgb, var(--fade-bg, var(--bg-canvas)) 44%, transparent) 56%,
-    color-mix(in srgb, var(--fade-bg, var(--bg-canvas)) 14%, transparent) 82%,
-    transparent 100%
+    var(--fade-stop-100) 0%,
+    var(--fade-stop-84) 24%,
+    var(--fade-stop-52) 56%,
+    var(--fade-stop-16) 82%,
+    var(--fade-stop-0) 100%
   );
 }
 
@@ -246,11 +256,11 @@ body.is-scroll-ready .edge-fade {
   height: var(--fade-bottom, var(--fade-v));
   background: linear-gradient(
     to top,
-    var(--fade-bg, var(--bg-canvas)) 0%,
-    color-mix(in srgb, var(--fade-bg, var(--bg-canvas)) 86%, transparent) 26%,
-    color-mix(in srgb, var(--fade-bg, var(--bg-canvas)) 54%, transparent) 56%,
-    color-mix(in srgb, var(--fade-bg, var(--bg-canvas)) 20%, transparent) 82%,
-    transparent 100%
+    var(--fade-stop-100) 0%,
+    var(--fade-stop-84) 26%,
+    var(--fade-stop-52) 56%,
+    var(--fade-stop-16) 82%,
+    var(--fade-stop-0) 100%
   );
 }
 
