@@ -532,55 +532,5 @@
       "keyEditorialDecisions": "Replaced dead-end empty states with exact UI navigation paths and structured all six critical alerts around What happened → Why → Exact next action, placing a disk-mount check ahead of .stfolder recreation to prevent accidental data deletion.",
       "deliverableLinks": "Interactive Microcopy Showcase (HTML) · Compiled Microcopy Pack (PDF) · Microcopy Matrix (Markdown)"
     }
-  },
-  {
-    "id": 11,
-    "folder": "11-open-source-pr-package",
-    "title": "Open-Source Documentation PR Package (Syncthing, Click, Rich)",
-    "wave": 3,
-    "tracks": [
-      "software"
-    ],
-    "featured": false,
-    "status": "Published",
-    "summary": "Maintainers reject or stall open-source documentation PRs that lack local verification, native markup conformance, or minimal diff scope. This package prepares three verified, locally tested documentation patches for syncthing/docs, pallets/click, and Textualize/rich with portable .patch files, maintainer-ready PR drafts, and an HTML showcase.",
-    "cardSummary": "Three locally verified surgical documentation patches for Syncthing, Click, and Rich with portable .patch files and PR drafts.",
-    "tools": [
-      "Git Patches",
-      "Sphinx / reST",
-      "MyST Markdown",
-      "Python Verification",
-      "HTML5/CSS"
-    ],
-    "metric": "3 repos (Syncthing, Click, Rich) · 3 .patch files",
-    "formats": [
-      "HTML Ledger",
-      "3× .patch"
-    ],
-    "thumbnail": "./assets/thumbnails/11-open-source-pr-package.png",
-    "thumbnailAlt": "Preview of the Open-Source Documentation Contributions showcase covering Syncthing, Click, and Rich patches",
-    "liveUrl": "./deliverables/11-open-source-pr-package/html/open-source-contributions.html",
-    "sourceUrl": "../11-open-source-pr-package/",
-    "extraLinks": [
-      {
-        "label": "Contributions Showcase (HTML)",
-        "url": "./deliverables/11-open-source-pr-package/html/open-source-contributions.html"
-      },
-      {
-        "label": "Maintainer-Ready PR Drafts (MD)",
-        "url": "./deliverables/11-open-source-pr-package/pr-submissions.md"
-      },
-      {
-        "label": "Patch Manifest (JSON)",
-        "url": "./deliverables/11-open-source-pr-package/patches/repos-manifest.json"
-      }
-    ],
-    "caseStudy": {
-      "projectGoalAndAudience": "Open-source maintainers reviewing community documentation PRs expect locally verified fixes, native markup conformance, and minimal diff scope across active repositories (syncthing/docs, pallets/click, and Textualize/rich).",
-      "scopeAndOwnership": "Identified three genuine open documentation issues, authored surgical fixes matching each project's CONTRIBUTING.md and markup style, verified every change locally against source code and Sphinx builds, and packaged portable .patch files with maintainer-ready PR descriptions.",
-      "toolsAndWorkflow": "Triaged issues via the GitHub API, built and verified changes with Sphinx, Docutils, Click's CliRunner, and Rich's Console API, exported clean git format-patch diffs, and built an interactive HTML contributions ledger.",
-      "keyEditorialDecisions": "Kept each patch minimal (26–49 lines in a single file), matched native reStructuredText and MyST Markdown conventions, and verified behavioral claims empirically before drafting maintainer summaries.",
-      "deliverableLinks": "Contributions Showcase (HTML) · Maintainer-Ready PR Drafts (Markdown) · Patch Manifest (JSON)"
-    }
   }
 ]

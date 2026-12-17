@@ -1,4 +1,4 @@
-"""Synchronize all completed portfolio projects (01- through 11-) into 00-portfolio-hub/.
+"""Synchronize all completed portfolio projects (01- through 10-) into 00-portfolio-hub/.
 
 Responsibilities:
 1. Parse each project's README.md 5-part Case Study Header verbatim.
@@ -23,7 +23,7 @@ REPO_ROOT = HUB_DIR.parent
 DELIV_ROOT = HUB_DIR / "deliverables"
 MANIFEST_PATH = HUB_DIR / "data" / "projects.json"
 
-# Authoritative metadata for all 11 projects (tracks, wave, featured flags,
+# Authoritative metadata for all 10 projects (tracks, wave, featured flags,
 # accurate verified titles, concise factual 2-sentence summaries, verified tools,
 # primary liveUrl inside ./deliverables/, and key quick-access artifacts).
 PROJECT_SPECS = [
@@ -250,28 +250,6 @@ PROJECT_SPECS = [
             {"label": "Interactive Microcopy Showcase (HTML)", "url": "./deliverables/10-in-app-microcopy-pack/showcase/index.html"},
             {"label": "Compiled Microcopy Pack (PDF)", "url": "./deliverables/10-in-app-microcopy-pack/showcase/in-app-microcopy-pack.pdf"},
             {"label": "Microcopy Matrix (MD)", "url": "./deliverables/10-in-app-microcopy-pack/microcopy-matrix.md"},
-        ],
-    },
-    {
-        "id": 11,
-        "folder": "11-open-source-pr-package",
-        "title": "Open-Source Documentation PR Package (Syncthing, Click, Rich)",
-        "wave": 3,
-        "tracks": ["software"],
-        "featured": False,
-        "summary": "Maintainers reject or stall open-source documentation PRs that lack local verification, native markup conformance, or minimal diff scope. This package prepares three verified, locally tested documentation patches for syncthing/docs, pallets/click, and Textualize/rich with portable .patch files, maintainer-ready PR drafts, and an HTML showcase.",
-        "cardSummary": "Three locally verified surgical documentation patches for Syncthing, Click, and Rich with portable .patch files and PR drafts.",
-        "tools": ["Git Patches", "Sphinx / reST", "MyST Markdown", "Python Verification", "HTML5/CSS"],
-        "metric": "3 repos (Syncthing, Click, Rich) · 3 .patch files",
-        "formats": ["HTML Ledger", "3× .patch"],
-        "thumbnail": "./assets/thumbnails/11-open-source-pr-package.png",
-        "thumbnailAlt": "Preview of the Open-Source Documentation Contributions showcase covering Syncthing, Click, and Rich patches",
-        "liveUrl": "./deliverables/11-open-source-pr-package/html/open-source-contributions.html",
-        "sourceUrl": "../11-open-source-pr-package/",
-        "extraLinks": [
-            {"label": "Contributions Showcase (HTML)", "url": "./deliverables/11-open-source-pr-package/html/open-source-contributions.html"},
-            {"label": "Maintainer-Ready PR Drafts (MD)", "url": "./deliverables/11-open-source-pr-package/pr-submissions.md"},
-            {"label": "Patch Manifest (JSON)", "url": "./deliverables/11-open-source-pr-package/patches/repos-manifest.json"},
         ],
     },
 ]
@@ -617,12 +595,6 @@ def bundle_project(folder: str) -> None:
         copy_clean(src / "showcase", dst / "showcase")
         copy_clean(src / "mockups", dst / "mockups")
         for f in ("README.md", "microcopy-matrix.md", "onboarding-checklist.md"):
-            copy_clean(src / f, dst / f)
-
-    elif folder == "11-open-source-pr-package":
-        copy_clean(src / "html", dst / "html")
-        copy_clean(src / "patches", dst / "patches")
-        for f in ("README.md", "open-source-contributions.md", "pr-submissions.md"):
             copy_clean(src / f, dst / f)
     else:
         raise ValueError(f"Unhandled project folder: {folder}")

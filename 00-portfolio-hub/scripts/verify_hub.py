@@ -6,7 +6,7 @@ Checks:
 3. Local file existence for every liveUrl, extraLinks[].url, and repo sourceUrl.
 4. Live HTTP 200 verification against an ephemeral local HTTP server rooted at
    00-portfolio-hub/ (mirroring GitHub Pages deployment) for the hub core files,
-   all 11 liveUrl targets, all extraLinks targets, and every relative asset/link
+   all 10 liveUrl targets, all extraLinks targets, and every relative asset/link
    referenced by each project's landing HTML page.
 5. JavaScript syntax verification for app.js (when Node is available).
 """
@@ -98,8 +98,8 @@ def main() -> int:
 
     try:
         projects = json.loads(PROJECTS_PATH.read_text(encoding="utf-8"))
-        if not isinstance(projects, list) or len(projects) != 11:
-            failures.append(f"projects.json expected 11 projects, got {len(projects) if isinstance(projects, list) else type(projects)}")
+        if not isinstance(projects, list) or len(projects) != 10:
+            failures.append(f"projects.json expected 10 projects, got {len(projects) if isinstance(projects, list) else type(projects)}")
     except Exception as exc:
         failures.append(f"Invalid projects.json: {exc}")
         return 1
@@ -157,7 +157,7 @@ def main() -> int:
             if matched:
                 failures.append(f"Forbidden token {tok!r} found in {fpath.relative_to(REPO_ROOT)}")
 
-    print(f"PASS [Manifest Schema & Disk]: {len(projects)}/11 projects valid, all liveUrl/extraLinks/sourceUrl exist on disk, 0 forbidden tokens")
+    print(f"PASS [Manifest Schema & Disk]: {len(projects)}/10 projects valid, all liveUrl/extraLinks/sourceUrl exist on disk, 0 forbidden tokens")
 
     # 3. Node JS syntax check
     node_bin = shutil.which("node")
@@ -241,7 +241,7 @@ def main() -> int:
         httpd.shutdown()
         httpd.server_close()
 
-    print(f"PASS [HTTP 200 Audit]: Verified {http_ok} live HTTP 200 endpoints/assets across hub + all 11 bundled deliverables")
+    print(f"PASS [HTTP 200 Audit]: Verified {http_ok} live HTTP 200 endpoints/assets across hub + all 10 bundled deliverables")
 
     if failures:
         print("\nFAILURES DETECTED:")

@@ -1,5 +1,5 @@
 """Generate authentic, visually unified 640x400 (16:10) Light Editorial thumbnails
-for all 11 bundled portfolio deliverables into 00-portfolio-hub/assets/thumbnails/.
+for all 10 bundled portfolio deliverables into 00-portfolio-hub/assets/thumbnails/.
 
 Uses an ephemeral in-memory Light-Mode HTTP proxy during headless Chrome capture
 so OS dark-mode settings never create a jarring mix of dark and light thumbnails.
@@ -187,7 +187,6 @@ def main() -> int:
             ("06-release-notes-series.png", "deliverables/06-release-notes-series/html/index.html"),
             ("08-doc-automation-utility.png", "deliverables/08-doc-automation-utility/index.html"),
             ("09-ai-draft-audit.png", "deliverables/09-ai-draft-audit/report/audit-comparison.html"),
-            ("11-open-source-pr-package.png", "deliverables/11-open-source-pr-package/html/open-source-contributions.html"),
         ]
         for fname, rel in html_targets:
             out = THUMB_DIR / fname
@@ -225,7 +224,7 @@ def main() -> int:
         httpd.shutdown()
         httpd.server_close()
 
-    print("\nPASS: Generated all 11 unified Light Editorial 640x400 thumbnails.")
+    print("\nPASS: Generated all 10 unified Light Editorial 640x400 thumbnails.")
     return 0
 
 
