@@ -111,6 +111,7 @@
     samplesPageHeading: document.getElementById("samples-page-heading"),
     stickyHeader: document.querySelector(".page-sticky-header"),
     sectionProgressRail: document.getElementById("section-progress-rail"),
+    pageProgressRail: document.getElementById("page-progress-rail"),
     filterBackdrop: document.getElementById("filter-backdrop"),
     filterPopoverWrap: document.getElementById("filter-popover-wrap"),
     filterPopoverBtn: document.getElementById("filter-popover-btn"),
@@ -500,7 +501,35 @@
 
     if (dom.pageType === "samples") {
       updateSectionProgressRail();
+    } else if (dom.pageType === "experience") {
+      updateExperienceProgressRail();
     }
+  }
+
+  function updateExperienceProgressRail() {
+    if (!dom.pageProgressRail) return;
+    const fill = dom.pageProgressRail.querySelector(".page-progress-fill");
+    if (!fill) return;
+
+    const docEl = document.documentElement;
+    const scrollTop = window.scrollY || docEl.scrollTop || 0;
+    const viewportH = window.innerHeight;
+    const scrollH = Math.max(viewportH, docEl.scrollHeight);
+    const maxScroll = Math.max(0, scrollH - viewportH);
+    const wasHidden = dom.pageProgressRail.hidden;
+    const shouldShow = wasHidden ? maxScroll > 28 : maxScroll > 8;
+
+    if (!shouldShow) {
+      dom.pageProgressRail.hidden = true;
+      return;
+    }
+    if (wasHidden) {
+      dom.pageProgressRail.hidden = false;
+    }
+
+    const ratio = Math.min(1, Math.max(0, (scrollTop + viewportH) / scrollH));
+    fill.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    dom.pageProgressRail.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
   }
 
   function buildSectionProgressRail() {

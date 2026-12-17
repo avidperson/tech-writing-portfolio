@@ -170,16 +170,17 @@
   text-box-edge: cap alphabetic;
 }
 
-/* Clean blue title-case "About Me" label matching subpages */
+/* Clean blue title-case "About Me" label matching subpages' font size and style */
 .split-pill {
   display: inline-block;
   line-height: 1.1;
   padding: 0;
   background: transparent;
   color: var(--accent);
-  font-size: 0.85rem;
-  font-weight: 650;
-  letter-spacing: -0.01em;
+  font-size: 0.83rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  white-space: nowrap;
 }
 
 .split-bio-group {
@@ -743,7 +744,10 @@
 
   .split-pill {
     font-size: 0.8rem;
-    padding-inline: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0;
+    line-height: 1.1;
+    padding-inline: calc(0.72rem + 1px);
   }
 
   /* Calm Unified Hero: Portrait + Name + Accent Role + Credentials + Contact Pills (Zero Heavy Box) */
