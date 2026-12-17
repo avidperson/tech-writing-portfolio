@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="r-admin-commands" xml:lang="en-US">
+  <title>Headless Administration CLI Reference</title>
+  <shortdesc>Verified command reference for inspecting hardware health, services, firewall rules, and safe power states on <keyword keyref="os-name"/>.</shortdesc>
+  <refbody>
+    <section id="cli-table-section">
+      <title>Routine Operational Commands</title>
+      <table frame="all" rowsep="1" colsep="1">
+        <title>Essential Headless Server Commands (<keyword keyref="product-name"/>)</title>
+        <tgroup cols="3">
+          <colspec colname="c1" colwidth="36%"/>
+          <colspec colname="c2" colwidth="22%"/>
+          <colspec colname="c3" colwidth="42%"/>
+          <thead>
+            <row>
+              <entry>Command</entry>
+              <entry>Category</entry>
+              <entry>Purpose &amp; Expected Output</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><codeph>vcgencmd get_throttled</codeph></entry>
+              <entry>Hardware Health</entry>
+              <entry>Reports under-voltage or thermal throttling flags; <codeph>throttled=0x0</codeph> indicates healthy power and cooling.</entry>
+            </row>
+            <row>
+              <entry><codeph>vcgencmd measure_temp</codeph></entry>
+              <entry>Hardware Health</entry>
+              <entry>Prints current SoC temperature in degrees Celsius (for example, <codeph>temp=48.2'C</codeph>).</entry>
+            </row>
+            <row>
+              <entry><codeph>sudo sshd -t</codeph></entry>
+              <entry>SSH Hardening</entry>
+              <entry>Validates <filepath>/etc/ssh/sshd_config</filepath> and drop-in files without restarting active sessions.</entry>
+            </row>
+            <row>
+              <entry><codeph>sudo systemctl reload ssh</codeph></entry>
+              <entry>SSH Hardening</entry>
+              <entry>Applies validated OpenSSH configuration changes cleanly without dropping existing connections.</entry>
+            </row>
+            <row>
+              <entry><codeph>sudo ufw status verbose</codeph></entry>
+              <entry>Firewall</entry>
+              <entry>Displays active UFW state, default policies, and allowed inbound ports (including TCP <keyword keyref="ssh-port"/>).</entry>
+            </row>
+            <row>
+              <entry><codeph>sudo journalctl -u ssh -n 50</codeph></entry>
+              <entry>Diagnostics</entry>
+              <entry>Prints the 50 most recent OpenSSH authentication and daemon log entries.</entry>
+            </row>
+            <row>
+              <entry><codeph>timedatectl status</codeph></entry>
+              <entry>Time Sync</entry>
+              <entry>Verifies system clock synchronization and <codeph>systemd-timesyncd</codeph> status.</entry>
+            </row>
+            <row>
+              <entry><codeph>sudo raspi-config</codeph></entry>
+              <entry>System Setup</entry>
+              <entry>Opens the interactive terminal utility for locale, hostname, SPI/I2C interfaces, and boot order.</entry>
+            </row>
+            <row>
+              <entry><codeph>sudo shutdown -h now</codeph></entry>
+              <entry>Power Control</entry>
+              <entry>Flushes ext4 buffers and halts the system safely prior to removing USB-C power.</entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+  </refbody>
+</reference>

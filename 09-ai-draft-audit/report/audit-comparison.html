@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Side-by-side technical fact-check audit comparing an unedited AI-generated Syncthing draft against official Syncthing documentation.">
+  <title>AI Draft Audit Report: Syncthing .stignore &amp; File Versioning</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230369a1'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%23ffffff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="report-header">
+      <p class="eyebrow">Technical Verification &amp; Editorial Audit Report</p>
+      <h1>AI Draft vs. Verified Revision: Syncthing <code>.stignore</code> &amp; File Versioning</h1>
+      <p class="report-subtitle">
+        Line-by-line factual audit of <code>01-raw-ai-draft.md</code> verified against official Syncthing documentation (<code>docs.syncthing.net/users/ignoring.html</code>, <code>users/versioning.html</code>, <code>users/config.html</code>, and <code>syncthing(1)</code>).
+      </p>
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-value">12</span>
+          <span class="kpi-label">Total Defects Logged</span>
+        </div>
+        <div class="kpi-card is-critical">
+          <span class="kpi-value">3</span>
+          <span class="kpi-label">Critical (Data Loss / Fake CLI)</span>
+        </div>
+        <div class="kpi-card is-high">
+          <span class="kpi-value">5</span>
+          <span class="kpi-label">High (Syntax / XML Unit / Contract)</span>
+        </div>
+        <div class="kpi-card is-verified">
+          <span class="kpi-value">100%</span>
+          <span class="kpi-label">Resolved in Final RAG Guide</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <h2>1. Side-by-Side Defect Audit Log (AUD-01 – AUD-12)</h2>
+
+      <div class="audit-list">
+        <article class="audit-card">
+          <div class="audit-card-head">
+            <div class="audit-card-title">
+              <span class="audit-id">AUD-01</span>
+              <span class="sev-badge sev-critical">Critical</span>
+              <span>Behavioral Hallucination — <code>.stignore</code> Sync Propagation</span>
+            </div>
+            <span class="audit-source">01-raw-ai-draft.md:13 | users/ignoring.html</span>
+          </div>
+          <div class="compare-grid">
+            <div class="compare-col is-draft">
+              <span class="col-label">Unedited AI Draft (Incorrect)</span>
+              <p>"Once you save this file on one device, Syncthing automatically synchronizes <code>.stignore</code> to every connected peer so the entire cluster shares the exact same exclusions."</p>
+            </div>
+            <div class="compare-col is-verified">
+              <span class="col-label">Verified Revision (docs.syncthing.net)</span>
+              <p><code>.stignore</code> is strictly local to each host and is <strong>never</strong> synchronized. Share common exclusions by storing patterns in a separate synced file (e.g., <code>.stglobalignore</code>) and loading it locally via <code>#include .stglobalignore</code>.</p>
+            </div>
+          </div>
+          <div class="impact-note"><strong>Operational Risk:</strong> Unconfigured peer devices upload build artifacts and local secrets because operators assume <code>.stignore</code> propagated cluster-wide.</div>
+        </article>
+
+        <article class="audit-card">
+          <div class="audit-card-head">
+            <div class="audit-card-title">
+              <span class="audit-id">AUD-02</span>
+              <span class="sev-badge sev-high">High</span>
+              <span>Syntax Error — <code>#</code> and Inline <code>//</code> Comments in <code>.stignore</code></span>
+            </div>
+            <span class="audit-source">01-raw-ai-draft.md:15–26 | users/ignoring.html</span>
+          </div>
+          <div class="compare-grid">
+            <div class="compare-col is-draft">
+              <span class="col-label">Unedited AI Draft (Incorrect)</span>
+              <p>"Just like <code>.gitignore</code>, you can add comments using <code>#</code> and put inline notes at the end of a line... <code>*.log // temporary application logs</code>."</p>
+            </div>
+            <div class="compare-col is-verified">
+              <span class="col-label">Verified Revision (docs.syncthing.net)</span>
+              <p>Only lines starting at column 1 with <code>//</code> act as comments. Lines starting with <code>#</code> (except <code>#include</code>) match literal filenames beginning with <code>#</code>, and mid-line <code>//</code> matches literal characters.</p>
+            </div>
+          </div>
+          <div class="impact-note"><strong>Operational Risk:</strong> Pattern <code>*.log // temporary application logs</code> never matches any <code>.log</code> file, silently synchronizing gigabytes of log files.</div>
+        </article>
+
+        <article class="audit-card">
+          <div class="audit-card-head">
+            <div class="audit-card-title">
+              <span class="audit-id">AUD-03</span>
+              <span class="sev-badge sev-high">High</span>
+              <span>Syntax Error — Bundled <code>(?di)</code> Modifier Prefix</span>
+            </div>
+            <span class="audit-source">01-raw-ai-draft.md:15, 27–28 | users/ignoring.html</span>
+          </div>
+          <div class="compare-grid">
+            <div class="compare-col is-draft">
+              <span class="col-label">Unedited AI Draft (Incorrect)</span>
+              <p>"Combine the delete-if-empty and case-insensitive flags together into <code>(?di)</code>: <code>(?di).DS_Store</code> and <code>(?di)thumbs.db</code>."</p>
+            </div>
+            <div class="compare-col is-verified">
+              <span class="col-label">Verified Revision (docs.syncthing.net)</span>
+              <p>Syncthing forbids bundling modifier letters inside one parenthetical. Prefixes must be written separately in any order: <code>(?d)(?i).DS_Store</code> and <code>(?d)(?i)thumbs.db</code>.</p>
+            </div>
+          </div>
+          <div class="impact-note"><strong>Operational Risk:</strong> Invalid <code>(?di)</code> rules fail to match OS metadata files, causing remote directory deletions to stall with non-empty folder errors.</div>
+        </article>
+
+        <article class="audit-card">
+          <div class="audit-card-head">
+            <div class="audit-card-title">
+              <span class="audit-id">AUD-04</span>
+              <span class="sev-badge sev-high">High</span>
+              <span>Logic Error — Inverted <code>!</code> Negation Precedence</span>
+            </div>
+            <span class="audit-source">01-raw-ai-draft.md:15, 22–24 | users/ignoring.html</span>
+          </div>
+          <div class="compare-grid">
+            <div class="compare-col is-draft">
+              <span class="col-label">Unedited AI Draft (Incorrect)</span>
+              <p>"Place the broad rule first and override it below with <code>!</code>: <code>*.env</code> followed by <code>!.env.example</code>."</p>
+            </div>
+            <div class="compare-col is-verified">
+              <span class="col-label">Verified Revision (docs.syncthing.net)</span>
+              <p>Syncthing evaluates <code>.stignore</code> sequentially using <strong>first-match-wins</strong> logic. Place negation exceptions <strong>above</strong> broader exclusion patterns: <code>!/.env.example</code> before <code>.env</code> and <code>.env.*</code>.</p>
+            </div>
+          </div>
+          <div class="impact-note"><strong>Operational Risk:</strong> Confusing <code>.gitignore</code> last-match-wins with Syncthing first-match-wins leaves negated files permanently ignored.</div>
+        </article>
+
+        <article class="audit-card">
+          <div class="audit-card-head">
+            <div class="audit-card-title">
+              <span class="audit-id">AUD-05</span>
+              <span class="sev-badge sev-critical">Critical</span>
+              <span>Hallucinated CLI Commands &amp; Flags</span>
+            </div>
+            <span class="audit-source">01-raw-ai-draft.md:33, 43 | syncthing(1)</span>
+          </div>
+          <div class="compare-grid">
+            <div class="compare-col is-draft">
+              <span class="col-label">Unedited AI Draft (Incorrect)</span>
+              <p><code>syncthing --validate-ignore ~/Sync/.stignore</code> and <code>syncthing versioning --enable staggered --folder default</code>.</p>
+            </div>
+            <div class="compare-col is-verified">
+              <span class="col-label">Verified Revision (docs.syncthing.net)</span>
+              <p>Neither flag nor subcommand exists in <code>syncthing</code>. Use <code>syncthing paths</code> to locate configuration files, <code>syncthing cli config folders &lt;id&gt; ...</code> for live CLI changes, or the Web GUI.</p>
+            </div>
+          </div>
+          <div class="impact-note"><strong>Operational Risk:</strong> Every terminal command in the draft fails immediately with an unknown flag/subcommand error during automation or onboarding.</div>
+        </article>
+
+        <article class="audit-card">
+          <div class="audit-card-head">
+            <div class="audit-card-title">
+              <span class="audit-id">AUD-06</span>
+              <span class="sev-badge sev-critical">Critical</span>
+              <span>Behavioral Hallucination — Local vs. Remote Versioning Trigger</span>
+            </div>
+            <span class="audit-source">01-raw-ai-draft.md:46 | users/versioning.html</span>
+          </div>
+          <div class="compare-grid">
+            <div class="compare-col is-draft">
+              <span class="col-label">Unedited AI Draft (Incorrect)</span>
+              <p>"Automatically backs up every local save and local deletion on the machine where you edit files, so even if you delete a file on your laptop while offline, Syncthing immediately saves a copy for you."</p>
+            </div>
+            <div class="compare-col is-verified">
+              <span class="col-label">Verified Revision (docs.syncthing.net)</span>
+              <p>File Versioning triggers <strong>only</strong> when a file is replaced or deleted by an incoming update from a <strong>remote device</strong>. Direct local edits or deletions are never archived on the originating machine.</p>
+            </div>
+          </div>
+          <div class="impact-note"><strong>Operational Risk:</strong> Severe data-loss hazard: operators expecting local undo protection lose files permanently unless versioning is enabled on remote peers.</div>
+        </article>
+
+        <article class="audit-card">
+          <div class="audit-card-head">
+            <div class="audit-card-title">
+              <span class="audit-id">AUD-07</span>
+              <span class="sev-badge sev-medium">Medium</span>
+              <span>Fabricated Web GUI Navigation Paths &amp; Labels</span>
+            </div>
+            <span class="audit-source">01-raw-ai-draft.md:13, 40 | Web GUI Reference</span>
+          </div>
+          <div class="compare-grid">
+            <div class="compare-col is-draft">
+              <span class="col-label">Unedited AI Draft (Incorrect)</span>
+              <p><strong>Settings</strong> &gt; <strong>Sync Rules</strong> &gt; <strong>Exclusions</strong> and <strong>Folder Options</strong> &gt; <strong>Backup History</strong> &gt; <strong>Retention Mode</strong>.</p>
+            </div>
+            <div class="compare-col is-verified">
+              <span class="col-label">Verified Revision (docs.syncthing.net)</span>
+              <p><strong>Folders</strong> &gt; <em>(expand folder)</em> &gt; <strong>Edit</strong> &gt; <strong>Ignore Patterns</strong> tab, and <strong>Edit</strong> &gt; <strong>File Versioning</strong> tab.</p>
+            </div>
+          </div>
+          <div class="impact-note"><strong>Operational Risk:</strong> Users cannot locate settings in the Web GUI and abandon configuration or edit <code>config.xml</code> while Syncthing is running.</div>
+        </article>
+
+        <article class="audit-card">
+          <div class="audit-card-head">
+            <div class="audit-card-title">
+              <span class="audit-id">AUD-08</span>
+              <span class="sev-badge sev-medium">Medium</span>
+              <span>Wrong Archive Folder &amp; Timestamp Filename Convention</span>
+            </div>
+            <span class="audit-source">01-raw-ai-draft.md:46 | users/versioning.html</span>
+          </div>
+          <div class="compare-grid">
+            <div class="compare-col is-draft">
+              <span class="col-label">Unedited AI Draft (Incorrect)</span>
+              <p>"Archived into a hidden <code>.syncthing-versions/</code> folder using numbered filenames such as <code>report.md.v1</code> and <code>report.md.bak</code>."</p>
+            </div>
+            <div class="compare-col is-verified">
+              <span class="col-label">Verified Revision (docs.syncthing.net)</span>
+              <p>Default archive directory is <code>.stversions/</code> inside the folder root. Simple and Staggered strategies insert <code>~YYYYMMDD-HHMMSS</code> before the extension (e.g., <code>report~20261212-093015.md</code>).</p>
+            </div>
+          </div>
+          <div class="impact-note"><strong>Operational Risk:</strong> Recovery scripts and operators searching for <code>.syncthing-versions/</code> or <code>*.bak</code> fail to find archived revisions during incidents.</div>
+        </article>
+
+        <article class="audit-card">
+          <div class="audit-card-head">
+            <div class="audit-card-title">
+              <span class="audit-id">AUD-09</span>
+              <span class="sev-badge sev-high">High</span>
+              <span>XML Unit Mismatch — <code>maxAge</code> Stored in Seconds, Not Days</span>
+            </div>
+            <span class="audit-source">01-raw-ai-draft.md:48–53 | users/versioning.html</span>
+          </div>
+          <div class="compare-grid">
+            <div class="compare-col is-draft">
+              <span class="col-label">Unedited AI Draft (Incorrect)</span>
+              <p>"Configure a 365-day retention window directly inside <code>config.xml</code> by setting <code>&lt;param key=&quot;maxAge&quot; val=&quot;365&quot;/&gt;</code>."</p>
+            </div>
+            <div class="compare-col is-verified">
+              <span class="col-label">Verified Revision (docs.syncthing.net)</span>
+              <p>The Web GUI accepts <strong>days</strong>, but <code>config.xml</code> stores <code>maxAge</code> in <strong>seconds</strong> (<code>val="31536000"</code> = 365 days; <code>0</code> = keep forever).</p>
+            </div>
+          </div>
+          <div class="impact-note"><strong>Operational Risk:</strong> Setting <code>val="365"</code> in XML silently purges all archived versions after <strong>6 minutes and 5 seconds</strong> instead of one year.</div>
+        </article>
+
+        <article class="audit-card">
+          <div class="audit-card-head">
+            <div class="audit-card-title">
+              <span class="audit-id">AUD-10</span>
+              <span class="sev-badge sev-high">High</span>
+              <span>Wrong External Versioning Tokens &amp; Deletion Responsibility</span>
+            </div>
+            <span class="audit-source">01-raw-ai-draft.md:55–61 | users/versioning.html</span>
+          </div>
+          <div class="compare-grid">
+            <div class="compare-col is-draft">
+              <span class="col-label">Unedited AI Draft (Incorrect)</span>
+              <p>"Point to a custom backup script using <code>{folder} {file}</code>... your script simply copies the file, and Syncthing deletes the original automatically."</p>
+            </div>
+            <div class="compare-col is-verified">
+              <span class="col-label">Verified Revision (docs.syncthing.net)</span>
+              <p>Official tokens are <code>%FOLDER_PATH%</code> (absolute root) and <code>%FILE_PATH%</code> (relative path). The script <strong>must move or delete</strong> the original file itself before returning exit code <code>0</code>.</p>
+            </div>
+          </div>
+          <div class="impact-note"><strong>Operational Risk:</strong> Unexpanded <code>{folder}</code> strings fail immediately, and a copy-only script causes Syncthing to abort replacing the file with a pull error.</div>
+        </article>
+
+        <article class="audit-card">
+          <div class="audit-card-head">
+            <div class="audit-card-title">
+              <span class="audit-id">AUD-11</span>
+              <span class="sev-badge sev-medium">Medium</span>
+              <span>Incorrect Default OS Paths for <code>config.xml</code></span>
+            </div>
+            <span class="audit-source">01-raw-ai-draft.md:36 | users/config.html</span>
+          </div>
+          <div class="compare-grid">
+            <div class="compare-col is-draft">
+              <span class="col-label">Unedited AI Draft (Incorrect)</span>
+              <p>"Syncthing stores <code>config.xml</code> in <code>/etc/syncthing/config.xml</code> on Linux and <code>C:\ProgramData\Syncthing\config.xml</code> on Windows."</p>
+            </div>
+            <div class="compare-col is-verified">
+              <span class="col-label">Verified Revision (docs.syncthing.net)</span>
+              <p>Per-user defaults: <code>$XDG_STATE_HOME/syncthing</code> (<code>~/.local/state/syncthing</code>, fallback <code>~/.config/syncthing</code>) on Linux, <code>~/Library/Application Support/Syncthing</code> on macOS, and <code>%LOCALAPPDATA%\Syncthing</code> on Windows.</p>
+            </div>
+          </div>
+          <div class="impact-note"><strong>Operational Risk:</strong> Operators waste time searching nonexistent system-wide directories instead of inspecting active directories with <code>syncthing paths</code>.</div>
+        </article>
+
+        <article class="audit-card">
+          <div class="audit-card-head">
+            <div class="audit-card-title">
+              <span class="audit-id">AUD-12</span>
+              <span class="sev-badge sev-medium">Medium</span>
+              <span>Structural Flaws Breaking Human Scanning &amp; RAG Retrieval</span>
+            </div>
+            <span class="audit-source">01-raw-ai-draft.md:7–61 | Editorial Audit</span>
+          </div>
+          <div class="compare-grid">
+            <div class="compare-col is-draft">
+              <span class="col-label">Unedited AI Draft (Defective Structure)</span>
+              <p>Vague headings (<code>Overview</code>, <code>Configuration</code>, <code>More Options</code>), bundled multi-concept prose paragraphs, unresolved pronouns (<em>"this feature"</em>, <em>"it"</em>), and marketing fluff (<em>"effortless"</em>, <em>"bulletproof"</em>).</p>
+            </div>
+            <div class="compare-col is-verified">
+              <span class="col-label">Verified Revision (Retrieval-Ready)</span>
+              <p>Self-contained, entity-explicit H2/H3 headings, front-loaded summary sentences per chunk, explicit parameter tables with defaults and units, and zero dangling pronouns across section boundaries.</p>
+            </div>
+          </div>
+          <div class="impact-note"><strong>Operational Risk:</strong> Embedding splitters and AI assistants retrieve contextless paragraphs ("When enabled, this feature...") without knowing which feature or scope applies.</div>
+        </article>
+      </div>
+
+      <h2>2. Key Code &amp; Configuration Diffs</h2>
+
+      <div class="code-diff-grid">
+        <div class="code-box is-bad">
+          <div class="code-box-head">AI Draft — Broken .stignore (AUD-02, AUD-03, AUD-04)</div>
+          <pre><code># Ignore dependency caches and logs
+node_modules/
+*.log // temporary application logs
+
+*.env
+!.env.example
+
+(?di).DS_Store
+(?di)thumbs.db</code></pre>
+        </div>
+        <div class="code-box is-good">
+          <div class="code-box-head">Verified Revision — Valid Syncthing .stignore</div>
+          <pre><code>// Keep template synced (placed ABOVE broader .env rules)
+!/.env.example
+.env
+.env.*
+
+// Dependency caches and temporary application logs
+node_modules
+*.log
+
+// Deletable, case-insensitive OS metadata
+(?d)(?i).DS_Store
+(?d)(?i)thumbs.db</code></pre>
+        </div>
+      </div>
+
+      <div class="code-diff-grid">
+        <div class="code-box is-bad">
+          <div class="code-box-head">AI Draft — Staggered XML (AUD-09: Purges in 6m 5s)</div>
+          <pre><code>&lt;versioning type="staggered"&gt;
+    &lt;param key="maxAge" val="365"/&gt;
+&lt;/versioning&gt;</code></pre>
+        </div>
+        <div class="code-box is-good">
+          <div class="code-box-head">Verified Revision — Staggered XML (365 Days in Seconds)</div>
+          <pre><code>&lt;versioning type="staggered"&gt;
+    &lt;param key="cleanInterval" val="3600"/&gt;
+    &lt;param key="maxAge" val="31536000"/&gt;
+&lt;/versioning&gt;</code></pre>
+        </div>
+      </div>
+    </main>
+
+    <footer class="report-footer">
+      Audit conducted by Armen Vardanyan (<code>09-ai-draft-audit/</code>). Source verification baseline: official Syncthing documentation (<code>docs.syncthing.net</code>). See <code>03-final-retrieval-ready-guide.md</code> for the production RAG-ready replacement guide.
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,341 @@
+/* ==========================================================================
+   SOP-DOC-001 Print & Screen Stylesheet — Enterprise Controlled SOP (US Letter)
+   ========================================================================== */
+
+:root {
+  --navy: #0f2942;
+  --blue: #0369a1;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+  --subtle: #f8fafc;
+  --font-sans: "Segoe UI", "Inter", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --font-mono: Consolas, "Cascadia Code", ui-monospace, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+@page {
+  size: letter portrait;
+  margin: 0.66in 0.68in 0.66in 0.68in;
+  @top-left {
+    content: "SOP-DOC-001 · Technical Documentation Review, Approval, and Release SOP";
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.5pt;
+    color: #475569;
+    border-bottom: 0.6pt solid #cbd5e1;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+  }
+  @top-right {
+    content: "v2.0 · EFFECTIVE";
+    font-family: Consolas, monospace;
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: #0369a1;
+    border-bottom: 0.6pt solid #cbd5e1;
+    padding-bottom: 4pt;
+    margin-bottom: 8pt;
+  }
+  @bottom-left {
+    content: "Controlled Document — Effective 2026-12-13 · Verify Current Version Before Use";
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.3pt;
+    color: #64748b;
+    border-top: 0.6pt solid #cbd5e1;
+    padding-top: 4pt;
+  }
+  @bottom-right {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 7.5pt;
+    font-weight: 700;
+    color: #0f2942;
+    border-top: 0.6pt solid #cbd5e1;
+    padding-top: 4pt;
+  }
+}
+
+@page :first {
+  @top-left { content: none; border: none; }
+  @top-right { content: none; border: none; }
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 9pt;
+  line-height: 1.38;
+  color: var(--ink);
+  background: #ffffff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.cover-banner {
+  background: var(--navy);
+  color: #ffffff;
+  padding: 18pt 20pt;
+  border-radius: 7px;
+  margin-bottom: 12pt;
+}
+
+.cover-kicker {
+  font-size: 8pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #bae6fd;
+  text-transform: uppercase;
+  margin-bottom: 5pt;
+}
+
+.cover-banner h1 {
+  margin: 0 0 5pt 0;
+  font-size: 18pt;
+  line-height: 1.2;
+  font-weight: 800;
+  color: #ffffff;
+  border: none;
+  padding: 0;
+}
+
+.cover-sub {
+  margin: 0;
+  font-size: 9.8pt;
+  color: #e2e8f0;
+}
+
+.section-label {
+  font-size: 10pt;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 10pt 0 4pt 0;
+  break-after: avoid;
+}
+
+h1.chapter-title {
+  font-size: 13pt;
+  font-weight: 800;
+  color: var(--navy);
+  margin: 11pt 0 5pt 0;
+  padding-bottom: 2.5pt;
+  border-bottom: 1.8pt solid var(--blue);
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+h2.subsection-title {
+  font-size: 10.2pt;
+  font-weight: 700;
+  color: var(--blue);
+  margin: 8.5pt 0 3.5pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+p {
+  margin: 0 0 4.5pt 0;
+  orphans: 3;
+  widows: 3;
+}
+
+ul, ol {
+  margin: 0 0 5pt 0;
+  padding-left: 16pt;
+}
+
+li {
+  margin-bottom: 2.5pt;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 8.3pt;
+  background: #f1f5f9;
+  padding: 0.5pt 3pt;
+  border-radius: 3px;
+  color: var(--navy);
+}
+
+/* Tables */
+.table-caption {
+  font-size: 8.8pt;
+  font-weight: 700;
+  color: var(--navy);
+  margin: 7pt 0 3pt 0;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 8pt;
+  font-size: 8.2pt;
+  line-height: 1.32;
+}
+
+thead {
+  display: table-header-group;
+}
+
+tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+th, td {
+  border: 0.7pt solid var(--border);
+  padding: 3.8pt 5.5pt;
+  text-align: left;
+  vertical-align: top;
+}
+
+td.nowrap, th.nowrap {
+  white-space: nowrap;
+}
+
+thead th {
+  background: var(--navy);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 8pt;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--subtle);
+}
+
+table.doc-control td.dc-key {
+  background: #e0f2fe;
+  color: var(--navy);
+  font-weight: 700;
+  width: 18%;
+}
+
+table.doc-control td.dc-val {
+  background: #ffffff;
+  width: 32%;
+}
+
+/* RACI Cells */
+table.raci th:not(:first-child),
+table.raci td:not(:first-child) {
+  text-align: center;
+  width: 10.5%;
+}
+
+td.raci-R { background: #e0f2fe !important; color: #0369a1; font-weight: 800; }
+td.raci-A { background: #fee2e2 !important; color: #991b1b; font-weight: 800; }
+td.raci-C { background: #fef3c7 !important; color: #92400e; font-weight: 800; }
+td.raci-I { background: #f1f5f9 !important; color: #475569; font-weight: 700; }
+
+/* Callouts */
+.callout {
+  border: 0.8pt solid var(--border);
+  border-left-width: 3.5pt;
+  border-radius: 4px;
+  padding: 7pt 9pt;
+  margin: 7pt 0 8pt 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.callout-policy { background: #f0f9ff; border-left-color: #0369a1; }
+.callout-audit { background: #f0fdf4; border-left-color: #15803d; }
+.callout-escalation { background: #fef2f2; border-left-color: #b91c1c; }
+
+.callout-title {
+  font-size: 8.6pt;
+  font-weight: 800;
+  margin-bottom: 2.5pt;
+}
+
+.callout-policy .callout-title { color: #0c4a6e; }
+.callout-audit .callout-title { color: #166534; }
+.callout-escalation .callout-title { color: #991b1b; }
+
+.callout p { margin: 0; font-size: 8.5pt; }
+
+/* TOC Card on Page 1 */
+.toc-box {
+  border: 0.8pt solid var(--border);
+  border-radius: 5px;
+  padding: 9pt 12pt;
+  background: #f8fafc;
+  margin-top: 8pt;
+}
+
+.toc-box h2 {
+  margin: 0 0 6pt 0;
+  font-size: 10.5pt;
+  color: var(--navy);
+  border-bottom: 1pt solid var(--border);
+  padding-bottom: 3pt;
+}
+
+.toc-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  columns: 2;
+  column-gap: 18pt;
+  font-size: 8.4pt;
+}
+
+.toc-list li {
+  margin-bottom: 3.5pt;
+  break-inside: avoid;
+}
+
+.toc-list a {
+  color: var(--navy);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.toc-list a:hover {
+  text-decoration: underline;
+}
+
+.page-break {
+  break-before: page;
+  page-break-before: always;
+}
+
+/* Appendix A Full-Page Flowchart */
+.appendix-page {
+  break-before: page;
+  page-break-before: always;
+}
+
+.flowchart-frame {
+  border: 0.8pt solid var(--border);
+  border-radius: 5px;
+  padding: 6pt;
+  background: #ffffff;
+  text-align: center;
+}
+
+.flowchart-frame img {
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  max-height: 8.15in;
+  object-fit: contain;
+}
+
+@media screen {
+  body {
+    background: #e2e8f0;
+    padding: 24px;
+  }
+  main.document {
+    max-width: 8.5in;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 0.72in;
+    box-shadow: 0 8px 28px rgb(15 23 42 / 0.14);
+  }
+}

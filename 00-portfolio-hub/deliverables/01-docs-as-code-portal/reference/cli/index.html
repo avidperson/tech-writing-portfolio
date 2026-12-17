@@ -1,0 +1,1521 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Unofficial Docs-as-Code product documentation portal for Syncthing continuous file synchronization, structured with the Diátaxis framework.">
+      
+      
+        <meta name="author" content="Armen Vardanyan">
+      
+      
+      
+        <link rel="prev" href="../configuration/">
+      
+      
+        <link rel="next" href="../troubleshooting/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>CLI Commands & Flags Reference - Syncthing Operations & Administration Portal</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#cli-commands-flags-reference" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="../.." title="Syncthing Operations &amp; Administration Portal" class="md-header__button md-logo" aria-label="Syncthing Operations & Administration Portal" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Syncthing Operations & Administration Portal
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              CLI Commands & Flags Reference
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="custom" data-md-color-accent="blue"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="light-blue"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../.." class="md-tabs__link">
+          
+  
+  
+  Overview & Architecture
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../tutorials/quickstart/" class="md-tabs__link">
+          
+  
+  
+  Tutorials
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../how-to/ignore-patterns/" class="md-tabs__link">
+          
+  
+  
+  How-To Guides
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../configuration/" class="md-tabs__link">
+          
+  
+  
+  Reference
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Syncthing Operations &amp; Administration Portal" class="md-nav__button md-logo" aria-label="Syncthing Operations & Administration Portal" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Syncthing Operations & Administration Portal
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview & Architecture
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Overview & Architecture
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    System Architecture Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tutorials/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart: Pair & Sync Two Devices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    How-To Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    How-To Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/ignore-patterns/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Exclude Files with .stignore
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/file-versioning/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configure File Versioning
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/folder-types/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Enforce Folder Sync Modes
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../how-to/remote-gui-ssh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tunnel Remote GUI Over SSH
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../configuration/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Configuration & Paths Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Commands & Flags Reference
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CLI Commands & Flags Reference
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#synopsis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synopsis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-subcommands-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Subcommands Reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-command-line-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Command-Line Flags
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Command-Line Flags">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shared-path-flags-serve-generate-paths-device-id-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared Path Flags (serve, generate, paths, device-id, cli)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serve-runtime-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        serve Runtime Flags
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generate-decrypt-specific-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        generate &amp; decrypt Specific Flags
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Environment Variables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-process-exit-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Process Exit Codes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../troubleshooting/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Troubleshooting Matrix
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#synopsis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Synopsis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1-subcommands-reference" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Subcommands Reference
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-command-line-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Command-Line Flags
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Command-Line Flags">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#shared-path-flags-serve-generate-paths-device-id-cli" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Shared Path Flags (serve, generate, paths, device-id, cli)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#serve-runtime-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        serve Runtime Flags
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#generate-decrypt-specific-flags" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        generate &amp; decrypt Specific Flags
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-environment-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Environment Variables
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-process-exit-codes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Process Exit Codes
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="cli-commands-flags-reference">CLI Commands &amp; Flags Reference<a class="headerlink" href="#cli-commands-flags-reference" title="Permanent link">&para;</a></h1>
+<p>Command-line specification for the <code>syncthing</code> binary, covering subcommands, runtime flags, environment variables, and process exit codes.</p>
+<h2 id="synopsis">Synopsis<a class="headerlink" href="#synopsis" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>syncthing [serve] [--home=&lt;dir&gt; | --config=&lt;dir&gt; --data=&lt;dir&gt;] [serve flags]
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>syncthing generate [--home=&lt;dir&gt; | --config=&lt;dir&gt; --data=&lt;dir&gt;] [generate flags]
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>syncthing cli [--gui-address=&lt;addr&gt;] [--gui-apikey=&lt;key&gt;] &lt;command&gt; [subcommand...]
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>syncthing decrypt --to=&lt;dir&gt; [--password=&lt;pw&gt;] &lt;encrypted-folder-path&gt;
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>syncthing paths [--home=&lt;dir&gt; | --config=&lt;dir&gt; --data=&lt;dir&gt;]
+<a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a>syncthing device-id [--home=&lt;dir&gt; | --config=&lt;dir&gt;]
+</code></pre></div>
+<p><em>(Invoking <code>syncthing</code> without a subcommand defaults to <code>syncthing serve</code>.)</em></p>
+<hr />
+<h2 id="1-subcommands-reference">1. Subcommands Reference<a class="headerlink" href="#1-subcommands-reference" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Subcommand</th>
+<th style="text-align: left;">Operational Behavior</th>
+<th style="text-align: left;">Example Invocation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>serve</code></td>
+<td style="text-align: left;">Starts the Syncthing synchronization engine, Web GUI/REST listener, and optional supervisor process (default subcommand).</td>
+<td style="text-align: left;"><code>syncthing serve --no-browser</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>generate</code></td>
+<td style="text-align: left;">Creates <code>config.xml</code>, <code>cert.pem</code>, and <code>key.pem</code> in the target config directory (if missing) or updates Web GUI credentials offline without starting the sync engine.</td>
+<td style="text-align: left;"><code>syncthing generate --gui-user=admin --gui-password=-</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>cli</code></td>
+<td style="text-align: left;">Connects to a running Syncthing instance over its REST API to inspect system status, query errors, or mutate <code>config.xml</code> live.</td>
+<td style="text-align: left;"><code>syncthing cli show system</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>paths</code></td>
+<td style="text-align: left;">Prints all active resolved filesystem paths (<code>config.xml</code>, certificates, database, log files, audit logs, and default folder) and exits.</td>
+<td style="text-align: left;"><code>syncthing paths</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>device-id</code></td>
+<td style="text-align: left;">Prints the local node's 56-character <strong>Device ID</strong> derived from <code>cert.pem</code> to <code>stdout</code> and exits.</td>
+<td style="text-align: left;"><code>syncthing device-id</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>decrypt</code></td>
+<td style="text-align: left;">Verifies and decrypts an offline copy of a <strong>Receive Encrypted</strong> folder (<code>*.syncthing-enc</code>) into a destination directory using its encryption password.</td>
+<td style="text-align: left;"><code>syncthing decrypt --to=/tmp/out /srv/enc-folder</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>upgrade</code></td>
+<td style="text-align: left;">Checks for or applies an upstream binary upgrade (<code>--check</code> checks only). Disabled in most Linux distribution packages built with <code>-no-upgrade</code>.</td>
+<td style="text-align: left;"><code>syncthing upgrade --check</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-command-line-flags">2. Command-Line Flags<a class="headerlink" href="#2-command-line-flags" title="Permanent link">&para;</a></h2>
+<h3 id="shared-path-flags-serve-generate-paths-device-id-cli">Shared Path Flags (<code>serve</code>, <code>generate</code>, <code>paths</code>, <code>device-id</code>, <code>cli</code>)<a class="headerlink" href="#shared-path-flags-serve-generate-paths-device-id-cli" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Flag</th>
+<th style="text-align: left;">Value Type</th>
+<th style="text-align: left;">Constraints &amp; Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>--home=&lt;dir&gt;</code></td>
+<td style="text-align: left;"><code>path</code></td>
+<td style="text-align: left;">Sets a unified directory for both configuration files and the index database. Mutually exclusive with <code>--config</code> and <code>--data</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--config=&lt;dir&gt;</code></td>
+<td style="text-align: left;"><code>path</code></td>
+<td style="text-align: left;">Sets the directory holding <code>config.xml</code> and TLS certificates (<code>cert.pem</code>, <code>key.pem</code>). Cannot combine with <code>--home</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--data=&lt;dir&gt;</code></td>
+<td style="text-align: left;"><code>path</code></td>
+<td style="text-align: left;">Sets the directory holding the index database and state files. Cannot combine with <code>--home</code>.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="serve-runtime-flags"><code>serve</code> Runtime Flags<a class="headerlink" href="#serve-runtime-flags" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Flag</th>
+<th style="text-align: left;">Value Type</th>
+<th style="text-align: left;">Default</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>--no-browser</code></td>
+<td style="text-align: left;"><code>bool</code></td>
+<td style="text-align: left;"><code>false</code></td>
+<td style="text-align: left;">Suppresses launching the default desktop web browser on startup; standard for headless servers and <code>systemd</code> units.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--no-restart</code></td>
+<td style="text-align: left;"><code>bool</code></td>
+<td style="text-align: left;"><code>false</code></td>
+<td style="text-align: left;">Runs the Syncthing engine directly without a monitor process; recommended when an external supervisor (<code>systemd</code>, <code>launchd</code>, Docker) handles restarts.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--gui-address=&lt;addr&gt;</code></td>
+<td style="text-align: left;"><code>string</code></td>
+<td style="text-align: left;">From <code>config.xml</code></td>
+<td style="text-align: left;">Overrides the Web GUI/REST listen socket (<code>ip:port</code>, <code>http://...</code>, or <code>unix:///path/to.sock</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--gui-apikey=&lt;key&gt;</code></td>
+<td style="text-align: left;"><code>string</code></td>
+<td style="text-align: left;">From <code>config.xml</code></td>
+<td style="text-align: left;">Overrides the REST API key accepted in <code>X-API-Key</code> requests.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--no-default-folder</code></td>
+<td style="text-align: left;"><code>bool</code></td>
+<td style="text-align: left;"><code>false</code></td>
+<td style="text-align: left;">Skips creating the default <code>~/Sync</code> folder if initializing a brand-new configuration on first start.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--no-port-probing</code></td>
+<td style="text-align: left;"><code>bool</code></td>
+<td style="text-align: left;"><code>false</code></td>
+<td style="text-align: left;">Disables probing for free ports during initial config generation (uses fixed defaults <code>8384</code> and <code>22000</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--paused</code> / <code>--unpaused</code></td>
+<td style="text-align: left;"><code>bool</code></td>
+<td style="text-align: left;">Current config</td>
+<td style="text-align: left;">Forces all configured remote devices and folders into a paused or unpaused state at startup.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--logfile=&lt;path&gt;</code></td>
+<td style="text-align: left;"><code>path</code></td>
+<td style="text-align: left;"><code>default</code> (<code>stdout</code> or OS state dir)</td>
+<td style="text-align: left;">Writes log entries to <code>&lt;path&gt;</code> (<code>-</code> forces <code>stdout</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--log-max-old-files=&lt;n&gt;</code></td>
+<td style="text-align: left;"><code>int</code></td>
+<td style="text-align: left;"><code>3</code></td>
+<td style="text-align: left;">Number of rotated log archives retained when <code>--logfile</code> rotation triggers.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--audit</code></td>
+<td style="text-align: left;"><code>bool</code></td>
+<td style="text-align: left;"><code>false</code></td>
+<td style="text-align: left;">Writes detailed JSON event-stream audit records to a timestamped audit file in the state directory.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--auditfile=&lt;path&gt;</code></td>
+<td style="text-align: left;"><code>path</code></td>
+<td style="text-align: left;">Timestamped file</td>
+<td style="text-align: left;">Redirects <code>--audit</code> JSON output to a specific file path or <code>-</code> (<code>stdout</code>).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--no-upgrade</code></td>
+<td style="text-align: left;"><code>bool</code></td>
+<td style="text-align: left;">Build-dependent</td>
+<td style="text-align: left;">Disables automatic background binary upgrades for the current execution.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>--version</code></td>
+<td style="text-align: left;"><code>bool</code></td>
+<td style="text-align: left;"><code>false</code></td>
+<td style="text-align: left;">Prints the <code>syncthing</code> semantic version, Go runtime version, OS/architecture, and build tags, then exits.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="generate-decrypt-specific-flags"><code>generate</code> &amp; <code>decrypt</code> Specific Flags<a class="headerlink" href="#generate-decrypt-specific-flags" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Subcommand</th>
+<th style="text-align: left;">Flag</th>
+<th style="text-align: left;">Value Type</th>
+<th style="text-align: left;">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>generate</code></td>
+<td style="text-align: left;"><code>--gui-user=&lt;user&gt;</code></td>
+<td style="text-align: left;"><code>string</code></td>
+<td style="text-align: left;">Writes <code>&lt;user&gt;</code> into <code>&lt;gui&gt;&lt;user&gt;</code> inside <code>config.xml</code>.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>generate</code></td>
+<td style="text-align: left;"><code>--gui-password=&lt;pw&gt;</code></td>
+<td style="text-align: left;"><code>string</code></td>
+<td style="text-align: left;">Hashes <code>&lt;pw&gt;</code> with <code>bcrypt</code> and updates <code>&lt;gui&gt;&lt;password&gt;</code> in <code>config.xml</code>. Pass <code>-</code> to read the password from <code>stdin</code> without shell history exposure.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>generate</code></td>
+<td style="text-align: left;"><code>--no-default-folder</code></td>
+<td style="text-align: left;"><code>bool</code></td>
+<td style="text-align: left;">Generates <code>config.xml</code> and TLS keys with zero pre-configured <code>&lt;folder&gt;</code> entries.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>decrypt</code></td>
+<td style="text-align: left;"><code>--to=&lt;dir&gt;</code></td>
+<td style="text-align: left;"><code>path</code></td>
+<td style="text-align: left;"><strong>Required.</strong> Target directory where decrypted plaintext files are written.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>decrypt</code></td>
+<td style="text-align: left;"><code>--password=&lt;pw&gt;</code></td>
+<td style="text-align: left;"><code>string</code></td>
+<td style="text-align: left;">Folder encryption passphrase (if omitted, read from <code>FOLDER_PASSWORD</code> or interactive prompt).</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>decrypt</code></td>
+<td style="text-align: left;"><code>--folder-id=&lt;id&gt;</code></td>
+<td style="text-align: left;"><code>string</code></td>
+<td style="text-align: left;">Explicit <strong>Folder ID</strong> used for key derivation if non-standard metadata is encountered.</td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>decrypt</code></td>
+<td style="text-align: left;"><code>--continue</code></td>
+<td style="text-align: left;"><code>bool</code></td>
+<td style="text-align: left;">Continues decrypting remaining files after logging corrupt or undecryptable individual blocks.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="3-environment-variables">3. Environment Variables<a class="headerlink" href="#3-environment-variables" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Variable</th>
+<th style="text-align: left;">Equivalent Flag / Effect</th>
+<th style="text-align: left;">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><code>STHOMEDIR</code></td>
+<td style="text-align: left;">Equivalent to <code>--home=&lt;dir&gt;</code> (sets both config and data location).</td>
+<td style="text-align: left;"><code>STHOMEDIR=/srv/st-profile</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>STCONFDIR</code></td>
+<td style="text-align: left;">Equivalent to <code>--config=&lt;dir&gt;</code> (sets configuration directory).</td>
+<td style="text-align: left;"><code>STCONFDIR=/etc/syncthing</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>STDATADIR</code></td>
+<td style="text-align: left;">Equivalent to <code>--data=&lt;dir&gt;</code> (sets database/state directory).</td>
+<td style="text-align: left;"><code>STDATADIR=/var/lib/syncthing</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>STGUIADDRESS</code></td>
+<td style="text-align: left;">Equivalent to <code>--gui-address=&lt;addr&gt;</code>.</td>
+<td style="text-align: left;"><code>STGUIADDRESS=127.0.0.1:8390</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>STGUIAPIKEY</code></td>
+<td style="text-align: left;">Equivalent to <code>--gui-apikey=&lt;key&gt;</code>.</td>
+<td style="text-align: left;"><code>STGUIAPIKEY=token123...</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>STNODEFAULTFOLDER</code></td>
+<td style="text-align: left;">When non-empty (<code>1</code>), skips creating the default <code>~/Sync</code> folder on initial config generation.</td>
+<td style="text-align: left;"><code>STNODEFAULTFOLDER=1</code></td>
+</tr>
+<tr>
+<td style="text-align: left;"><code>STNOUPGRADE</code></td>
+<td style="text-align: left;">When non-empty (<code>1</code>), disables automatic self-upgrades.</td>
+<td style="text-align: left;"><code>STNOUPGRADE=1</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-process-exit-codes">4. Process Exit Codes<a class="headerlink" href="#4-process-exit-codes" title="Permanent link">&para;</a></h2>
+<p>Service supervisors (<code>systemd</code>, <code>supervisord</code>, container entrypoints) inspect these deterministic exit codes when <code>syncthing</code> terminates:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">Exit Code</th>
+<th style="text-align: left;">Meaning</th>
+<th style="text-align: left;">Supervisor / Operator Handling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><code>0</code></td>
+<td style="text-align: left;">Clean shutdown (<code>SIGINT</code> / <code>SIGTERM</code> / REST shutdown)</td>
+<td style="text-align: left;">Do not treat as a crash; normal stop completed.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>1</code></td>
+<td style="text-align: left;">Runtime, flag, or configuration error</td>
+<td style="text-align: left;">Inspect logs (<code>journalctl</code> or <code>--logfile</code>); verify path permissions and XML validity.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>2</code></td>
+<td style="text-align: left;">Upgrade not available</td>
+<td style="text-align: left;">Returned by <code>syncthing upgrade --check</code> when already on the latest release.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>3</code></td>
+<td style="text-align: left;">Restart requested</td>
+<td style="text-align: left;">When running with <code>--no-restart</code>, configure <code>RestartForceExitStatus=3 4</code> in <code>systemd</code> so the service manager restarts the binary cleanly.</td>
+</tr>
+<tr>
+<td style="text-align: center;"><code>4</code></td>
+<td style="text-align: left;">Upgrade applied, restart required</td>
+<td style="text-align: left;">Binary replaced on disk; <code>systemd</code> (<code>RestartForceExitStatus=3 4</code>) or monitor process relaunches the new binary.</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../configuration/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Configuration &amp; Paths Reference">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Configuration & Paths Reference
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../troubleshooting/" class="md-footer__link md-footer__link--next" aria-label="Next: Troubleshooting Matrix">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Troubleshooting Matrix
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>

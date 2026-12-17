@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="c-headless-architecture" xml:lang="en-US">
+  <title>Headless Raspberry Pi Server Architecture</title>
+  <shortdesc>Understand how a headless <keyword keyref="product-name"/> boots, acquires network identity, and accepts remote administration without a monitor or desktop environment.</shortdesc>
+  <conbody>
+    <p>
+      A headless <keyword keyref="product-name"/> runs <keyword keyref="os-name"/> with no
+      attached display, keyboard, or graphical window manager. Removing the desktop stack reduces
+      memory consumption, shrinks the package attack surface, and simplifies unattended operation
+      for infrastructure services such as reverse proxies, DNS resolvers, and file synchronization
+      nodes.
+    </p>
+
+    <section id="boot-and-network-flow">
+      <title>First-Boot Provisioning Model</title>
+      <p>
+        Starting with Debian 12 (Bookworm), <keyword keyref="os-name"/> ships with no default
+        username or password. Administrators pre-provision initial settings before first boot
+        using <keyword keyref="imager-name"/> (<keyword keyref="imager-version"/>), which writes
+        a first-boot configuration script onto the FAT32 boot firmware partition
+        (<filepath>/boot/firmware/</filepath>).
+      </p>
+      <ol>
+        <li>The firmware loads the 64-bit Linux kernel and applies hardware overlays defined in <filepath>/boot/firmware/config.txt</filepath>.</li>
+        <li>First-boot initialization creates the designated administrative user, installs the authorized <keyword keyref="ssh-key-type"/> public key, configures Wi-Fi regulatory domain and credentials if needed, and starts the <systemoutput>ssh</systemoutput> systemd unit.</li>
+        <li>NetworkManager acquires an IPv4/IPv6 lease via DHCP and registers the configured hostname over multicast DNS (<codeph>&lt;hostname&gt;.local</codeph> on UDP port 5353).</li>
+      </ol>
+    </section>
+
+    <section id="management-plane">
+      <title>Remote Management Boundary</title>
+      <p>
+        All ongoing configuration happens over OpenSSH on TCP port <keyword keyref="ssh-port"/>.
+        Administrative privileges are granted through <cmdname>sudo</cmdname> rather than direct
+        root login. See <xref href="c-ssh-key-authentication.dita"/> for the cryptographic
+        authentication model and <xref href="../tasks/t-flash-os-lite.dita"/> to prepare boot
+        media.
+      </p>
+    </section>
+  </conbody>
+</concept>

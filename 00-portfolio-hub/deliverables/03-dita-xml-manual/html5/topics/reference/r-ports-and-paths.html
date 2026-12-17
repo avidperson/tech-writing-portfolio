@@ -1,0 +1,75 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html lang="en-us"><head><meta charset="UTF-8"><meta name="copyright" content="(C) Copyright 2026"><meta name="generator" content="DITA-OT"><meta name="description" content="Quick-reference tables of default ports, systemd services, and filesystem paths on Raspberry Pi OS Lite (64-bit, Bookworm) (Manual v1.0)."><meta name="prodname" content="Raspberry Pi Headless Server"><meta name="version" content="1"><meta name="release" content="0"><title>Network Ports, Systemd Units, and Configuration Paths</title><link rel="stylesheet" type="text/css" href="../../commonltr.css"><link rel="stylesheet" type="text/css" href="../../manual.css"></head><body id="r-ports-and-paths"><nav class="toc" role="navigation"><ul><li><span>Concepts</span></li><li><span>Setup and Hardening Tasks</span></li><li>Technical Reference<ul><li><a href="../../topics/reference/r-admin-commands.html">Headless Administration CLI Reference</a></li><li class="active"><a href="../../topics/reference/r-ports-and-paths.html">Network Ports, Systemd Units, and Configuration Paths</a></li></ul></li></ul></nav><main role="main"><article role="article" aria-labelledby="ariaid-title1">
+  <h1 class="title topictitle1" id="ariaid-title1">Network Ports, Systemd Units, and Configuration Paths</h1>
+  
+  <div class="body refbody"><p class="shortdesc">Quick-reference tables of default ports, systemd services, and filesystem paths on <span class="keyword">Raspberry Pi OS Lite (64-bit, Bookworm)</span> (Manual v<span class="keyword">1.0</span>).</p>
+    <section class="section" id="r-ports-and-paths__ports-table-section"><h2 class="title sectiontitle">Default Network Ports</h2>
+      
+      <table class="table frame-all"><caption><span class="table--title-label">Table 1. </span><span class="title">Headless Server Network Ports</span></caption><colgroup><col style="width:15%"><col style="width:16%"><col style="width:28%"><col style="width:41%"></colgroup><thead class="thead">
+            <tr class="row">
+              <th class="entry colsep-1 rowsep-1" id="r-ports-and-paths__ports-table-section__entry__1">Port / Protocol</th>
+              <th class="entry colsep-1 rowsep-1" id="r-ports-and-paths__ports-table-section__entry__2">Direction</th>
+              <th class="entry colsep-1 rowsep-1" id="r-ports-and-paths__ports-table-section__entry__3">Service Unit</th>
+              <th class="entry rowsep-1" id="r-ports-and-paths__ports-table-section__entry__4">Operational Role</th>
+            </tr>
+          </thead><tbody class="tbody">
+            <tr class="row">
+              <td class="entry colsep-1 rowsep-1" headers="r-ports-and-paths__ports-table-section__entry__1"><code class="ph codeph"><span class="keyword">22</span>/TCP</code></td>
+              <td class="entry colsep-1 rowsep-1" headers="r-ports-and-paths__ports-table-section__entry__2">Inbound</td>
+              <td class="entry colsep-1 rowsep-1" headers="r-ports-and-paths__ports-table-section__entry__3"><code class="ph codeph">ssh.service</code></td>
+              <td class="entry rowsep-1" headers="r-ports-and-paths__ports-table-section__entry__4">Encrypted administrative shell (<span class="keyword">Ed25519</span> key authentication).</td>
+            </tr>
+            <tr class="row">
+              <td class="entry colsep-1 rowsep-1" headers="r-ports-and-paths__ports-table-section__entry__1"><code class="ph codeph">5353/UDP</code></td>
+              <td class="entry colsep-1 rowsep-1" headers="r-ports-and-paths__ports-table-section__entry__2">LAN Multicast</td>
+              <td class="entry colsep-1 rowsep-1" headers="r-ports-and-paths__ports-table-section__entry__3"><code class="ph codeph">avahi-daemon.service</code></td>
+              <td class="entry rowsep-1" headers="r-ports-and-paths__ports-table-section__entry__4">Resolves <code class="ph codeph">&lt;hostname&gt;.local</code> addresses on local networks without central DNS.</td>
+            </tr>
+            <tr class="row">
+              <td class="entry colsep-1 rowsep-1" headers="r-ports-and-paths__ports-table-section__entry__1"><code class="ph codeph">123/UDP</code></td>
+              <td class="entry colsep-1 rowsep-1" headers="r-ports-and-paths__ports-table-section__entry__2">Outbound</td>
+              <td class="entry colsep-1 rowsep-1" headers="r-ports-and-paths__ports-table-section__entry__3"><code class="ph codeph">systemd-timesyncd.service</code></td>
+              <td class="entry rowsep-1" headers="r-ports-and-paths__ports-table-section__entry__4">Synchronizes system clock with upstream NTP pools at boot and runtime.</td>
+            </tr>
+            <tr class="row">
+              <td class="entry colsep-1" headers="r-ports-and-paths__ports-table-section__entry__1"><code class="ph codeph">443/TCP</code></td>
+              <td class="entry colsep-1" headers="r-ports-and-paths__ports-table-section__entry__2">Outbound</td>
+              <td class="entry colsep-1" headers="r-ports-and-paths__ports-table-section__entry__3"><code class="ph codeph">apt-daily-upgrade.timer</code></td>
+              <td class="entry" headers="r-ports-and-paths__ports-table-section__entry__4">Downloads signed Debian and Raspberry Pi OS security packages over HTTPS.</td>
+            </tr>
+          </tbody></table>
+    </section>
+
+    <section class="section" id="r-ports-and-paths__paths-table-section"><h2 class="title sectiontitle">Critical Configuration Paths</h2>
+      
+      <table class="table frame-all"><caption><span class="table--title-label">Table 2. </span><span class="title">System Configuration Paths (<span class="keyword">Raspberry Pi OS Lite (64-bit, Bookworm)</span>)</span></caption><colgroup><col style="width:44%"><col style="width:56%"></colgroup><thead class="thead">
+            <tr class="row">
+              <th class="entry colsep-1 rowsep-1" id="r-ports-and-paths__paths-table-section__entry__1">Filesystem Path</th>
+              <th class="entry rowsep-1" id="r-ports-and-paths__paths-table-section__entry__2">Purpose</th>
+            </tr>
+          </thead><tbody class="tbody">
+            <tr class="row">
+              <td class="entry colsep-1 rowsep-1" headers="r-ports-and-paths__paths-table-section__entry__1"><span class="ph filepath">/boot/firmware/config.txt</span></td>
+              <td class="entry rowsep-1" headers="r-ports-and-paths__paths-table-section__entry__2">Firmware hardware parameters, memory splits, and Device Tree overlays (Bookworm boot mount point).</td>
+            </tr>
+            <tr class="row">
+              <td class="entry colsep-1 rowsep-1" headers="r-ports-and-paths__paths-table-section__entry__1"><span class="ph filepath">/etc/ssh/sshd_config.d/99-hardening.conf</span></td>
+              <td class="entry rowsep-1" headers="r-ports-and-paths__paths-table-section__entry__2">Upgrade-safe drop-in policy disabling root login and password authentication.</td>
+            </tr>
+            <tr class="row">
+              <td class="entry colsep-1 rowsep-1" headers="r-ports-and-paths__paths-table-section__entry__1"><span class="ph filepath">~/.ssh/authorized_keys</span></td>
+              <td class="entry rowsep-1" headers="r-ports-and-paths__paths-table-section__entry__2">Authorized <span class="keyword">Ed25519</span> public keys permitted to sign in as the administrative user.</td>
+            </tr>
+            <tr class="row">
+              <td class="entry colsep-1 rowsep-1" headers="r-ports-and-paths__paths-table-section__entry__1"><span class="ph filepath">/etc/ufw/user.rules</span></td>
+              <td class="entry rowsep-1" headers="r-ports-and-paths__paths-table-section__entry__2">Persistent IPv4 firewall rules managed by <span class="keyword cmdname">ufw</span>.</td>
+            </tr>
+            <tr class="row">
+              <td class="entry colsep-1" headers="r-ports-and-paths__paths-table-section__entry__1"><span class="ph filepath">/etc/apt/apt.conf.d/50unattended-upgrades</span></td>
+              <td class="entry" headers="r-ports-and-paths__paths-table-section__entry__2">Repository origins, package blacklists, and reboot policies for automated security updates.</td>
+            </tr>
+          </tbody></table>
+    </section>
+  </div>
+<nav role="navigation" class="related-links"><div class="linklist relconcepts"><strong>Related concepts</strong><br><ul class="linklist"><li class="linklist"><a class="link" href="../concepts/c-headless-architecture.html" title="Understand how a headless Raspberry Pi 4 / 5 boots, acquires network identity, and accepts remote administration without a monitor or desktop environment.">Headless Raspberry Pi Server Architecture</a></li><li class="linklist"><a class="link" href="../concepts/c-ssh-key-authentication.html" title="Learn why Ed25519 public-key authentication replaces password logins on headless Raspberry Pi 4 / 5 servers.">SSH Key-Based Authentication Model</a></li></ul></div><div class="linklist reltasks"><strong>Related tasks</strong><br><ul class="linklist"><li class="linklist"><a class="link" href="../tasks/t-flash-os-lite.html" title="Write Raspberry Pi OS Lite (64-bit, Bookworm) to a microSD card and pre-configure SSH key login, hostname, and networking before first boot.">Flash Raspberry Pi OS Lite with Headless Pre-Configuration</a></li><li class="linklist"><a class="link" href="../tasks/t-first-boot-ssh.html" title="Locate the newly booted Raspberry Pi 4 / 5 on your network, establish an authenticated SSH session, and apply initial OS updates.">Discover the Server and Complete First SSH Login</a></li><li class="linklist"><a class="link" href="../tasks/t-harden-ssh-firewall.html" title="Enforce key-only SSH login through a drop-in configuration file and restrict inbound network ports using Uncomplicated Firewall (UFW).">Harden OpenSSH and Enable the UFW Firewall</a></li></ul></div></nav></article></main></body></html>

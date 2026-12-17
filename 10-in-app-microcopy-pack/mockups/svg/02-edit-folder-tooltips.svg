@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 620" width="1040" height="620" role="img" aria-labelledby="m2-title m2-desc">
+  <title id="m2-title">Syncthing Web UI Mockup 2: Edit Folder Modal Tooltips and Helper Copy [6] to [10]</title>
+  <desc id="m2-desc">Annotated illustration of the Syncthing Edit Folder modal covering General Folder ID, Advanced Receive Only folder type, Trash Can file versioning cleanout, Ignore Patterns textarea helper, and Watch for Changes tooltip with callouts [6] through [10].</desc>
+
+  <defs>
+    <style>
+      .sans { font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; }
+      .mono { font-family: "Cascadia Code", "Consolas", ui-monospace, monospace; }
+      .h-title { font-size: 15px; font-weight: 700; fill: #ffffff; }
+      .h-sub { font-size: 11px; fill: #bae6fd; }
+      .card-hdr { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+      .label { font-size: 11.2px; font-weight: 700; fill: #334155; }
+      .muted { font-size: 10.3px; fill: #64748b; }
+      .orig { font-size: 10.1px; fill: #991b1b; }
+      .rev { font-size: 10.3px; font-weight: 600; fill: #0c4a6e; }
+      .badge-num { font-size: 12px; font-weight: 800; fill: #ffffff; text-anchor: middle; dominant-baseline: central; }
+    </style>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="0" y="0" width="1040" height="620" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="0" y="0" width="1040" height="48" rx="12" fill="#0c4a6e"/>
+  <rect x="0" y="36" width="1040" height="12" fill="#0c4a6e"/>
+  <text x="20" y="29" class="sans h-title">Screen 2 — Syncthing Web UI: Edit Folder Modal (General, Versioning, Ignores, Advanced)</text>
+  <text x="1020" y="29" class="mono h-sub" text-anchor="end">Callouts [6]–[10] · Tooltips &amp; Helper Copy</text>
+
+  <!-- Tab Strip -->
+  <rect x="24" y="64" width="992" height="34" rx="6" fill="#e2e8f0"/>
+  <rect x="30" y="69" width="110" height="24" rx="4" fill="#0284c7"/>
+  <text x="85" y="85" class="sans" text-anchor="middle" style="font-size:11px;font-weight:700;fill:#ffffff;">General [6]</text>
+  <rect x="148" y="69" width="110" height="24" rx="4" fill="#ffffff"/>
+  <text x="203" y="85" class="sans label" text-anchor="middle">Sharing [1]</text>
+  <rect x="266" y="69" width="150" height="24" rx="4" fill="#ffffff"/>
+  <text x="341" y="85" class="sans label" text-anchor="middle">File Versioning [8]</text>
+  <rect x="424" y="69" width="150" height="24" rx="4" fill="#ffffff"/>
+  <text x="499" y="85" class="sans label" text-anchor="middle">Ignore Patterns [9]</text>
+  <rect x="582" y="69" width="160" height="24" rx="4" fill="#ffffff"/>
+  <text x="662" y="85" class="sans label" text-anchor="middle">Advanced [7, 10]</text>
+
+  <!-- ==================== ROW 1: [6] FOLDER ID & [7] RECEIVE ONLY ==================== -->
+  <!-- Card [6] -->
+  <rect x="24" y="114" width="484" height="154" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="40" y="138" class="sans card-hdr">General › Folder ID</text>
+  <rect x="172" y="121" width="136" height="24" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="182" y="137" class="mono muted">docs-prod</text>
+  <rect x="40" y="154" width="452" height="52" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="52" y="170" class="sans orig">Original: "When adding a new folder, keep in mind that the Folder ID</text>
+  <text x="52" y="184" class="sans orig">is used to tie folders together between devices. They are case sensitive</text>
+  <text x="52" y="198" class="sans orig">and must match exactly between all devices." (172 chars)</text>
+  <rect x="40" y="212" width="452" height="44" rx="6" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="52" y="230" class="sans rev">Revised: "Unique, case-sensitive key linking this folder across peers.</text>
+  <text x="52" y="246" class="sans rev">Must match exactly on every connected device." (106 chars)</text>
+  <circle cx="496" cy="130" r="13" fill="#0369a1" stroke="#ffffff" stroke-width="2"/>
+  <text x="496" y="130" class="sans badge-num">6</text>
+
+  <!-- Card [7] -->
+  <rect x="532" y="114" width="484" height="154" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="548" y="138" class="sans card-hdr">Advanced › Folder Type</text>
+  <rect x="708" y="121" width="160" height="24" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="718" y="137" class="sans label">Receive Only ▾</text>
+  <rect x="548" y="154" width="452" height="46" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="560" y="171" class="sans orig">Original: "Files are synchronized from the cluster, but any changes</text>
+  <text x="560" y="186" class="sans orig">made locally will not be sent to other devices." (passive voice)</text>
+  <rect x="548" y="208" width="452" height="48" rx="6" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="560" y="227" class="sans rev">Revised: "Pulls changes from peers as a local mirror. Local edits stay</text>
+  <text x="560" y="243" class="sans rev">on this device and never sync outward." (99 chars)</text>
+  <circle cx="1004" cy="130" r="13" fill="#0369a1" stroke="#ffffff" stroke-width="2"/>
+  <text x="1004" y="130" class="sans badge-num">7</text>
+
+  <!-- ==================== ROW 2: [8] TRASH CAN VERSIONING & [9] IGNORE PATTERNS ==================== -->
+  <!-- Card [8] -->
+  <rect x="24" y="284" width="484" height="154" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="40" y="308" class="sans card-hdr">File Versioning › Trash Can (Clean out after)</text>
+  <rect x="314" y="291" width="76" height="24" rx="4" fill="#f1f5f9" stroke="#94a3b8"/>
+  <text x="324" y="307" class="mono muted">30 days</text>
+  <rect x="40" y="324" width="452" height="44" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="52" y="341" class="sans orig">Original: "The number of days to keep files in the trash can. Zero</text>
+  <text x="52" y="356" class="sans orig">means forever." (omits .stversions/ path &amp; disk-cap guidance)</text>
+  <rect x="40" y="376" width="452" height="50" rx="6" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="52" y="395" class="sans rev">Revised: "Days to keep old versions in .stversions/ before deletion.</text>
+  <text x="52" y="411" class="sans rev">Enter 0 to keep forever; pair with maxSize to cap disk use."</text>
+  <circle cx="496" cy="300" r="13" fill="#0369a1" stroke="#ffffff" stroke-width="2"/>
+  <text x="496" y="300" class="sans badge-num">8</text>
+
+  <!-- Card [9] -->
+  <rect x="532" y="284" width="484" height="154" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="548" y="308" class="sans card-hdr">Ignore Patterns › .stignore Textarea Helper</text>
+  <rect x="548" y="324" width="452" height="44" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="560" y="341" class="sans orig">Original: "Enter ignore patterns, one per line."</text>
+  <text x="560" y="356" class="sans orig">(Omits top 3 user pitfalls: local-only scope, // comments, ! rule order)</text>
+  <rect x="548" y="376" width="452" height="50" rx="6" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="560" y="395" class="sans rev">Revised: "Add one pattern per line (local to this device only). Start</text>
+  <text x="560" y="411" class="sans rev">comments with // and place ! exclusions above broad rules."</text>
+  <circle cx="1004" cy="300" r="13" fill="#0369a1" stroke="#ffffff" stroke-width="2"/>
+  <text x="1004" y="300" class="sans badge-num">9</text>
+
+  <!-- ==================== ROW 3: [10] WATCH FOR CHANGES ==================== -->
+  <rect x="24" y="454" width="992" height="114" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <rect x="40" y="472" width="16" height="16" rx="3" fill="#0284c7"/>
+  <text x="45" y="484" class="sans" style="font-size:12px;font-weight:800;fill:#ffffff;">✓</text>
+  <text x="64" y="485" class="sans card-hdr">Advanced › Watch for Changes (Filesystem Watcher Toggle)</text>
+
+  <rect x="40" y="498" width="466" height="54" rx="6" fill="#fef2f2" stroke="#fca5a5"/>
+  <text x="52" y="517" class="sans orig">Original: "Watching for changes discovers most changes without</text>
+  <text x="52" y="534" class="sans orig">periodic scanning." (vague "most changes", unclear speed benefit)</text>
+
+  <rect x="522" y="498" width="478" height="54" rx="6" fill="#f0f9ff" stroke="#38bdf8" stroke-width="1.2"/>
+  <text x="534" y="517" class="sans rev">Revised: "Detects file edits immediately via OS events so changes</text>
+  <text x="534" y="534" class="sans rev">sync in seconds without waiting for a full rescan." (106 chars)</text>
+
+  <circle cx="1004" cy="470" r="13" fill="#0369a1" stroke="#ffffff" stroke-width="2"/>
+  <text x="1004" y="470" class="sans badge-num">10</text>
+
+  <!-- Footer Legend -->
+  <text x="24" y="598" class="sans muted">Callout Key: [6] Folder ID · [7] Receive Only Mode · [8] Trash Can Versioning · [9] Ignore Patterns (.stignore) · [10] Watch for Changes</text>
+</svg>

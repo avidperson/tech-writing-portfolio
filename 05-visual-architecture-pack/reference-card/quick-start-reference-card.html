@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Syncthing Quick-Start Reference Card (2-Page Print Edition)</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- ==================== PAGE 1: ARCHITECTURE & PIPELINE ==================== -->
+  <section class="sheet sheet-p1" aria-label="Page 1: Architecture and Sync Pipeline">
+    <header class="card-header">
+      <h1>Syncthing Quick-Start Reference Card — Architecture &amp; Sync Pipeline</h1>
+      <span class="page-tag">Page 1 of 2 | BEP v1 / TLS 1.3</span>
+    </header>
+
+    <div class="diagram-block">
+      <img src="../diagrams/svg/01-system-architecture.svg" alt="Syncthing Decentralized Peer-to-Peer System Architecture with six numbered callouts">
+    </div>
+
+    <div class="diagram-block">
+      <img src="../diagrams/svg/02-sync-discovery-pipeline.svg" alt="Syncthing Two-Phase File Sync and Peer Discovery Pipeline with six numbered callouts">
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h2>Essential CLI &amp; Headless Commands</h2>
+        <table class="compact-table">
+          <thead>
+            <tr><th>Command</th><th>Purpose</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>syncthing serve --no-browser</code></td><td>Run engine headless without opening a desktop browser</td></tr>
+            <tr><td><code>syncthing device-id</code></td><td>Print 56-character TLS Device ID for peer pairing</td></tr>
+            <tr><td><code>syncthing paths</code></td><td>Show active <code>config.xml</code>, keys, and database paths</td></tr>
+            <tr><td><code>ssh -N -L 127.0.0.1:9384:127.0.0.1:8384 host</code></td><td>Tunnel remote loopback Web GUI securely to local <code>:9384</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>Default Ports &amp; State Directories</h2>
+        <table class="compact-table">
+          <thead>
+            <tr><th>Resource</th><th>Default Value / Binding</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>BEP Sync</strong></td><td><code>22000/TCP</code> &amp; <code>22000/UDP</code> (QUIC)</td></tr>
+            <tr><td><strong>LAN / Relay</strong></td><td><code>21027/UDP</code> broadcast | <code>22067/TCP</code> relay</td></tr>
+            <tr><td><strong>Web GUI</strong></td><td><code>127.0.0.1:8384/TCP</code> (keep loopback-only)</td></tr>
+            <tr><td><strong>Config Dir</strong></td><td>Linux <code>~/.local/state/syncthing</code> | Win <code>%LOCALAPPDATA%\Syncthing</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>Syncthing Visual Architecture Pack (05-visual-architecture-pack/)</span>
+      <span>Verified against official docs.syncthing.net specifications</span>
+    </footer>
+  </section>
+
+  <!-- ==================== PAGE 2: TROUBLESHOOTING & CHEAT SHEET ==================== -->
+  <section class="sheet" aria-label="Page 2: Conflict Troubleshooting and Operational Cheat Sheet">
+    <header class="card-header">
+      <h1>Syncthing Quick-Start Reference Card — Conflict Triage &amp; Safe Operations</h1>
+      <span class="page-tag">Page 2 of 2 | Troubleshooting &amp; Rules</span>
+    </header>
+
+    <div class="diagram-block">
+      <img src="../diagrams/svg/03-conflict-decision-tree.svg" alt="Syncthing Sync Conflict and Folder Error Troubleshooting Decision Tree with six numbered callouts">
+    </div>
+
+    <div class="callout-strip">
+      <span><strong>[1] GUI Alert:</strong> Expand folder card to read exact status &amp; Failed Items.</span>
+      <span><strong>[2] Mount Check:</strong> Verify storage mount before recreating <code>.stfolder</code>.</span>
+      <span><strong>[3] Conflict Merge:</strong> Diff <code>.sync-conflict-*</code> before deleting duplicate.</span>
+      <span><strong>[4] Mode Check:</strong> Confirm <strong>Send Only</strong> vs <strong>Receive Only</strong> roles.</span>
+      <span><strong>[5] Destructive Ops:</strong> <strong>Override</strong> / <strong>Revert</strong> discard divergent edits.</span>
+      <span><strong>[6] OS Limits:</strong> Set <code>fs.inotify.max_user_watches=204800</code> on Linux.</span>
+    </div>
+
+    <div class="two-col">
+      <div class="panel">
+        <h2>Verified <code>.stignore</code> Pattern Cheat Sheet</h2>
+        <ul>
+          <li><strong>Local-Only Scope:</strong> <code>.stignore</code> never syncs. Share rules via <code>#include .stglobalignore</code> (ensure included file syncs first).</li>
+          <li><strong>First-Match-Wins:</strong> Put <code>!</code> negations <strong>above</strong> broad rules (e.g., <code>!/.env.example</code> above <code>.env.*</code>).</li>
+          <li><strong>Comments:</strong> Use full-line <code>//</code> at column 1 only. Never use <code>#</code> comments or trailing mid-line <code>//</code>.</li>
+          <li><strong>Prefixes:</strong> Use <code>(?d)</code> (allow deletion of blocking junk) and <code>(?i)</code> (case-insensitive) separately as <code>(?d)(?i)thumbs.db</code> — never <code>(?di)</code>.</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h2>File Versioning &amp; Folder Mode Rules</h2>
+        <ul>
+          <li><strong>Remote Trigger Only:</strong> Versioning archives files in <code>.stversions/</code> only on incoming <strong>remote</strong> changes — enable on remote peers/NAS.</li>
+          <li><strong>Strategies:</strong> <strong>Trash Can</strong> (<code>cleanoutDays</code>), <strong>Simple</strong> (<code>keep</code>), <strong>Staggered</strong> (30s / 1h / 1d / 1w), <strong>External</strong> (<code>%FOLDER_PATH%</code> <code>%FILE_PATH%</code>).</li>
+          <li><strong>Folder Modes:</strong> <strong>Send &amp; Receive</strong> (2-way), <strong>Send Only</strong> (master), <strong>Receive Only</strong> (mirror), <strong>Receive Encrypted</strong> (untrusted peer; decrypt via <code>syncthing decrypt</code>).</li>
+        </ul>
+        <div class="warning-box">
+          <strong>XML Unit Alert:</strong> Web GUI Staggered <strong>Maximum Age</strong> uses <strong>days</strong> (<code>365</code>), but <code>config.xml</code> stores <code>maxAge</code> in <strong>seconds</strong> (<code>31536000</code> = 365 days). External scripts must move or delete the original file before exiting <code>0</code>.
+        </div>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>Syncthing Visual Architecture Pack (05-visual-architecture-pack/)</span>
+      <span>Print duplex (2-sided Letter) for desk or runbook binder use</span>
+    </footer>
+  </section>
+</body>
+</html>

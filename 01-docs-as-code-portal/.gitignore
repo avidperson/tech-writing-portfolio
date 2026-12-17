@@ -1,0 +1,8 @@
+# Isolated Python environment & caches
+.venv/
+__pycache__/
+*.py[cod]
+
+# MkDocs compiled static site output & cache
+site/
+.cache/

@@ -1,0 +1,233 @@
+/* ==========================================================================
+   DITA-OT HTML5 Custom Stylesheet — Raspberry Pi Headless Server Manual
+   ========================================================================== */
+
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --subtle: #f1f5f9;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+  --navy: #0c4a6e;
+  --accent: #0284c7;
+  --code-bg: #e2e8f0;
+  --danger-bg: #fef2f2;
+  --danger-border: #b91c1c;
+  --warning-bg: #fffbeb;
+  --warning-border: #b45309;
+  --caution-bg: #fefce8;
+  --caution-border: #ca8a04;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 2rem clamp(1rem, 4vw, 3rem);
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.65;
+  max-width: 1120px;
+  margin-inline: auto;
+}
+
+header,
+main,
+nav.toc,
+footer {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem 1.85rem;
+  margin-bottom: 1.25rem;
+}
+
+h1.title,
+h1.topictitle1 {
+  margin-top: 0;
+  color: var(--navy);
+  font-size: 1.85rem;
+  line-height: 1.25;
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 0.5rem;
+}
+
+h2.sectiontitle,
+h2.title {
+  color: var(--navy);
+  font-size: 1.28rem;
+  margin-top: 1.6rem;
+}
+
+.shortdesc {
+  color: var(--muted);
+  font-size: 1.03rem;
+  background: var(--subtle);
+  border-left: 4px solid var(--accent);
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+}
+
+a {
+  color: var(--accent);
+  text-underline-offset: 0.16em;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+nav.toc ul {
+  list-style: none;
+  padding-left: 1.1rem;
+}
+
+nav.toc > ul {
+  padding-left: 0;
+}
+
+nav.toc li {
+  margin: 0.35rem 0;
+}
+
+nav.toc .topichead > .navtitle,
+nav.toc .topichead > span {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.85rem;
+  color: var(--navy);
+}
+
+code,
+.codeph,
+.cmdname,
+.filepath,
+.userinput,
+.systemoutput {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background: var(--code-bg);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+}
+
+pre.codeblock {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 1rem 1.15rem;
+  border-radius: 8px;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+pre.codeblock code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+}
+
+.uicontrol {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Reused conref Note & Safety Banners */
+.note {
+  padding: 0.9rem 1.1rem;
+  border-radius: 6px;
+  border-left: 4px solid var(--accent);
+  background: #f0f9ff;
+  margin: 1rem 0;
+}
+
+.note_danger {
+  background: var(--danger-bg);
+  border-left-color: var(--danger-border);
+  color: #7f1d1d;
+}
+
+.note_warning {
+  background: var(--warning-bg);
+  border-left-color: var(--warning-border);
+  color: #78350f;
+}
+
+.note_caution {
+  background: var(--caution-bg);
+  border-left-color: var(--caution-border);
+  color: #713f12;
+}
+
+.note__title {
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-right: 0.35rem;
+}
+
+/* Tables */
+table.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.25rem 0;
+  font-size: 0.92rem;
+}
+
+table.table caption {
+  text-align: left;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 0.5rem;
+}
+
+table.table thead th {
+  background: var(--navy);
+  color: #ffffff;
+  text-align: left;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--navy);
+}
+
+table.table tbody td {
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--border);
+  vertical-align: top;
+}
+
+table.table tbody tr:nth-child(even) {
+  background: var(--subtle);
+}
+
+/* Steps */
+ol.steps {
+  padding-left: 1.35rem;
+}
+
+ol.steps > li.step {
+  margin-bottom: 0.85rem;
+}
+
+.step > .cmd {
+  font-weight: 600;
+}
+
+.related-links {
+  margin-top: 2rem;
+  padding-top: 1rem;
+  border-top: 2px solid var(--border);
+}

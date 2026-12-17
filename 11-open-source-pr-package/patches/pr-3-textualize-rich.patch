@@ -1,0 +1,49 @@
+From 0b9937c417f3f4f15d78a9024aebc8f135ba01fc Mon Sep 17 00:00:00 2001
+From: Armen Vardanyan <armen@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 20:10:34 +0400
+Subject: [PATCH] docs(syntax): document Syntax.stylize_range
+
+---
+ docs/source/syntax.rst | 26 ++++++++++++++++++++++++++
+ 1 file changed, 26 insertions(+)
+
+diff --git a/docs/source/syntax.rst b/docs/source/syntax.rst
+index 7f6c8c8..e0a1433 100644
+--- a/docs/source/syntax.rst
++++ b/docs/source/syntax.rst
+@@ -44,6 +44,32 @@ Background color
+ You can override the background color from the theme by supplying a ``background_color`` argument to the constructor. This should be a string in the same format a style definition accepts, e.g. "red", "#ff0000", "rgb(255,0,0)" etc. You may also set the special value "default" which will use the default background color set in the terminal.
+ 
+ 
++Stylizing ranges
++----------------
++
++To apply a custom style to a specific portion of highlighted code (such as an error span, search match, or inline diff), call :meth:`~rich.syntax.Syntax.stylize_range` before printing the :class:`~rich.syntax.Syntax` object.
++
++``start`` and ``end`` are ``(line, column)`` tuples where **line numbers are 1-based** and **column indexes are 0-based** (with ``end`` exclusive, matching Python slicing). Calling :meth:`~rich.syntax.Syntax.stylize_range` multiple times applies each range in order::
++
++    from rich.console import Console
++    from rich.syntax import Syntax
++
++    code = '''def greet(name: str) -> str:
++        return f"Hello, {name}!"
++    '''
++
++    syntax = Syntax(code, "python", line_numbers=True)
++    # Highlight "greet" on line 1 (columns 4 to 9)
++    syntax.stylize_range("bold yellow on blue", (1, 4), (1, 9))
++    # Highlight across lines or apply underneath syntax colors with style_before=True
++    syntax.stylize_range("on dark_red", (2, 11), (2, 28), style_before=True)
++
++    console = Console()
++    console.print(syntax)
++
++Pass ``style_before=True`` to apply the custom style underneath existing syntax highlighting styles instead of overriding them (useful for background highlights that keep token foreground colors intact).
++
++
+ Syntax CLI
+ ----------
+ 
+-- 
+2.56.1.windows.2
+

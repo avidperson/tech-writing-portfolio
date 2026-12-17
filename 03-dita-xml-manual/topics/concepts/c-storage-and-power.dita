@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE concept PUBLIC "-//OASIS//DTD DITA Concept//EN" "concept.dtd">
+<concept id="c-storage-and-power" xml:lang="en-US">
+  <title>Power Supply and microSD Storage Reliability</title>
+  <shortdesc>Prevent filesystem corruption and under-voltage throttling on always-on <keyword keyref="product-name"/> deployments.</shortdesc>
+  <conbody>
+    <p>
+      Two hardware factors cause the majority of unplanned downtime on headless
+      <keyword keyref="product-name"/> servers: under-rated USB-C power supplies and ungraceful
+      power loss during flash storage writes.
+    </p>
+
+    <section id="power-budget">
+      <title>Power Supply Requirements</title>
+      <ul>
+        <li><b>Raspberry Pi 4 Model B:</b> Requires a regulated 5V / 3A (15W) USB-C power supply.</li>
+        <li><b>Raspberry Pi 5:</b> Requires a USB-C Power Delivery supply rated at 5V / 5A (25W) for full peripheral power headroom.</li>
+        <li><b>Diagnostic Check:</b> Run <cmdname>vcgencmd get_throttled</cmdname> after load; a return value of <codeph>throttled=0x0</codeph> confirms zero under-voltage or thermal throttling events since boot.</li>
+      </ul>
+    </section>
+
+    <section id="microsd-longevity">
+      <title>microSD Card Selection and Clean Shutdowns</title>
+      <p>
+        Use an A1- or A2-rated high-endurance microSD card (minimum 16 GB) or boot from an
+        external USB 3.0 SSD for write-heavy databases and log aggregators. High-endurance NAND
+        wear-leveling controllers tolerate continuous systemd journal and package-update writes
+        far longer than consumer camera cards.
+      </p>
+      <note conref="../../reuse/warnings-warehouse.dita#warnings-warehouse/warn-power-loss"/>
+    </section>
+  </conbody>
+</concept>

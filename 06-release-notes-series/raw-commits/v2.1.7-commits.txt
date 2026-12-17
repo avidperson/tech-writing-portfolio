@@ -1,0 +1,19 @@
+# Raw GitHub Commit Log: syncthing/syncthing (v2.1.6...v2.1.7)
+# Release Published: 2026-10-21T06:09:14Z
+# Release URL: https://github.com/syncthing/syncthing/releases/tag/v2.1.7
+# Total Commits: 14
+
+68681198 | 2026-10-06 | calmh | build: skip defunct loki sending
+529ced6c | 2026-10-07 | calmh | fix: handle missing max-sequence file entries (#10912)
+84329b27 | 2026-10-07 | calmh | fix(sqlite): avoid early garbage collection of deleted recv-enc files (#10916)
+5fb19217 | 2026-10-07 | calmh | fix(sqlite): do not generate unbounded prepared statements (ref #10913) (#10915)
+aff2db88 | 2026-10-09 | calmh | build(deps): update dependencies (#10917)
+a0fd6376 | 2026-10-09 | calmh | fix(discover): skip unnecessary identical global announce updates; obey retry-after (#10918)
+d70d2103 | 2026-10-12 | st-release | chore(gui, man, authors): update docs, translations, and contributors
+ab8dcf84 | 2026-10-18 | calmh | fix(protocol): convert panics on bad data to protocol errors (#10923)
+7eee65af | 2026-10-18 | calmh | chore(protocol): add protovalidate validation of incoming messages, reasonable limits (#10838)
+f07853b5 | 2026-10-18 | calmh | fix(model): verify local change before applying metadata shortcut (fixes #10924) (#10925)
+ab919748 | 2026-10-18 | calmh | fix(model): ensure parent ownership is copied properly (fixes #8399) (#10926)
+2d2ffc16 | 2026-09-12 | calmh | fix: cap body sizes for incoming requests to public services
+775573cb | 2026-10-19 | st-release | chore(gui, man, authors): update docs, translations, and contributors
+d6d0181f | 2026-10-20 | calmh | fix(model): properly compare blocks when reconciling receive-only (fixes #10928) (#10929)

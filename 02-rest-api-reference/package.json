@@ -1,0 +1,13 @@
+{
+  "name": "open-meteo-rest-api-reference",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Verified OpenAPI 3.0.3 specification, Redoc interactive reference, and developer quickstart for the Open-Meteo Weather Forecast API.",
+  "scripts": {
+    "lint:openapi": "redocly lint openapi.yaml",
+    "build:site": ".venv/Scripts/python scripts/build_static_site.py"
+  },
+  "devDependencies": {
+    "@redocly/cli": "^1.25.0"
+  }
+}

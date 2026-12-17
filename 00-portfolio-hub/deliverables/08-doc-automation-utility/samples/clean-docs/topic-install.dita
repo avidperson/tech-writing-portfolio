@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<task id="install_agent">
+  <title>Install Listener Agent</title>
+  <shortdesc>Deploy and start the webhook listener service on an Ubuntu LTS server.</shortdesc>
+  <taskbody>
+    <prereq id="prereq">
+      <p>Confirm network port rules in the <xref href="guide.md#network-requirements">Quickstart Network Requirements</xref>.</p>
+    </prereq>
+    <steps>
+      <step id="step_verify">
+        <cmd>Start the service and verify configuration keys against <xref href="reference.md">Configuration Reference</xref>.</cmd>
+      </step>
+    </steps>
+    <result>
+      <p>Once <xref href="#install_agent/prereq">prerequisites</xref> and <xref href="#install_agent/step_verify">verification</xref> succeed, the daemon listens on port 8443.</p>
+    </result>
+  </taskbody>
+</task>

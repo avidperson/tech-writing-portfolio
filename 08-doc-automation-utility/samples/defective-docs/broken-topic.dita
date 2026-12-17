@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<concept id="ha_cluster">
+  <title>High-Availability Failover Cluster</title>
+  <conbody>
+    <section id="quorum_rules">
+      <title>   </title>
+      <p>See <xref href="missing-runbook.dita">Failover Runbook</xref> and <xref href="#ha_cluster/nonexistent_id">Quorum Step</xref>.</p>
+    </section>
+  </conbody>
+</concept>

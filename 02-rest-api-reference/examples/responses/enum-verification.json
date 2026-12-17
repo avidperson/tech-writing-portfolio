@@ -1,0 +1,177 @@
+[
+  {
+    "check": "/v1/forecast current (15 values)",
+    "pass": true,
+    "detail": "HTTP 200; 15/15 returned"
+  },
+  {
+    "check": "/v1/forecast hourly (23 values)",
+    "pass": true,
+    "detail": "HTTP 200; 23/23 returned"
+  },
+  {
+    "check": "/v1/forecast daily (19 values)",
+    "pass": true,
+    "detail": "HTTP 200; 19/19 returned"
+  },
+  {
+    "check": "/v1/ecmwf current (15 values)",
+    "pass": false,
+    "detail": "HTTP 200; 0/15 returned; missing: ['temperature_2m', 'relative_humidity_2m', 'apparent_temperature', 'is_day', 'precipitation', 'rain', 'showers', 'snowfall', 'weather_code', 'cloud_cover', 'pressure_msl', 'surface_pressure', 'wind_speed_10m', 'wind_direction_10m', 'wind_gusts_10m']"
+  },
+  {
+    "check": "/v1/ecmwf hourly (23 values)",
+    "pass": true,
+    "detail": "HTTP 200; 23/23 returned; all-null series (unsupported by this model): visibility, evapotranspiration, uv_index"
+  },
+  {
+    "check": "/v1/ecmwf daily (19 values)",
+    "pass": true,
+    "detail": "HTTP 200; 19/19 returned; all-null series (unsupported by this model): uv_index_max"
+  },
+  {
+    "check": "/v1/gfs current (15 values)",
+    "pass": true,
+    "detail": "HTTP 200; 15/15 returned"
+  },
+  {
+    "check": "/v1/gfs hourly (23 values)",
+    "pass": true,
+    "detail": "HTTP 200; 23/23 returned"
+  },
+  {
+    "check": "/v1/gfs daily (19 values)",
+    "pass": true,
+    "detail": "HTTP 200; 19/19 returned"
+  },
+  {
+    "check": "/v1/forecast models=best_match",
+    "pass": true,
+    "detail": "HTTP 200"
+  },
+  {
+    "check": "/v1/forecast models=ecmwf_ifs025",
+    "pass": true,
+    "detail": "HTTP 200"
+  },
+  {
+    "check": "/v1/forecast models=ecmwf_aifs025",
+    "pass": true,
+    "detail": "HTTP 200"
+  },
+  {
+    "check": "/v1/forecast models=gfs_seamless",
+    "pass": true,
+    "detail": "HTTP 200"
+  },
+  {
+    "check": "/v1/forecast models=icon_seamless",
+    "pass": true,
+    "detail": "HTTP 200"
+  },
+  {
+    "check": "/v1/forecast models=meteofrance_seamless",
+    "pass": true,
+    "detail": "HTTP 200"
+  },
+  {
+    "check": "/v1/forecast models=jma_seamless",
+    "pass": true,
+    "detail": "HTTP 200"
+  },
+  {
+    "check": "/v1/forecast models=ukmo_seamless",
+    "pass": true,
+    "detail": "HTTP 200"
+  },
+  {
+    "check": "temperature_unit=celsius",
+    "pass": true,
+    "detail": "HTTP 200 units=°C/km/h/mm time=iso8601"
+  },
+  {
+    "check": "temperature_unit=fahrenheit",
+    "pass": true,
+    "detail": "HTTP 200 units=°F/km/h/mm time=iso8601"
+  },
+  {
+    "check": "wind_speed_unit=kmh",
+    "pass": true,
+    "detail": "HTTP 200 units=°C/km/h/mm time=iso8601"
+  },
+  {
+    "check": "wind_speed_unit=ms",
+    "pass": true,
+    "detail": "HTTP 200 units=°C/m/s/mm time=iso8601"
+  },
+  {
+    "check": "wind_speed_unit=mph",
+    "pass": true,
+    "detail": "HTTP 200 units=°C/mp/h/mm time=iso8601"
+  },
+  {
+    "check": "wind_speed_unit=kn",
+    "pass": true,
+    "detail": "HTTP 200 units=°C/kn/mm time=iso8601"
+  },
+  {
+    "check": "precipitation_unit=mm",
+    "pass": true,
+    "detail": "HTTP 200 units=°C/km/h/mm time=iso8601"
+  },
+  {
+    "check": "precipitation_unit=inch",
+    "pass": true,
+    "detail": "HTTP 200 units=°C/km/h/inch time=iso8601"
+  },
+  {
+    "check": "timeformat=iso8601",
+    "pass": true,
+    "detail": "HTTP 200 units=°C/km/h/mm time=iso8601"
+  },
+  {
+    "check": "timeformat=unixtime",
+    "pass": true,
+    "detail": "HTTP 200 units=°C/km/h/mm time=unixtime"
+  },
+  {
+    "check": "cell_selection=land",
+    "pass": true,
+    "detail": "HTTP 200 units=°C/km/h/mm time=iso8601"
+  },
+  {
+    "check": "cell_selection=sea",
+    "pass": true,
+    "detail": "HTTP 200 units=°C/km/h/mm time=iso8601"
+  },
+  {
+    "check": "cell_selection=nearest",
+    "pass": true,
+    "detail": "HTTP 200 units=°C/km/h/mm time=iso8601"
+  },
+  {
+    "check": "forecast_days=16 (declared max)",
+    "pass": true,
+    "detail": "expected 200, got 200"
+  },
+  {
+    "check": "forecast_days=17 (above declared max)",
+    "pass": true,
+    "detail": "expected 400, got 400 Forecast days is invalid. Allowed range 0 to 16. Given 17."
+  },
+  {
+    "check": "past_days=92 (declared max)",
+    "pass": true,
+    "detail": "expected 200, got 200"
+  },
+  {
+    "check": "past_days=93 (above declared max)",
+    "pass": false,
+    "detail": "expected 400, got 200"
+  },
+  {
+    "check": "elevation=nan (disable downscaling)",
+    "pass": true,
+    "detail": "expected 200, got 200"
+  }
+]

@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Syncthing Release Notes &amp; Editorial Changelog Showcase (v2.1.6 – v2.2.0)</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <p class="eyebrow">Software Release Notes Series · Project 06</p>
+        <h1 id="main-heading" tabindex="-1">Syncthing Customer-Facing Changelog</h1>
+        <p class="subtitle">
+          Three consecutive stable Syncthing releases (<code>v2.1.6</code>, <code>v2.1.7</code>, <code>v2.2.0</code>)
+          distilled from verified GitHub commits and pull requests into scannable user-impact documentation.
+        </p>
+      </div>
+      <nav aria-label="Changelog sections" class="header-nav">
+        <a href="#releases">Release Notes</a>
+        <a href="#source-to-draft">Source-to-Draft</a>
+        <a href="../releases/CHANGELOG.md">Markdown Export</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary-strip" aria-label="Series overview metrics">
+      <div class="stat-card">
+        <span class="stat-value">3</span>
+        <span class="stat-label">Consecutive Stable Releases</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">51</span>
+        <span class="stat-label">Archived GitHub Commits</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">1</span>
+        <span class="stat-label">Security Advisory Highlighted</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">5</span>
+        <span class="stat-label">Source-to-Draft Audits</span>
+      </div>
+    </section>
+
+    <section id="releases" class="changelog-section">
+      <div class="section-heading">
+        <h2>Release Notes Archive</h2>
+        <p class="section-lead">Filter by release tag or change category to inspect how raw engineering changes translate into actionable guidance.</p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter release notes">
+        <div class="filter-group">
+          <span class="filter-label" id="release-filter-label">Release:</span>
+          <div class="button-row" role="group" aria-labelledby="release-filter-label">
+            <button type="button" class="filter-btn" data-filter-release="all" aria-pressed="true">All (3)</button>
+            <button type="button" class="filter-btn" data-filter-release="v2.2.0" aria-pressed="false">v2.2.0</button>
+            <button type="button" class="filter-btn" data-filter-release="v2.1.7" aria-pressed="false">v2.1.7</button>
+            <button type="button" class="filter-btn" data-filter-release="v2.1.6" aria-pressed="false">v2.1.6</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label" id="category-filter-label">Category:</span>
+          <div class="button-row" role="group" aria-labelledby="category-filter-label">
+            <button type="button" class="filter-btn" data-filter-category="all" aria-pressed="true">All Categories</button>
+            <button type="button" class="filter-btn" data-filter-category="features" aria-pressed="false">New Features</button>
+            <button type="button" class="filter-btn" data-filter-category="improvements" aria-pressed="false">Improvements</button>
+            <button type="button" class="filter-btn" data-filter-category="fixes" aria-pressed="false">Bug Fixes</button>
+            <button type="button" class="filter-btn" data-filter-category="migration" aria-pressed="false">Breaking &amp; Migration</button>
+          </div>
+        </div>
+      </div>
+
+      <p id="filter-status" class="filter-status" aria-live="polite">Showing 3 releases across all categories.</p>
+
+      <!-- ==================== RELEASE v2.2.0 ==================== -->
+      <article class="release-card" data-release="v2.2.0" id="v2-2-0">
+        <header class="release-header">
+          <div class="release-title-group">
+            <h3>Syncthing v2.2.0</h3>
+            <span class="badge badge-security">Security &amp; Feature Release</span>
+          </div>
+          <div class="release-meta">
+            <time datetime="2026-12-08">December 8, 2026</time>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/syncthing/syncthing/compare/v2.1.7...v2.2.0">24 commits</a>
+            <span aria-hidden="true">·</span>
+            <a href="../releases/v2.2.0.md">Markdown edition</a>
+          </div>
+        </header>
+
+        <div class="advisory-banner" role="note">
+          <strong>Security Advisory — Upgrade Recommended:</strong> Fixes a cross-folder isolation bug (<code>604b5e16</code>) where a trusted peer device could craft requests to receive block data recently sent to a different peer and folder. Upgrade all multi-peer nodes promptly.
+        </div>
+
+        <div class="category-grid">
+          <div class="category-block" data-category="features">
+            <h4><span class="cat-dot cat-features" aria-hidden="true"></span>New Features</h4>
+            <ul>
+              <li><strong>Storage size caps for Trash Can and Simple file versioning:</strong> Added a <code>maxSize</code> configuration option (<a href="https://github.com/syncthing/syncthing/pull/10930">PR #10930</a>, fixes <code>#9581</code>). Evaluated after normal time-based cleanup runs, Syncthing prunes the oldest archived versions first until <code>.stversions/</code> fits within the configured limit.</li>
+              <li><strong>One-click magic token login from <code>syncthing browse</code> and <code>syncthing serve</code>:</strong> Added short-lived magic tokens when launching the local Web GUI from the CLI (<a href="https://github.com/syncthing/syncthing/pull/10810">PR #10810</a>), letting desktop users keep GUI authentication enabled without re-entering passwords on every launch.</li>
+            </ul>
+          </div>
+
+          <div class="category-block" data-category="improvements">
+            <h4><span class="cat-dot cat-improvements" aria-hidden="true"></span>Improvements</h4>
+            <ul>
+              <li><strong>Simplified peer discovery cache architecture:</strong> Refactored discovery address caching into <code>cachedFinder</code> to reduce cache state complexity (<a href="https://github.com/syncthing/syncthing/pull/10956">PR #10956</a>).</li>
+              <li><strong>Removed empty Web GUI translation files:</strong> Dropped empty <code>az</code> and <code>ckb</code> translation bundles so locale pickers show only populated languages (<a href="https://github.com/syncthing/syncthing/pull/10959">PR #10959</a>).</li>
+              <li><strong>Build, dependency, and cloud SDK maintenance:</strong> Updated Go dependencies, pinned GitHub Actions commit hashes (<code>actions/setup-go</code> <code>7.1.0</code>), and upgraded internal AWS SDK usage to <code>aws-sdk-v2</code> (<a href="https://github.com/syncthing/syncthing/pull/10962">#10962</a>, <a href="https://github.com/syncthing/syncthing/pull/10963">#10963</a>, <a href="https://github.com/syncthing/syncthing/pull/10964">#10964</a>, <a href="https://github.com/syncthing/syncthing/pull/10973">#10973</a>, <a href="https://github.com/syncthing/syncthing/pull/10974">#10974</a>).</li>
+            </ul>
+          </div>
+
+          <div class="category-block" data-category="fixes">
+            <h4><span class="cat-dot cat-fixes" aria-hidden="true"></span>Bug Fixes</h4>
+            <ul>
+              <li><strong>Security fix — enforced folder separation on protocol request buffers:</strong> Cleared and truncated pooled protocol request buffers between peer requests to prevent cross-folder block leakage (commit <code>604b5e16</code>).</li>
+              <li><strong>Excluded invalid remote files from availability reporting:</strong> Stopped marking invalid files on remote devices as available for download (<a href="https://github.com/syncthing/syncthing/pull/10944">PR #10944</a>, fixes <code>#10943</code>).</li>
+              <li><strong>Skipped ignored folders during auto-accept:</strong> Prevented previously ignored folder invitations from being auto-accepted inadvertently (fixes <code>#10935</code>, commit <code>a4a2da47</code>).</li>
+            </ul>
+          </div>
+
+          <div class="category-block" data-category="migration">
+            <h4><span class="cat-dot cat-migration" aria-hidden="true"></span>Breaking Changes &amp; Migration Notes</h4>
+            <ul>
+              <li><strong>No breaking config or database schema changes.</strong> Existing <code>v2.1.x</code> configurations and SQLite databases upgrade cleanly.</li>
+              <li><strong>Priority Security Upgrade:</strong> Update Docker tags to <code>syncthing/syncthing:2.2.0</code>, upgrade via <code>https://apt.syncthing.net/</code>, or install official binaries across all multi-peer nodes.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== RELEASE v2.1.7 ==================== -->
+      <article class="release-card" data-release="v2.1.7" id="v2-1-7">
+        <header class="release-header">
+          <div class="release-title-group">
+            <h3>Syncthing v2.1.7</h3>
+            <span class="badge badge-maintenance">Stability &amp; Hardening Release</span>
+          </div>
+          <div class="release-meta">
+            <time datetime="2026-10-21">October 21, 2026</time>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/syncthing/syncthing/compare/v2.1.6...v2.1.7">14 commits</a>
+            <span aria-hidden="true">·</span>
+            <a href="../releases/v2.1.7.md">Markdown edition</a>
+          </div>
+        </header>
+
+        <div class="category-grid">
+          <div class="category-block" data-category="features">
+            <h4><span class="cat-dot cat-features" aria-hidden="true"></span>New Features</h4>
+            <ul>
+              <li>No new end-user features. This maintenance release focuses on BEP protocol validation, SQLite stability, and Receive-Only/Receive-Encrypted folder accuracy.</li>
+            </ul>
+          </div>
+
+          <div class="category-block" data-category="improvements">
+            <h4><span class="cat-dot cat-improvements" aria-hidden="true"></span>Improvements</h4>
+            <ul>
+              <li><strong>Strict validation of incoming BEP protocol messages:</strong> Added <code>protovalidate</code> unmarshal-time checks enforcing positive offsets and bounded field sizes on incoming peer traffic (<a href="https://github.com/syncthing/syncthing/pull/10838">PR #10838</a>).</li>
+              <li><strong>Reduced global discovery chatter and honored <code>Retry-After</code>:</strong> Skipped redundant identical global discovery updates and respected HTTP <code>Retry-After</code> rate limits (<a href="https://github.com/syncthing/syncthing/pull/10918">PR #10918</a>).</li>
+              <li><strong>Request body size caps &amp; Go <code>1.27.3</code> build:</strong> Capped incoming request body sizes on public services (<code>2d2ffc16</code>), updated dependencies (<a href="https://github.com/syncthing/syncthing/pull/10917">PR #10917</a>), and built official binaries with Go <code>1.27.3</code>.</li>
+            </ul>
+          </div>
+
+          <div class="category-block" data-category="fixes">
+            <h4><span class="cat-dot cat-fixes" aria-hidden="true"></span>Bug Fixes</h4>
+            <ul>
+              <li><strong>Fixed Receive-Only block reconciliation:</strong> Corrected block comparison logic so unchanged files in <strong>Receive Only</strong> folders are no longer flagged as locally modified (<a href="https://github.com/syncthing/syncthing/pull/10929">PR #10929</a>, fixes <code>#10928</code>).</li>
+              <li><strong>Verified local edits before metadata shortcuts:</strong> Confirmed local state before applying metadata-only sync shortcuts (<a href="https://github.com/syncthing/syncthing/pull/10925">PR #10925</a>, fixes <code>#10924</code>).</li>
+              <li><strong>Fixed parent directory ownership copying:</strong> Ensured newly synced files inherit parent ownership properly when <code>copyOwnershipFromParent</code> is enabled (<a href="https://github.com/syncthing/syncthing/pull/10926">PR #10926</a>, fixes <code>#8399</code>).</li>
+              <li><strong>SQLite &amp; protocol resilience fixes:</strong> Prevented premature garbage collection of deleted <strong>Receive Encrypted</strong> file records (<a href="https://github.com/syncthing/syncthing/pull/10916">PR #10916</a>), bounded prepared statements (<a href="https://github.com/syncthing/syncthing/pull/10915">PR #10915</a>), handled missing max-sequence entries (<a href="https://github.com/syncthing/syncthing/pull/10912">PR #10912</a>), and converted malformed protocol panics into clean errors (<a href="https://github.com/syncthing/syncthing/pull/10923">PR #10923</a>).</li>
+            </ul>
+          </div>
+
+          <div class="category-block" data-category="migration">
+            <h4><span class="cat-dot cat-migration" aria-hidden="true"></span>Breaking Changes &amp; Migration Notes</h4>
+            <ul>
+              <li><strong>No breaking config or database schema changes.</strong> Standard upgrades from <code>v2.1.6</code> require no manual intervention.</li>
+              <li><strong>Protocol Hardening Compatibility:</strong> Non-standard third-party BEP clients sending negative offsets or oversized fields are now rejected during protobuf validation (<a href="https://github.com/syncthing/syncthing/pull/10838">PR #10838</a>). Official Syncthing peers are unaffected.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- ==================== RELEASE v2.1.6 ==================== -->
+      <article class="release-card" data-release="v2.1.6" id="v2-1-6">
+        <header class="release-header">
+          <div class="release-title-group">
+            <h3>Syncthing v2.1.6</h3>
+            <span class="badge badge-maintenance">Maintenance &amp; Accessibility Release</span>
+          </div>
+          <div class="release-meta">
+            <time datetime="2026-10-06">October 6, 2026</time>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/syncthing/syncthing/compare/v2.1.5...v2.1.6">13 commits</a>
+            <span aria-hidden="true">·</span>
+            <a href="../releases/v2.1.6.md">Markdown edition</a>
+          </div>
+        </header>
+
+        <div class="category-grid">
+          <div class="category-block" data-category="features">
+            <h4><span class="cat-dot cat-features" aria-hidden="true"></span>New Features</h4>
+            <ul>
+              <li>No new end-user features. Retains the <code>v2.1</code> baseline (<code>group</code> organization, HTTP/HTTPS <code>CONNECT</code> proxies via <code>all_proxy=https://...</code>, configurable <code>blockIndexing</code>, and customizable GUI session cookies).</li>
+            </ul>
+          </div>
+
+          <div class="category-block" data-category="improvements">
+            <h4><span class="cat-dot cat-improvements" aria-hidden="true"></span>Improvements</h4>
+            <ul>
+              <li><strong>Faster index transmission between peers:</strong> Removed an unnecessary wait during index transmission (<a href="https://github.com/syncthing/syncthing/pull/10908">PR #10908</a>).</li>
+              <li><strong>Web GUI contrast &amp; screen reader labels:</strong> Improved header/button color contrast (<a href="https://github.com/syncthing/syncthing/pull/10815">PR #10815</a>) and added ARIA labels to icon-only buttons in the <strong>Edit Device</strong> dialog (<a href="https://github.com/syncthing/syncthing/pull/10874">PR #10874</a>).</li>
+              <li><strong>Cleaner outgoing HTTP/2 client handling:</strong> Adopted a shared short-lived HTTP client with HTTP/2 support and disabled unnecessary persistent keepalive connections (<a href="https://github.com/syncthing/syncthing/pull/10901">PR #10901</a>, <a href="https://github.com/syncthing/syncthing/pull/10891">PR #10891</a>).</li>
+            </ul>
+          </div>
+
+          <div class="category-block" data-category="fixes">
+            <h4><span class="cat-dot cat-fixes" aria-hidden="true"></span>Bug Fixes</h4>
+            <ul>
+              <li><strong>Restored Windows detached-console log files:</strong> Continued writing to <code>--log-file</code> targets even when <code>stdout</code> is unavailable on detached Windows 24H2 consoles (<a href="https://github.com/syncthing/syncthing/pull/10889">PR #10889</a>, fixes <code>#10882</code>).</li>
+              <li><strong>Prevented introducers from self-attaching to unshared folders:</strong> Enforced introducer boundaries so an <strong>Introducer</strong> can no longer add itself to unrelated folders (<a href="https://github.com/syncthing/syncthing/pull/10880">PR #10880</a>).</li>
+              <li><strong>Explicit temp-file and watcher fixes:</strong> Returned explicit errors when temporary sync files cannot be created (<a href="https://github.com/syncthing/syncthing/pull/10883">PR #10883</a>) and fixed floating-point duration conversion in the file watcher aggregator (<a href="https://github.com/syncthing/syncthing/pull/10900">PR #10900</a>).</li>
+            </ul>
+          </div>
+
+          <div class="category-block" data-category="migration">
+            <h4><span class="cat-dot cat-migration" aria-hidden="true"></span>Breaking Changes &amp; Migration Notes</h4>
+            <ul>
+              <li><strong>No breaking config or database schema changes.</strong></li>
+              <li><strong>Introducer Boundary Enforcement:</strong> Introducers can no longer self-attach to unshared folders (<a href="https://github.com/syncthing/syncthing/pull/10880">PR #10880</a>); share additional folders explicitly via <strong>Edit Folder</strong> &gt; <strong>Sharing</strong>.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ==================== SOURCE-TO-DRAFT COMPARISON TABLE ==================== -->
+    <section id="source-to-draft" class="comparison-section">
+      <div class="section-heading">
+        <h2>Source-to-Draft Editorial Comparison</h2>
+        <p class="section-lead">
+          Side-by-side audit of five real engineering commits and PRs from <code>raw-commits/</code> mapped to customer-facing entries and editorial rationale.
+          Full Markdown audit available in <a href="../source-to-draft-comparison.md">source-to-draft-comparison.md</a>.
+        </p>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="comparison-caption" class="table-wrapper">
+        <table class="comparison-table">
+          <caption id="comparison-caption">Five verified Syncthing commits and pull requests mapped from raw engineering titles to customer-facing release note entries</caption>
+          <thead>
+            <tr>
+              <th scope="col">Release &amp; Source</th>
+              <th scope="col">Raw Engineering Commit / PR</th>
+              <th scope="col">Rewritten Customer-Facing Entry</th>
+              <th scope="col">Editorial Rationale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">
+                <strong>v2.2.0</strong><br>
+                <a href="https://github.com/syncthing/syncthing/pull/10810">PR #10810</a><br>
+                <code>9da9c11e</code>
+              </th>
+              <td><code>feat(api): magic token authentication from syncthing browse</code><br><span class="cell-note">PR body adds that both <code>syncthing browse</code> and <code>syncthing serve</code> issue magic login tokens.</span></td>
+              <td><strong>One-click magic token login from <code>syncthing browse</code> and <code>syncthing serve</code>:</strong> Added short-lived magic authentication tokens when launching the local Web GUI so desktop users keep authentication enabled without re-entering passwords on every launch.</td>
+              <td>Raw title omits <code>syncthing serve</code> and hides user value. Inspecting the PR body clarified the security-vs-convenience benefit for local desktop users.</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <strong>v2.2.0</strong><br>
+                <a href="https://github.com/syncthing/syncthing/pull/10930">PR #10930</a><br>
+                <code>1107b3cd</code>
+              </th>
+              <td><code>feat: add max size config to trashcan and simple versioner (fixes #9581)</code><br><span class="cell-note">PR body notes <code>maxSize</code> runs after time-based cleanup and removes oldest files first.</span></td>
+              <td><strong>Storage size caps for Trash Can and Simple file versioning:</strong> Added <code>maxSize</code> to both <strong>Trash Can</strong> and <strong>Simple</strong> file versioning. Evaluated after time-based cleanup, pruning oldest archived files first until <code>.stversions/</code> fits within the limit.</td>
+              <td>Surfaces the exact <code>maxSize</code> key and retention evaluation order so administrators do not misjudge how time and size policies interact.</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <strong>v2.2.0</strong><br>
+                <a href="https://github.com/syncthing/syncthing/commit/604b5e16">Commit 604b5e16</a><br>
+                Security Advisory
+              </th>
+              <td><code>fix(protocol): properly clear and truncate request buffers</code><br><span class="cell-note">Release advisory clarifies trusted peer cross-folder block leakage risk.</span></td>
+              <td><strong>Security Advisory — Upgrade Recommended:</strong> Cleared and truncated pooled request buffers so a trusted peer cannot craft requests to receive block data recently sent to another peer and folder.</td>
+              <td>Commit subject reads like routine buffer maintenance; cross-checking the release security note elevated it to an actionable top-of-page upgrade advisory.</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <strong>v2.1.7</strong><br>
+                <a href="https://github.com/syncthing/syncthing/pull/10838">PR #10838</a><br>
+                <code>7eee65af</code>
+              </th>
+              <td><code>chore(protocol): add protovalidate validation of incoming messages, reasonable limits</code><br><span class="cell-note">Auto-grouped under GitHub "Other" because of the <code>chore</code> prefix.</span></td>
+              <td><strong>Strict validation of incoming BEP protocol messages:</strong> Added <code>protovalidate</code> unmarshal-time bounds checking, plus a compatibility notice that non-standard third-party BEP clients sending malformed fields will be rejected.</td>
+              <td>Reclassified an internal <code>chore</code> commit into an operator-facing hardening improvement and compatibility boundary for custom BEP clients.</td>
+            </tr>
+            <tr>
+              <th scope="row">
+                <strong>v2.1.6</strong><br>
+                <a href="https://github.com/syncthing/syncthing/pull/10889">PR #10889</a><br>
+                <code>5c0a725b</code>
+              </th>
+              <td><code>fix(monitor): continue log writes when stdout is unavailable on detached Windows consoles (fixes #10882)</code><br><span class="cell-note">PR body cites Windows 24H2 regression affecting double-click and detached <code>--log-file</code> runs.</span></td>
+              <td><strong>Restored log file writing on detached Windows consoles:</strong> Fixed a Windows 24H2 issue where launching <code>syncthing.exe</code> detached from a console caused invalid <code>stdout</code> writes to abort <code>--log-file</code> logging silently.</td>
+              <td>Replaces internal Go <code>multiwriter</code> terminology with the exact OS version and launch triggers support teams search for when logs disappear.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Prepared by Armen Vardanyan · Technical Writing Portfolio (<code>06-release-notes-series/</code>)</p>
+      <p>Primary source archived in <a href="../raw-commits/fetch-manifest.json">raw-commits/fetch-manifest.json</a> · Official repo: <a href="https://github.com/syncthing/syncthing">syncthing/syncthing</a></p>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

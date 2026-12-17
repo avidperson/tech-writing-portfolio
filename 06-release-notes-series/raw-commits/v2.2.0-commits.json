@@ -1,0 +1,248 @@
+{
+  "base_tag": "v2.1.7",
+  "head_tag": "v2.2.0",
+  "compare_url": "https://github.com/syncthing/syncthing/compare/v2.1.7...v2.2.0",
+  "total_commits": 24,
+  "commits": [
+    {
+      "sha": "a4a2da477f32d29eda98cc6eb08554dfe5078875",
+      "short_sha": "a4a2da47",
+      "date": "2026-10-22T12:21:56Z",
+      "author_name": "Vandra-Meyer Akos",
+      "author_login": "axos88",
+      "subject": "fix(model): skip ignored folders when auto-accepting (fixes #10935)",
+      "message": "fix(model): skip ignored folders when auto-accepting (fixes #10935)\n\nAuto-accept ran before the check for ignored folders, so a folder in\nthe device's ignored folders was still accepted when the device\nannounced it. After that, the config cleanup removed the ignore entry,\nbecause the folder existed again.\n\nThe docs say that an ignored folder is always skipped when the device\nannounces it. Skip ignored folders in the auto-accept loop too.\n\nSigned-off-by: Vandra-Meyer Akos <akos@lvgl.io>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/a4a2da477f32d29eda98cc6eb08554dfe5078875"
+    },
+    {
+      "sha": "70b5bc78cab9de0ef87fbbbd239dec229c82f7d8",
+      "short_sha": "70b5bc78",
+      "date": "2026-10-26T03:58:06Z",
+      "author_name": "Syncthing Release Automation",
+      "author_login": "st-release",
+      "subject": "chore(gui, man, authors): update docs, translations, and contributors",
+      "message": "chore(gui, man, authors): update docs, translations, and contributors",
+      "html_url": "https://github.com/syncthing/syncthing/commit/70b5bc78cab9de0ef87fbbbd239dec229c82f7d8"
+    },
+    {
+      "sha": "9da9c11ef1dc52f1bc2bd57e920a682b723056e1",
+      "short_sha": "9da9c11e",
+      "date": "2026-10-27T11:24:30Z",
+      "author_name": "tbodt",
+      "author_login": "tbodt",
+      "subject": "feat(api): magic token authentication from `syncthing browse` (#10810)",
+      "message": "feat(api): magic token authentication from `syncthing browse` (#10810)\n\nSyncthing's authentication options have seemed sort of lacking to me for\na while. I can choose between no authentication (and now the admin\ninterface is accessible to theoretically every website I visit), or\npassword authentication (why do I need a password? it's all on one\ncomputer!). This PR adds magic tokens with which the `syncthing browse`\nand `syncthing serve` commands can magically log you in.\n\nI hope that adding this and refining it enough will make it eventually\npossible to change the default from \"zero auth\" to \"token auth only\".\n\n### Testing\n\nSome unit tests, and manually tested using syncthing browser and\nsyncthing serve, both of which create a token when they open the\nbrowser.\n\n### Documentation\n\nTODO\n\n---------\n\nSigned-off-by: tbodt <tbodt@tbodt.com>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/9da9c11ef1dc52f1bc2bd57e920a682b723056e1"
+    },
+    {
+      "sha": "ed38528d7fba3dd6a42c9c9fc6780af432dc15d2",
+      "short_sha": "ed38528d",
+      "date": "2026-10-27T11:25:15Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "fix: invalid files on remote devices are not \"available\" (fixes #10943) (#10944)",
+      "message": "fix: invalid files on remote devices are not \"available\" (fixes #10943) (#10944)\n\nProperly exclude them from the corresponding query.\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/ed38528d7fba3dd6a42c9c9fc6780af432dc15d2"
+    },
+    {
+      "sha": "b34734376128492fa4e1b01412193de033e20613",
+      "short_sha": "b3473437",
+      "date": "2026-11-02T03:47:41Z",
+      "author_name": "Syncthing Release Automation",
+      "author_login": "st-release",
+      "subject": "chore(gui, man, authors): update docs, translations, and contributors",
+      "message": "chore(gui, man, authors): update docs, translations, and contributors",
+      "html_url": "https://github.com/syncthing/syncthing/commit/b34734376128492fa4e1b01412193de033e20613"
+    },
+    {
+      "sha": "ed2e0fd441cf4ed797f6dee6e3db4d1a6ddb82f5",
+      "short_sha": "ed2e0fd4",
+      "date": "2026-11-09T03:48:13Z",
+      "author_name": "Syncthing Release Automation",
+      "author_login": "st-release",
+      "subject": "chore(gui, man, authors): update docs, translations, and contributors",
+      "message": "chore(gui, man, authors): update docs, translations, and contributors",
+      "html_url": "https://github.com/syncthing/syncthing/commit/ed2e0fd441cf4ed797f6dee6e3db4d1a6ddb82f5"
+    },
+    {
+      "sha": "b0df1033fe2a788cd4f4e606dbb27199eefaf340",
+      "short_sha": "b0df1033",
+      "date": "2026-11-16T03:48:11Z",
+      "author_name": "Syncthing Release Automation",
+      "author_login": "st-release",
+      "subject": "chore(gui, man, authors): update docs, translations, and contributors",
+      "message": "chore(gui, man, authors): update docs, translations, and contributors",
+      "html_url": "https://github.com/syncthing/syncthing/commit/b0df1033fe2a788cd4f4e606dbb27199eefaf340"
+    },
+    {
+      "sha": "f2ed52347ec461a2b7a70787192f3615bcb6bafd",
+      "short_sha": "f2ed5234",
+      "date": "2026-11-19T10:51:57Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "refactor(discover): simplify cache handling by moving to the cachedFinder (#10956)",
+      "message": "refactor(discover): simplify cache handling by moving to the cachedFinder (#10956)\n\nWhere it should have been to begin with\n\n---------\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/f2ed52347ec461a2b7a70787192f3615bcb6bafd"
+    },
+    {
+      "sha": "0f77b91539149255dff287edab8b55fabdc9cfad",
+      "short_sha": "0f77b915",
+      "date": "2026-11-21T14:07:04Z",
+      "author_name": "André Colomb",
+      "author_login": "acolomb",
+      "subject": "chore(gui): remove empty \"az\" and \"ckb\" translation files (#10959)",
+      "message": "chore(gui): remove empty \"az\" and \"ckb\" translation files (#10959)\n\nThese files were added over a year ago with no contributions\nto these languages on Weblate since then. The empty files cause trouble\nwith the cleanup actions on Weblate, as they disagree about the wrapping\nfor an empty JSON object. Removing these will allow Weblate to become\n100 % synced to the upstream branch again.\n\nSigned-off-by: André Colomb <src@andre.colomb.de>\nCo-authored-by: Hosted Weblate <hosted@weblate.org>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/0f77b91539149255dff287edab8b55fabdc9cfad"
+    },
+    {
+      "sha": "992ae894a44d8831bc92e002f68b4f20e5735117",
+      "short_sha": "992ae894",
+      "date": "2026-11-23T03:47:41Z",
+      "author_name": "Syncthing Release Automation",
+      "author_login": "st-release",
+      "subject": "chore(gui, man, authors): update docs, translations, and contributors",
+      "message": "chore(gui, man, authors): update docs, translations, and contributors",
+      "html_url": "https://github.com/syncthing/syncthing/commit/992ae894a44d8831bc92e002f68b4f20e5735117"
+    },
+    {
+      "sha": "85c92411c7a6129130725e0ff4d7707a833363d2",
+      "short_sha": "85c92411",
+      "date": "2026-11-25T09:26:15Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "build: add hash references to actions where it was missing (#10962)",
+      "message": "build: add hash references to actions where it was missing (#10962)\n\nKeeping the current version for now\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/85c92411c7a6129130725e0ff4d7707a833363d2"
+    },
+    {
+      "sha": "07cb5be5122865d68e4b99188d417cc83dc56edc",
+      "short_sha": "07cb5be5",
+      "date": "2026-11-25T09:34:05Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "build: skip branch builds for dependabot",
+      "message": "build: skip branch builds for dependabot\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/07cb5be5122865d68e4b99188d417cc83dc56edc"
+    },
+    {
+      "sha": "bf6e59f2ef7d8cceb867fc95cd1abe304969dddf",
+      "short_sha": "bf6e59f2",
+      "date": "2026-11-25T09:51:35Z",
+      "author_name": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "subject": "build(deps): bump the dependencies group with 11 updates (#10963)",
+      "message": "build(deps): bump the dependencies group with 11 updates (#10963)\n\nBumps the dependencies group with 11 updates:.\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/bf6e59f2ef7d8cceb867fc95cd1abe304969dddf"
+    },
+    {
+      "sha": "82e1f610694e7869172698144168002b19606481",
+      "short_sha": "82e1f610",
+      "date": "2026-11-25T09:57:01Z",
+      "author_name": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "subject": "build(deps): bump the actions group across 1 directory with 15 updates (#10964)",
+      "message": "build(deps): bump the actions group across 1 directory with 15 updates (#10964)\n\nBumps the actions group with 15 updates in the / directory.\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/82e1f610694e7869172698144168002b19606481"
+    },
+    {
+      "sha": "134b625bcb0f60a527171acc529bf1f8cff71b15",
+      "short_sha": "134b625b",
+      "date": "2026-11-25T09:58:15Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "build: follow rename of azure/artifact-signing-action",
+      "message": "build: follow rename of azure/artifact-signing-action\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/134b625bcb0f60a527171acc529bf1f8cff71b15"
+    },
+    {
+      "sha": "1107b3cd11dbe267a8b80bbe1f89fb86a070b5c3",
+      "short_sha": "1107b3cd",
+      "date": "2026-11-25T16:28:44Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "feat: add max size config to trashcan and simple versioner (fixes #9581) (#10930)",
+      "message": "feat: add max size config to trashcan and simple versioner (fixes #9581) (#10930)\n\nNew `maxSize` option accepted, applied after time based-cleanup has run,\nremoves oldest files to stay within size limit.\n\n---------\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/1107b3cd11dbe267a8b80bbe1f89fb86a070b5c3"
+    },
+    {
+      "sha": "ce84f4f3d33729399eced7ecd7015a87f883828a",
+      "short_sha": "ce84f4f3",
+      "date": "2026-11-29T10:33:55Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "chore: update to aws-sdk-v2",
+      "message": "chore: update to aws-sdk-v2\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/ce84f4f3d33729399eced7ecd7015a87f883828a"
+    },
+    {
+      "sha": "150bf1b2891698cdcdb31647cdb1049102361038",
+      "short_sha": "150bf1b2",
+      "date": "2026-11-29T14:45:49Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "build: print version summary up front",
+      "message": "build: print version summary up front\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/150bf1b2891698cdcdb31647cdb1049102361038"
+    },
+    {
+      "sha": "76540b6d21c800b81bfd464459ee464b986a3bf3",
+      "short_sha": "76540b6d",
+      "date": "2026-11-30T03:47:57Z",
+      "author_name": "Syncthing Release Automation",
+      "author_login": "st-release",
+      "subject": "chore(gui, man, authors): update docs, translations, and contributors",
+      "message": "chore(gui, man, authors): update docs, translations, and contributors",
+      "html_url": "https://github.com/syncthing/syncthing/commit/76540b6d21c800b81bfd464459ee464b986a3bf3"
+    },
+    {
+      "sha": "604b5e166b54a78d5d33e0d8c6aa118880a5614e",
+      "short_sha": "604b5e16",
+      "date": "2026-12-03T22:27:36Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "fix(protocol): properly clear and truncate request buffers",
+      "message": "fix(protocol): properly clear and truncate request buffers\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/604b5e166b54a78d5d33e0d8c6aa118880a5614e"
+    },
+    {
+      "sha": "072e0ea930e453799689d9492ba6b8d86daaef86",
+      "short_sha": "072e0ea9",
+      "date": "2026-12-07T03:48:07Z",
+      "author_name": "Syncthing Release Automation",
+      "author_login": "st-release",
+      "subject": "chore(gui, man, authors): update docs, translations, and contributors",
+      "message": "chore(gui, man, authors): update docs, translations, and contributors",
+      "html_url": "https://github.com/syncthing/syncthing/commit/072e0ea930e453799689d9492ba6b8d86daaef86"
+    },
+    {
+      "sha": "58d855a77f9be05ae00b50c2f4ab1f3beac7935d",
+      "short_sha": "58d855a7",
+      "date": "2026-12-08T09:37:03Z",
+      "author_name": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "subject": "build(deps): bump the dependencies group with 2 updates (#10973)",
+      "message": "build(deps): bump the dependencies group with 2 updates (#10973)\n\nBumps the dependencies group with 2 updates:\n[buf.build/go/protovalidate](https://github.com/bufbuild/protovalidate-go)\nand\n[github.com/rabbitmq/amqp091-go](https://github.com/rabbitmq/amqp091-go).\n\nUpdates `buf.build/go/protovalidate` from 1.4.0 to 1.4.1\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a\nhref=\"https://github.com/bufbuild/protovalidate-go/releases\">buf.build/go/protovalidate's\nreleases</a>.</em></p>\n<blockquote>\n<h2>v1.4.1</h2>\n<!-- raw HTML omitted -->\n<h2>What's Changed</h2>\n<ul>\n<li>Use native rules for repeated item rules by <a\nhref=\"https://github.com/sudorandom\"><code>@​sudorandom</code></a> in <a\nhref=\"https://redirect.github.com/bufbuild/protovalidate-go/pull/339\">bufbuild/protovalidate-go#339</a></li>\n<li>Fix regular expression used for non-strict header values by <a\nhref=\"https://github.com/jonbodner-buf\"><code>@​jonbodner-buf</code></a>\nin <a\nhref=\"https://redirect.github.com/bufbuild/protovalidate-go/pull/342\">bufbuild/protovalidate-go#342</a></li>\n<li>Address additional errors found in native rules implementation by <a\nhref=\"https://github.com/jonbodner-buf\"><code>@​jonbodner-buf</code></a>\nin <a\nhref=\"https://redirect.github.com/bufbuild/protovalidate-go/pull/343\">bufbuild/protovalidate-go#343</a></li>\n<li>Add fixes to handle native rules that have to fall through to CEL by\n<a\nhref=\"https://github.com/jonbodner-buf\"><code>@​jonbodner-buf</code></a>\nin <a\nhref=\"https://redirect.github.com/bufbuild/protovalidate-go/pull/344\">bufbuild/protovalidate-go#344</a></li>\n<li>Collect all native map size violations by <a\nhref=\"https://github.com/fallintoplace\"><code>@​fallintoplace</code></a>\nin <a\nhref=\"https://redirect.github.com/bufbuild/protovalidate-go/pull/345\">bufbuild/protovalidate-go#345</a></li>\n<li>Skip filter calls when no filter is set (perf) by <a\nhref=\"https://github.com/sudorandom\"><code>@​sudorandom</code></a> in <a\nhref=\"https://redirect.github.com/bufbuild/protovalidate-go/pull/351\">bufbuild/protovalidate-go#351</a></li>\n<li>Avoid boxing elements in repeated.unique checks (perf) by <a\nhref=\"https://github.com/sudorandom\"><code>@​sudorandom</code></a> in <a\nhref=\"https://redirect.github.com/bufbuild/protovalidate-go/pull/350\">bufbuild/protovalidate-go#350</a></li>\n<li>Use pointer receivers for evaluators (perf) by <a\nhref=\"https://github.com/sudorandom\"><code>@​sudorandom</code></a> in <a\nhref=\"https://redirect.github.com/bufbuild/protovalidate-go/pull/349\">bufbuild/protovalidate-go#349</a></li>\n</ul>\n<h2>New Contributors</h2>\n<ul>\n<li><a\nhref=\"https://github.com/sudorandom\"><code>@​sudorandom</code></a> made\ntheir first contribution in <a\nhref=\"https://redirect.github.com/bufbuild/protovalidate-go/pull/339\">bufbuild/protovalidate-go#339</a></li>\n<li><a\nhref=\"https://github.com/fallintoplace\"><code>@​fallintoplace</code></a>\nmade their first contribution in <a\nhref=\"https://redirect.github.com/bufbuild/protovalidate-go/pull/345\">bufbuild/protovalidate-go#345</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a\nhref=\"https://github.com/bufbuild/protovalidate-go/compare/v1.4.0...v1.4.1\">https://github.com/bufbuild/protovalidate-go/compare/v1.4.0...v1.4.1</a></p>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a\nhref=\"https://github.com/bufbuild/protovalidate-go/commit/273faf71a492b34d1e0a3ddee57ad0d6f1965811\"><code>273faf7</code></a>\nUse pointer receivers for evaluators (perf) (<a\nhref=\"https://redirect.github.com/bufbuild/protovalidate-go/issues/349\">#349</a>)</li>\n<li><a\nhref=\"https://github.com/bufbuild/protovalidate-go/commit/17e44bf5642dcb166d905bc33755966b14cf0ad4\"><code>17e44bf</code></a>\nAvoid boxing elements in repeated.unique checks (perf) (<a\nhref=\"https://redirect.github.com/bufbuild/protovalidate-go/issues/350\">#350</a>)</li>\n<li><a\nhref=\"https://github.com/bufbuild/protovalidate-go/commit/d6fc9b29b7a403adcc6bf56100dbb7cd5162f526\"><code>d6fc9b2</code></a>\nSkip filter calls when no filter is set (perf) (<a\nhref=\"https://redirect.github.com/bufbuild/protovalidate-go/issues/351\">#351</a>)</li>\n<li><a\nhref=\"https://github.com/bufbuild/protovalidate-go/commit/a8a1d3bfb9d90d8ebf81d7b632a20b120c6a0f66\"><code>a8a1d3b</code></a>\nBump cel.dev/cel-go from 0.32.0 to 0.33.2 in the go group across 1\ndirectory ...</li>\n<li><a\nhref=\"https://github.com/bufbuild/protovalidate-go/commit/3c7647325c9fd91104f4f67438466ed0b7efa986\"><code>3c76473</code></a>\nUpdate golangci-lint to latest (<a\nhref=\"https://redirect.github.com/bufbuild/protovalidate-go/issues/348\">#348</a>)</li>\n<li><a\nhref=\"https://github.com/bufbuild/protovalidate-go/commit/45d1e925a5352ea21f30a02e3204221f7c5a213b\"><code>45d1e92</code></a>\nCollect all native map size violations (<a\nhref=\"https://redirect.github.com/bufbuild/protovalidate-go/issues/345\">#345</a>)</li>\n<li><a\nhref=\"https://github.com/bufbuild/protovalidate-go/commit/1f4eb881b2fd8b0c4316a8505c3f24c15d94a0d7\"><code>1f4eb88</code></a>\nAdd fixes to handle native rules that have to fall through to CEL (<a\nhref=\"https://redirect.github.com/bufbuild/protovalidate-go/issues/344\">#344</a>)</li>\n<li><a\nhref=\"https://github.com/bufbuild/protovalidate-go/commit/e18997d29247dd696f8d81d355131cd0d47351ca\"><code>e18997d</code></a>\nAddress additional errors found in native rules implementation (<a\nhref=\"https://redirect.github.com/bufbuild/protovalidate-go/issues/343\">#343</a>)</li>\n<li><a\nhref=\"https://github.com/bufbuild/protovalidate-go/commit/9684cad7c350f0a2cb0c26c5eb7769d9dc909b02\"><code>9684cad</code></a>\nFix regular expression used for non-strict header values (<a\nhref=\"https://redirect.github.com/bufbuild/protovalidate-go/issues/342\">#342</a>)</li>\n<li><a\nhref=\"https://github.com/bufbuild/protovalidate-go/commit/8a2ad0560bc96cec15ab69092616b0e2c85733d7\"><code>8a2ad05</code></a>\nUpdate README to fix a few issues (<a\nhref=\"https://redirect.github.com/bufbuild/protovalidate-go/issues/341\">#341</a>)</li>\n<li>Additional commits viewable in <a\nhref=\"https://github.com/bufbuild/protovalidate-go/compare/v1.4.0...v1.4.1\">compare\nview</a></li>\n</ul>\n</details>\n<br />\n\nUpdates `github.com/rabbitmq/amqp091-go` from 1.16.0 to 1.17.0\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a\nhref=\"https://github.com/rabbitmq/amqp091-go/releases\">github.com/rabbitmq/amqp091-go's\nreleases</a>.</em></p>\n<blockquote>\n<h2>v1.17.0</h2>\n<h2>What's Changed</h2>\n<ul>\n<li>chore(deps): bump github/codeql-action from 4.38.3 to 4.39.0 in the\ngithub-actions group by <a\nhref=\"https://github.com/dependabot\"><code>@​dependabot</code></a>[bot]\nin <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/412\">rabbitmq/amqp091-go#412</a></li>\n<li>chore(deps): bump github/codeql-action from 4.39.0 to 4.39.1 in the\ngithub-actions group by <a\nhref=\"https://github.com/dependabot\"><code>@​dependabot</code></a>[bot]\nin <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/414\">rabbitmq/amqp091-go#414</a></li>\n<li>Enforce pre-negotiation frame size on reconnect by <a\nhref=\"https://github.com/suchitd\"><code>@​suchitd</code></a> in <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/415\">rabbitmq/amqp091-go#415</a></li>\n<li>Bound content body pre-allocation when frame size is unlimited by <a\nhref=\"https://github.com/suchitd\"><code>@​suchitd</code></a> in <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/416\">rabbitmq/amqp091-go#416</a></li>\n<li>Guard prefetchSize in Channel.Qos and deprecate\nQosConfig.PrefetchSize by <a\nhref=\"https://github.com/AdamMagued\"><code>@​AdamMagued</code></a> in <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/413\">rabbitmq/amqp091-go#413</a></li>\n<li>Reject prefetchCount above 65535 in Channel.Qos by <a\nhref=\"https://github.com/suchitd\"><code>@​suchitd</code></a> in <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/417\">rabbitmq/amqp091-go#417</a></li>\n<li>Deprecate QosConfig.Global and document global QoS in Channel.Qos by\n<a href=\"https://github.com/suchitd\"><code>@​suchitd</code></a> in <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/418\">rabbitmq/amqp091-go#418</a></li>\n<li>Correct inaccurate statements in CLAUDE.md by <a\nhref=\"https://github.com/suchitd\"><code>@​suchitd</code></a> in <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/420\">rabbitmq/amqp091-go#420</a></li>\n<li>Honor URI connection_timeout during connection recovery by <a\nhref=\"https://github.com/fabrianivan\"><code>@​fabrianivan</code></a> in\n<a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/422\">rabbitmq/amqp091-go#422</a></li>\n<li>chore(deps): bump github/codeql-action from 4.39.1 to 4.39.3 in the\ngithub-actions group by <a\nhref=\"https://github.com/dependabot\"><code>@​dependabot</code></a>[bot]\nin <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/432\">rabbitmq/amqp091-go#432</a></li>\n<li>fix: build TLS config before dialing so config errors leave no open\nsocket by <a\nhref=\"https://github.com/pcbeingused333\"><code>@​pcbeingused333</code></a>\nin <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/421\">rabbitmq/amqp091-go#421</a></li>\n<li>Restore channel QoS after recovery regardless of topology recovery\nmode by <a href=\"https://github.com/suchitd\"><code>@​suchitd</code></a>\nin <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/445\">rabbitmq/amqp091-go#445</a></li>\n<li>Close the socket when DefaultDial fails to set the deadline by <a\nhref=\"https://github.com/suchitd\"><code>@​suchitd</code></a> in <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/447\">rabbitmq/amqp091-go#447</a></li>\n<li>Close the socket on every DialConfig error after dialing by <a\nhref=\"https://github.com/suchitd\"><code>@​suchitd</code></a> in <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/448\">rabbitmq/amqp091-go#448</a></li>\n</ul>\n<h2>New Contributors</h2>\n<ul>\n<li><a\nhref=\"https://github.com/AdamMagued\"><code>@​AdamMagued</code></a> made\ntheir first contribution in <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/413\">rabbitmq/amqp091-go#413</a></li>\n<li><a\nhref=\"https://github.com/fabrianivan\"><code>@​fabrianivan</code></a>\nmade their first contribution in <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/422\">rabbitmq/amqp091-go#422</a></li>\n<li><a\nhref=\"https://github.com/pcbeingused333\"><code>@​pcbeingused333</code></a>\nmade their first contribution in <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/421\">rabbitmq/amqp091-go#421</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a\nhref=\"https://github.com/rabbitmq/amqp091-go/compare/v1.16.0...v1.17.0\">https://github.com/rabbitmq/amqp091-go/compare/v1.16.0...v1.17.0</a></p>\n</blockquote>\n</details>\n<details>\n<summary>Changelog</summary>\n<p><em>Sourced from <a\nhref=\"https://github.com/rabbitmq/amqp091-go/blob/main/CHANGELOG.md\">github.com/rabbitmq/amqp091-go's\nchangelog</a>.</em></p>\n<blockquote>\n<h2><a\nhref=\"https://github.com/rabbitmq/amqp091-go/tree/v1.17.0\">v1.17.0</a>\n(2026-11-17)</h2>\n<p><a\nhref=\"https://github.com/rabbitmq/amqp091-go/compare/v1.16.0...v1.17.0\">Full\nChangelog</a></p>\n<p><strong>Fixed bugs:</strong></p>\n<ul>\n<li>Close the socket on every DialConfig error after dialing <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/448\">#448</a>\n(<a href=\"https://github.com/suchitd\">suchitd</a>)</li>\n<li>Close the socket when DefaultDial fails to set the deadline <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/447\">#447</a>\n(<a href=\"https://github.com/suchitd\">suchitd</a>)</li>\n<li>Restore channel QoS after recovery regardless of topology recovery\nmode <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/445\">#445</a>\n(<a href=\"https://github.com/suchitd\">suchitd</a>)</li>\n<li>Honor URI connection_timeout during connection recovery <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/422\">#422</a>\n(<a href=\"https://github.com/fabrianivan\">fabrianivan</a>)</li>\n<li>fix: build TLS config before dialing so config errors leave no open\nsocket <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/421\">#421</a>\n(<a href=\"https://github.com/pcbeingused333\">pcbeingused333</a>)</li>\n<li>Reject prefetchCount above 65535 in Channel.Qos <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/417\">#417</a>\n(<a href=\"https://github.com/suchitd\">suchitd</a>)</li>\n<li>Guard prefetchSize in Channel.Qos and deprecate\nQosConfig.PrefetchSize <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/413\">#413</a>\n(<a href=\"https://github.com/AdamMagued\">AdamMagued</a>)</li>\n</ul>\n<p><strong>Closed issues:</strong></p>\n<ul>\n<li>QoS (prefetch) is not restored after recovery when\n<code>TopologyRecoveryMode</code> is\n<code>TopologyRecoveryDisabled</code> <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/issues/439\">#439</a></li>\n</ul>\n<p><strong>Merged pull requests:</strong></p>\n<ul>\n<li>chore(deps): bump github/codeql-action from 4.39.1 to 4.39.3 in the\ngithub-actions group <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/432\">#432</a>\n(<a href=\"https://github.com/apps/dependabot\">dependabot[bot]</a>)</li>\n<li>Correct inaccurate statements in CLAUDE.md <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/420\">#420</a>\n(<a href=\"https://github.com/suchitd\">suchitd</a>)</li>\n<li>Deprecate QosConfig.Global and document global QoS in Channel.Qos <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/418\">#418</a>\n(<a href=\"https://github.com/suchitd\">suchitd</a>)</li>\n<li>Bound content body pre-allocation when frame size is unlimited <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/416\">#416</a>\n(<a href=\"https://github.com/suchitd\">suchitd</a>)</li>\n<li>Enforce pre-negotiation frame size on reconnect <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/415\">#415</a>\n(<a href=\"https://github.com/suchitd\">suchitd</a>)</li>\n<li>chore(deps): bump github/codeql-action from 4.39.0 to 4.39.1 in the\ngithub-actions group <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/414\">#414</a>\n(<a href=\"https://github.com/apps/dependabot\">dependabot[bot]</a>)</li>\n<li>chore(deps): bump github/codeql-action from 4.38.3 to 4.39.0 in the\ngithub-actions group <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/pull/412\">#412</a>\n(<a href=\"https://github.com/apps/dependabot\">dependabot[bot]</a>)</li>\n</ul>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a\nhref=\"https://github.com/rabbitmq/amqp091-go/commit/ddfa71e85e1c6d38936817c9261383586dcb18a9\"><code>ddfa71e</code></a>\nRelease v1.17.0</li>\n<li><a\nhref=\"https://github.com/rabbitmq/amqp091-go/commit/bf888d45c5d165eabc0bed2486f859713d430603\"><code>bf888d4</code></a>\nMerge pull request <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/issues/448\">#448</a>\nfrom rabbitmq/dialconfig-close-on-error</li>\n<li><a\nhref=\"https://github.com/rabbitmq/amqp091-go/commit/869ee559bae35a97f308cd6af0ddac247e87a1bc\"><code>869ee55</code></a>\nClose the socket on every DialConfig error after dialing</li>\n<li><a\nhref=\"https://github.com/rabbitmq/amqp091-go/commit/f687e735cd4efc2f545f3870f1f62eb9de366d0a\"><code>f687e73</code></a>\nMerge pull request <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/issues/447\">#447</a>\nfrom rabbitmq/defaultdial-close-on-deadline-error</li>\n<li><a\nhref=\"https://github.com/rabbitmq/amqp091-go/commit/6b1f14c5930ad6f13dfc7659a88e457be3040c66\"><code>6b1f14c</code></a>\nClose the socket when DefaultDial fails to set the deadline</li>\n<li><a\nhref=\"https://github.com/rabbitmq/amqp091-go/commit/c383ee3254686cd2379118ff78b4975ad3aaf8c7\"><code>c383ee3</code></a>\nMerge pull request <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/issues/445\">#445</a>\nfrom rabbitmq/qos-recovery-topology-disabled</li>\n<li><a\nhref=\"https://github.com/rabbitmq/amqp091-go/commit/cf6fc113b6dd4085bae7878f64c59541ce719342\"><code>cf6fc11</code></a>\nAlways restore channel QoS after recovery</li>\n<li><a\nhref=\"https://github.com/rabbitmq/amqp091-go/commit/9e702432db34ffd1190b80d80fb7c0ba6678522c\"><code>9e70243</code></a>\nMerge pull request <a\nhref=\"https://redirect.github.com/rabbitmq/amqp091-go/issues/421\">#421</a>\nfrom pcbeingused333/fix/c1618-tls-config-close</li>\n<li><a\nhref=\"https://github.com/rabbitmq/amqp091-go/commit/848ccdc917f6acc9aee8429ba067cd3c0f381057\"><code>848ccdc</code></a>\nMerge branch 'main' into fix/c1618-tls-config-close</li>\n<li><a\nhref=\"https://github.com/rabbitmq/amqp091-go/commit/d77db0a64bc493324c78b0ad2536eb2ad80edc9b\"><code>d77db0a</code></a>\nAssert the TLS config error comes from the missing file</li>\n<li>Additional commits viewable in <a\nhref=\"https://github.com/rabbitmq/amqp091-go/compare/v1.16.0...v1.17.0\">compare\nview</a></li>\n</ul>\n</details>\n<br />\n\n\nDependabot will resolve any conflicts with this PR as long as you don't\nalter it yourself. You can also trigger a rebase manually by commenting\n`@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n- `@dependabot rebase` will rebase this PR\n- `@dependabot recreate` will recreate this PR, overwriting any edits\nthat have been made to it\n- `@dependabot show <dependency name> ignore conditions` will show all\nof the ignore conditions of the specified dependency\n- `@dependabot ignore <dependency name> major version` will close this\ngroup update PR and stop Dependabot creating any more for the specific\ndependency's major version (unless you unignore this specific\ndependency's major version or upgrade to it yourself)\n- `@dependabot ignore <dependency name> minor version` will close this\ngroup update PR and stop Dependabot creating any more for the specific\ndependency's minor version (unless you unignore this specific\ndependency's minor version or upgrade to it yourself)\n- `@dependabot ignore <dependency name>` will close this group update PR\nand stop Dependabot creating any more for the specific dependency\n(unless you unignore this specific dependency or upgrade to it yourself)\n- `@dependabot unignore <dependency name>` will remove all of the ignore\nconditions of the specified dependency\n- `@dependabot unignore <dependency name> <ignore condition>` will\nremove the ignore condition of the specified dependency and ignore\nconditions\n\n\n</details>\n\nSigned-off-by: dependabot[bot] <support@github.com>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/58d855a77f9be05ae00b50c2f4ab1f3beac7935d"
+    },
+    {
+      "sha": "510e2b7f27e6adb85eddeed761a446fedebe325b",
+      "short_sha": "510e2b7f",
+      "date": "2026-12-08T09:51:24Z",
+      "author_name": "dependabot[bot]",
+      "author_login": "dependabot[bot]",
+      "subject": "build(deps): bump actions/setup-go from 7.0.0 to 7.1.0 in the actions group (#10974)",
+      "message": "build(deps): bump actions/setup-go from 7.0.0 to 7.1.0 in the actions group (#10974)\n\nBumps the actions group with 1 update:\n[actions/setup-go](https://github.com/actions/setup-go).\n\nUpdates `actions/setup-go` from 7.0.0 to 7.1.0\n<details>\n<summary>Release notes</summary>\n<p><em>Sourced from <a\nhref=\"https://github.com/actions/setup-go/releases\">actions/setup-go's\nreleases</a>.</em></p>\n<blockquote>\n<h2>v7.1.0</h2>\n<h2>What's Changed</h2>\n<h3>Enhancements</h3>\n<ul>\n<li>Expose go env variables as action outputs by <a\nhref=\"https://github.com/v-mahabaleshwars\"><code>@​v-mahabaleshwars</code></a>\nin <a\nhref=\"https://redirect.github.com/actions/setup-go/pull/791\">actions/setup-go#791</a></li>\n<li>Preserve native Go environment names in action outputs by <a\nhref=\"https://github.com/v-mahabaleshwars\"><code>@​v-mahabaleshwars</code></a>\nin <a\nhref=\"https://redirect.github.com/actions/setup-go/pull/793\">actions/setup-go#793</a></li>\n<li>Add support for native Go version syntax in go-version input by <a\nhref=\"https://github.com/v-jitenderpalsingh\"><code>@​v-jitenderpalsingh</code></a>\nin <a\nhref=\"https://redirect.github.com/actions/setup-go/pull/804\">actions/setup-go#804</a></li>\n<li>Add support for rc and beta versions in go.mod file by <a\nhref=\"https://github.com/arnested\"><code>@​arnested</code></a> in <a\nhref=\"https://redirect.github.com/actions/setup-go/pull/701\">actions/setup-go#701</a></li>\n<li>Clarify description of go-bin-path output and its fallback behavior\nby <a\nhref=\"https://github.com/v-mahabaleshwars\"><code>@​v-mahabaleshwars</code></a>\nin <a\nhref=\"https://redirect.github.com/actions/setup-go/pull/803\">actions/setup-go#803</a></li>\n<li>Group verbose Go installation logs and normalize package.json line\nendings by <a\nhref=\"https://github.com/v-priyagupta108\"><code>@​v-priyagupta108</code></a>\nin <a\nhref=\"https://redirect.github.com/actions/setup-go/pull/789\">actions/setup-go#789</a></li>\n</ul>\n<h3>Dependency updates</h3>\n<ul>\n<li>Bump js-yaml from 3.15.1 to 3.15.2 by <a\nhref=\"https://github.com/dependabot\"><code>@​dependabot</code></a> in <a\nhref=\"https://redirect.github.com/actions/setup-go/pull/790\">actions/setup-go#790</a></li>\n<li>Bump <code>@​actions/cache</code> to 6.3.0 by <a\nhref=\"https://github.com/qmuntal\"><code>@​qmuntal</code></a> in <a\nhref=\"https://redirect.github.com/actions/setup-go/pull/794\">actions/setup-go#794</a></li>\n<li>Bump handlebars from 4.7.9 to 4.7.10 by <a\nhref=\"https://github.com/dependabot\"><code>@​dependabot</code></a> in <a\nhref=\"https://redirect.github.com/actions/setup-go/pull/802\">actions/setup-go#802</a></li>\n<li>Bump nock from 14.0.15 to 14.0.17 by <a\nhref=\"https://github.com/dependabot\"><code>@​dependabot</code></a> in <a\nhref=\"https://redirect.github.com/actions/setup-go/pull/767\">actions/setup-go#767</a></li>\n<li>Bump <code>@​typescript-eslint/parser</code> from 8.62.0 to 8.72.1\nby <a href=\"https://github.com/dependabot\"><code>@​dependabot</code></a>\nin <a\nhref=\"https://redirect.github.com/actions/setup-go/pull/777\">actions/setup-go#777</a></li>\n<li>Bump undici from 6.28.0 to 6.29.1 by <a\nhref=\"https://github.com/dependabot\"><code>@​dependabot</code></a> in <a\nhref=\"https://redirect.github.com/actions/setup-go/pull/807\">actions/setup-go#807</a></li>\n<li>Bump eslint-plugin-jest from 29.15.2 to 29.17.0 by <a\nhref=\"https://github.com/dependabot\"><code>@​dependabot</code></a> in <a\nhref=\"https://redirect.github.com/actions/setup-go/issues/776\">#776</a>\n </li>\n<li>Bump <code>@​typescript-eslint/eslint-plugin</code> from 8.62.0 to\n8.72.1 by <a\nhref=\"https://github.com/dependabot\"><code>@​dependabot</code></a> in <a\nhref=\"https://redirect.github.com/actions/setup-go/pull/778\">actions/setup-go#778</a></li>\n<li>Bump prettier from 3.8.4 to 3.9.10 by <a\nhref=\"https://github.com/dependabot\"><code>@​dependabot</code></a> in <a\nhref=\"https://redirect.github.com/actions/setup-go/pull/775\">actions/setup-go#775</a></li>\n<li>Bump package version to 7.1.0 by <a\nhref=\"https://github.com/v-priyagupta108\"><code>@​v-priyagupta108</code></a>\nin <a\nhref=\"https://redirect.github.com/actions/setup-go/pull/818\">actions/setup-go#818</a></li>\n<li>fix: resolve audit/license failures by <a\nhref=\"https://github.com/v-HarithaVattikuti\"><code>@​v-HarithaVattikuti</code></a>\nin <a\nhref=\"https://redirect.github.com/actions/setup-go/pull/784\">actions/setup-go#784</a></li>\n<li>Upgrade checkout refs and docs to v7 by <a\nhref=\"https://github.com/v-HarithaVattikuti\"><code>@​v-HarithaVattikuti</code></a>\nin <a\nhref=\"https://redirect.github.com/actions/setup-go/pull/779\">actions/setup-go#779</a></li>\n<li>fix: update macOS runner configuration to use macOS 15 Intel by <a\nhref=\"https://github.com/v-priya-kinthali\"><code>@​v-priya-kinthali</code></a>\nin <a\nhref=\"https://redirect.github.com/actions/setup-go/pull/786\">actions/setup-go#786</a></li>\n</ul>\n<h2>New Contributors</h2>\n<ul>\n<li><a href=\"https://github.com/qmuntal\"><code>@​qmuntal</code></a> made\ntheir first contribution in <a\nhref=\"https://redirect.github.com/actions/setup-go/pull/794\">actions/setup-go#794</a></li>\n<li><a\nhref=\"https://github.com/v-jitenderpalsingh\"><code>@​v-jitenderpalsingh</code></a>\nmade their first contribution in <a\nhref=\"https://redirect.github.com/actions/setup-go/pull/804\">actions/setup-go#804</a></li>\n<li><a href=\"https://github.com/arnested\"><code>@​arnested</code></a>\nmade their first contribution in <a\nhref=\"https://redirect.github.com/actions/setup-go/pull/701\">actions/setup-go#701</a></li>\n</ul>\n<p><strong>Full Changelog</strong>: <a\nhref=\"https://github.com/actions/setup-go/compare/v7.0.0...v7.1.0\">https://github.com/actions/setup-go/compare/v7.0.0...v7.1.0</a></p>\n</blockquote>\n</details>\n<details>\n<summary>Commits</summary>\n<ul>\n<li><a\nhref=\"https://github.com/actions/setup-go/commit/d8cbb8045d7f43706b9177cceb36c1f91a6644d5\"><code>d8cbb80</code></a>\nchore: update version from 7.0.0 to 7.1.0 (<a\nhref=\"https://redirect.github.com/actions/setup-go/issues/818\">#818</a>)</li>\n<li><a\nhref=\"https://github.com/actions/setup-go/commit/67f1e362c72df20da72e297cd4a93f4cb1390aad\"><code>67f1e36</code></a>\nchore(deps-dev): bump prettier from 3.8.4 to 3.9.10 (<a\nhref=\"https://redirect.github.com/actions/setup-go/issues/775\">#775</a>)</li>\n<li><a\nhref=\"https://github.com/actions/setup-go/commit/f80de0ae489ce359e7f0b694003c58fc4aad8a98\"><code>f80de0a</code></a>\nchore(deps-dev): bump <code>@​typescript-eslint/eslint-plugin</code> (<a\nhref=\"https://redirect.github.com/actions/setup-go/issues/778\">#778</a>)</li>\n<li><a\nhref=\"https://github.com/actions/setup-go/commit/8b677753fd4b4d6609c9c9625407df2960c5e109\"><code>8b67775</code></a>\nchore(deps-dev): bump eslint-plugin-jest from 29.15.2 to 29.17.0 (<a\nhref=\"https://redirect.github.com/actions/setup-go/issues/776\">#776</a>)</li>\n<li><a\nhref=\"https://github.com/actions/setup-go/commit/c59e680a3b399cb1272d1b0acf429d38467a500b\"><code>c59e680</code></a>\nchore(deps): bump undici from 6.28.0 to 6.29.1 (<a\nhref=\"https://redirect.github.com/actions/setup-go/issues/807\">#807</a>)</li>\n<li><a\nhref=\"https://github.com/actions/setup-go/commit/74378e4948e3ebcff654dee06dfe126ec3974427\"><code>74378e4</code></a>\nchore(deps-dev): bump <code>@​typescript-eslint/parser</code> from\n8.62.0 to 8.72.1 (<a\nhref=\"https://redirect.github.com/actions/setup-go/issues/777\">#777</a>)</li>\n<li><a\nhref=\"https://github.com/actions/setup-go/commit/6cd18432894b58b2fb98b75945e86d9d4d442d22\"><code>6cd1843</code></a>\nRebase onto main and update nock from 14.0.15 to 15.0.0 (<a\nhref=\"https://redirect.github.com/actions/setup-go/issues/767\">#767</a>)</li>\n<li><a\nhref=\"https://github.com/actions/setup-go/commit/802e89cd7394b98352d79117a8b463bbfc2fdacf\"><code>802e89c</code></a>\nchore(deps-dev): bump handlebars from 4.7.9 to 4.7.10 (<a\nhref=\"https://redirect.github.com/actions/setup-go/issues/802\">#802</a>)</li>\n<li><a\nhref=\"https://github.com/actions/setup-go/commit/7d2730e317c8366225b42fced34583b26440a9cc\"><code>7d2730e</code></a>\nAdd support for rc and beta versions in go.mod file (<a\nhref=\"https://redirect.github.com/actions/setup-go/issues/701\">#701</a>)</li>\n<li><a\nhref=\"https://github.com/actions/setup-go/commit/b2a9ab24f04885adb52faf6bdccb0bb7dfb3c187\"><code>b2a9ab2</code></a>\nClarify description of go-bin-path output and its fallback behavior (<a\nhref=\"https://redirect.github.com/actions/setup-go/issues/803\">#803</a>)</li>\n<li>Additional commits viewable in <a\nhref=\"https://github.com/actions/setup-go/compare/b7ad1dad31e06c5925ef5d2fc7ad053ef454303e...d8cbb8045d7f43706b9177cceb36c1f91a6644d5\">compare\nview</a></li>\n</ul>\n</details>\n<br />\n\n\n[![Dependabot compatibility\nscore](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=actions/setup-go&package-manager=github_actions&previous-version=7.0.0&new-version=7.1.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)\n\nDependabot will resolve any conflicts with this PR as long as you don't\nalter it yourself. You can also trigger a rebase manually by commenting\n`@dependabot rebase`.\n\n[//]: # (dependabot-automerge-start)\n[//]: # (dependabot-automerge-end)\n\n---\n\n<details>\n<summary>Dependabot commands and options</summary>\n<br />\n\nYou can trigger Dependabot actions by commenting on this PR:\n- `@dependabot rebase` will rebase this PR\n- `@dependabot recreate` will recreate this PR, overwriting any edits\nthat have been made to it\n- `@dependabot show <dependency name> ignore conditions` will show all\nof the ignore conditions of the specified dependency\n- `@dependabot ignore <dependency name> major version` will close this\ngroup update PR and stop Dependabot creating any more for the specific\ndependency's major version (unless you unignore this specific\ndependency's major version or upgrade to it yourself)\n- `@dependabot ignore <dependency name> minor version` will close this\ngroup update PR and stop Dependabot creating any more for the specific\ndependency's minor version (unless you unignore this specific\ndependency's minor version or upgrade to it yourself)\n- `@dependabot ignore <dependency name>` will close this group update PR\nand stop Dependabot creating any more for the specific dependency\n(unless you unignore this specific dependency or upgrade to it yourself)\n- `@dependabot unignore <dependency name>` will remove all of the ignore\nconditions of the specified dependency\n- `@dependabot unignore <dependency name> <ignore condition>` will\nremove the ignore condition of the specified dependency and ignore\nconditions\n\n\n</details>\n\n---------\n\nSigned-off-by: dependabot[bot] <support@github.com>\nSigned-off-by: Jakob Borg <jakob@kastelo.net>\nCo-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>\nCo-authored-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/510e2b7f27e6adb85eddeed761a446fedebe325b"
+    },
+    {
+      "sha": "4c7658921531133bfcb7f73679bf4263555d5332",
+      "short_sha": "4c765892",
+      "date": "2026-12-08T09:46:45Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "doc: add release note for v2.2.0",
+      "message": "doc: add release note for v2.2.0\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/4c7658921531133bfcb7f73679bf4263555d5332"
+    }
+  ]
+}

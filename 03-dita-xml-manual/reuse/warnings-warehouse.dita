@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE topic PUBLIC "-//OASIS//DTD DITA Topic//EN" "topic.dtd">
+<topic id="warnings-warehouse" xml:lang="en-US">
+  <title>Reusable Warnings and Safety Notices Warehouse</title>
+  <shortdesc>Centralized warning and caution blocks reused across topics via DITA conref.</shortdesc>
+  <body>
+    <note id="warn-sd-overwrite" type="danger">
+      Writing an OS image erases every partition on the selected target drive. Verify the drive
+      label and capacity in <keyword keyref="imager-name"/> before selecting
+      <uicontrol>Write</uicontrol> so you do not overwrite an external backup disk.
+    </note>
+
+    <note id="warn-ssh-lockout" type="warning">
+      Verify key-based SSH login in a second terminal session before disabling password
+      authentication. Keep your existing administrative SSH session open until you confirm the
+      new <keyword keyref="ssh-key-type"/> key authenticates cleanly.
+    </note>
+
+    <note id="warn-ufw-allow-ssh-first" type="danger">
+      Always run <cmdname>sudo ufw allow OpenSSH</cmdname> before running
+      <cmdname>sudo ufw enable</cmdname>. Enabling UFW with the default deny-incoming policy
+      before allowing TCP port <keyword keyref="ssh-port"/> terminates remote SSH access to a
+      headless server.
+    </note>
+
+    <note id="warn-power-loss" type="caution">
+      Do not disconnect USB-C power while the <keyword keyref="product-name"/> is running.
+      Abrupt power loss during ext4 filesystem writes can corrupt the microSD root partition.
+      Always shut down gracefully with <cmdname>sudo shutdown -h now</cmdname> and wait for
+      activity LEDs to stop blinking before unplugging power.
+    </note>
+  </body>
+</topic>

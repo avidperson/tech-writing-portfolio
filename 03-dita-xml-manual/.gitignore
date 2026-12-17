@@ -1,0 +1,8 @@
+# Local isolated DITA-OT toolchain & caches (reproducible via scripts/setup_dita_ot.py)
+.tools/
+.venv/
+__pycache__/
+*.pyc
+temp/
+.DS_Store
+Thumbs.db

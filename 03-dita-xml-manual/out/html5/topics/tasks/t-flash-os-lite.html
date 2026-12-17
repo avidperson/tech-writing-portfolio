@@ -1,0 +1,61 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html lang="en-us"><head><meta charset="UTF-8"><meta name="copyright" content="(C) Copyright 2026"><meta name="generator" content="DITA-OT"><meta name="description" content="Write Raspberry Pi OS Lite (64-bit, Bookworm) to a microSD card and pre-configure SSH key login, hostname, and networking before first boot."><meta name="prodname" content="Raspberry Pi Headless Server"><meta name="version" content="1"><meta name="release" content="0"><title>Flash Raspberry Pi OS Lite with Headless Pre-Configuration</title><link rel="stylesheet" type="text/css" href="../../commonltr.css"><link rel="stylesheet" type="text/css" href="../../manual.css"></head><body id="t-flash-os-lite"><nav class="toc" role="navigation"><ul><li><span>Concepts</span></li><li>Setup and Hardening Tasks<ul><li class="active"><a href="../../topics/tasks/t-flash-os-lite.html">Flash Raspberry Pi OS Lite with Headless Pre-Configuration</a></li><li><a href="../../topics/tasks/t-first-boot-ssh.html">Discover the Server and Complete First SSH Login</a></li><li><a href="../../topics/tasks/t-harden-ssh-firewall.html">Harden OpenSSH and Enable the UFW Firewall</a></li><li><a href="../../topics/tasks/t-configure-auto-updates.html">Enable Unattended Security Updates and Verify Time Sync</a></li></ul></li><li><span>Technical Reference</span></li></ul></nav><main role="main"><article role="article" aria-labelledby="ariaid-title1">
+  <h1 class="title topictitle1" id="ariaid-title1">Flash Raspberry Pi OS Lite with Headless Pre-Configuration</h1>
+  
+  <div class="body taskbody"><p class="shortdesc">Write <span class="keyword">Raspberry Pi OS Lite (64-bit, Bookworm)</span> to a microSD card and pre-configure SSH key login, hostname, and networking before first boot.</p>
+    <section class="section prereq">
+      <ul class="ul">
+        <li class="li">An administrative workstation with <span class="keyword">Raspberry Pi Imager</span> (<span class="keyword">1.8+</span>) installed.</li>
+        <li class="li">A microSD card (16 GB or larger, A1/A2 rated) inserted into a USB card reader.</li>
+        <li class="li">An existing <span class="keyword">Ed25519</span> key pair on your workstation (create one with <span class="keyword cmdname">ssh-keygen -t ed25519</span> if needed).</li>
+      </ul>
+      <div class="note danger note_danger"><span class="note__title">DANGER:</span> <div class="note__body">
+      Writing an OS image erases every partition on the selected target drive. Verify the drive
+      label and capacity in <span class="keyword">Raspberry Pi Imager</span> before selecting
+      <span class="ph uicontrol">Write</span> so you do not overwrite an external backup disk.
+    </div></div>
+    </section>
+
+    <section class="section context">
+      <p class="p">
+        Because <span class="keyword">Raspberry Pi OS Lite (64-bit, Bookworm)</span> includes no default account, pre-configuring OS
+        Customisation in <span class="keyword">Raspberry Pi Imager</span> enables secure first-boot SSH access
+        without connecting a monitor or keyboard.
+      </p>
+    </section>
+
+    <section><ol class="ol steps"><li class="li step stepexpand">
+        <span class="ph cmd">Launch <span class="keyword">Raspberry Pi Imager</span> and select <span class="ph uicontrol">Choose Device</span> to pick your <span class="keyword">Raspberry Pi 4 / 5</span> model.</span>
+      </li><li class="li step stepexpand">
+        <span class="ph cmd">Select <span class="ph uicontrol">Choose OS</span> &gt; <span class="ph uicontrol">Raspberry Pi OS (other)</span> &gt; <span class="ph uicontrol"><span class="keyword">Raspberry Pi OS Lite (64-bit, Bookworm)</span></span>.</span>
+      </li><li class="li step stepexpand">
+        <span class="ph cmd">Select <span class="ph uicontrol">Choose Storage</span> and verify the microSD card device name and capacity before selecting it.</span>
+      </li><li class="li step stepexpand">
+        <span class="ph cmd">Click <span class="ph uicontrol">Next</span>, then select <span class="ph uicontrol">Edit Settings</span> to open <span class="ph uicontrol">OS Customisation</span>.</span>
+      </li><li class="li step stepexpand">
+        <span class="ph cmd">On the <span class="ph uicontrol">General</span> tab, set a unique hostname (for example, <kbd class="ph userinput">rpi-srv-01</kbd>), create a non-default username and password, configure Wi-Fi credentials if not using Ethernet, and select your locale and time zone.</span>
+      </li><li class="li step stepexpand">
+        <span class="ph cmd">Switch to the <span class="ph uicontrol">Services</span> tab, select <span class="ph uicontrol">Enable SSH</span>, choose <span class="ph uicontrol">Allow public-key authentication only</span>, and paste the contents of <span class="ph filepath">~/.ssh/id_ed25519.pub</span>.</span>
+      </li><li class="li step stepexpand">
+        <span class="ph cmd">Select <span class="ph uicontrol">Save</span>, confirm <span class="ph uicontrol">Yes</span> to apply custom settings, and wait for flashing and verification to complete.</span>
+        <div class="itemgroup stepresult">
+          <span class="keyword">Raspberry Pi Imager</span> verifies the written blocks and safely ejects the microSD card.
+        </div>
+      </li></ol></section>
+
+    <section class="section result">
+      <p class="p">
+        Your microSD card now contains <span class="keyword">Raspberry Pi OS Lite (64-bit, Bookworm)</span> with first-boot SSH key
+        authentication, hostname, and network settings staged in <span class="ph filepath">/boot/firmware/</span>.
+      </p>
+    </section>
+
+    <section class="section postreq">
+      <p class="p">
+        Insert the microSD card into your <span class="keyword">Raspberry Pi 4 / 5</span>, connect Ethernet (if
+        used), attach USB-C power, and continue to <a class="xref" href="t-first-boot-ssh.html" title="Locate the newly booted Raspberry Pi 4 / 5 on your network, establish an authenticated SSH session, and apply initial OS updates.">Discover the Server and Complete First SSH Login</a>.
+      </p>
+    </section>
+  </div>
+<nav role="navigation" class="related-links"><div class="linklist relconcepts"><strong>Related concepts</strong><br><ul class="linklist"><li class="linklist"><a class="link" href="../concepts/c-headless-architecture.html" title="Understand how a headless Raspberry Pi 4 / 5 boots, acquires network identity, and accepts remote administration without a monitor or desktop environment.">Headless Raspberry Pi Server Architecture</a></li></ul></div><div class="linklist relref"><strong>Related reference</strong><br><ul class="linklist"><li class="linklist"><a class="link" href="../reference/r-ports-and-paths.html" title="Quick-reference tables of default ports, systemd services, and filesystem paths on Raspberry Pi OS Lite (64-bit, Bookworm) (Manual v1.0).">Network Ports, Systemd Units, and Configuration Paths</a></li></ul></div></nav></article></main></body></html>

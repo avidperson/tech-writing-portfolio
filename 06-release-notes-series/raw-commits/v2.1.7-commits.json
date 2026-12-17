@@ -1,0 +1,148 @@
+{
+  "base_tag": "v2.1.6",
+  "head_tag": "v2.1.7",
+  "compare_url": "https://github.com/syncthing/syncthing/compare/v2.1.6...v2.1.7",
+  "total_commits": 14,
+  "commits": [
+    {
+      "sha": "6868119860b0e9cba44978ad929f6a4561f33919",
+      "short_sha": "68681198",
+      "date": "2026-10-06T08:02:02Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "build: skip defunct loki sending",
+      "message": "build: skip defunct loki sending\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/6868119860b0e9cba44978ad929f6a4561f33919"
+    },
+    {
+      "sha": "529ced6c6babd671ec6585bf51e324c09f0a319c",
+      "short_sha": "529ced6c",
+      "date": "2026-10-07T16:32:44Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "fix: handle missing max-sequence file entries (#10912)",
+      "message": "fix: handle missing max-sequence file entries (#10912)\n\nThis could happen when a folder has deleted files as the latest entries,\nand nothing else happened for 180 days (the default tombstone cleanup\ntime).\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/529ced6c6babd671ec6585bf51e324c09f0a319c"
+    },
+    {
+      "sha": "84329b277f79ecd4a233957a00a4af0b6ef00ab0",
+      "short_sha": "84329b27",
+      "date": "2026-10-07T17:07:32Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "fix(sqlite): avoid early garbage collection of deleted recv-enc files (#10916)",
+      "message": "fix(sqlite): avoid early garbage collection of deleted recv-enc files (#10916)\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/84329b277f79ecd4a233957a00a4af0b6ef00ab0"
+    },
+    {
+      "sha": "5fb192176ded31f75cb745ce483a7f78c0e38054",
+      "short_sha": "5fb19217",
+      "date": "2026-10-07T17:08:43Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "fix(sqlite): do not generate unbounded prepared statements (ref #10913) (#10915)",
+      "message": "fix(sqlite): do not generate unbounded prepared statements (ref #10913) (#10915)\n\nThe API can use arbitrary paging parameters, causing arbitrary numbers\nof prepared statements, which becomes a memory leak.\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/5fb192176ded31f75cb745ce483a7f78c0e38054"
+    },
+    {
+      "sha": "aff2db883eaef583d7d53b6b7999c2acdd926d3a",
+      "short_sha": "aff2db88",
+      "date": "2026-10-09T08:36:49Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "build(deps): update dependencies (#10917)",
+      "message": "build(deps): update dependencies (#10917)\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/aff2db883eaef583d7d53b6b7999c2acdd926d3a"
+    },
+    {
+      "sha": "a0fd63763f153dd0969199ab889fdfb53de33c00",
+      "short_sha": "a0fd6376",
+      "date": "2026-10-09T10:11:30Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "fix(discover): skip unnecessary identical global announce updates; obey retry-after (#10918)",
+      "message": "fix(discover): skip unnecessary identical global announce updates; obey retry-after (#10918)\n\nWe might send unnecessary updates because something changed by the\nactual announcement remains identical; skip those.\n\n---------\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/a0fd63763f153dd0969199ab889fdfb53de33c00"
+    },
+    {
+      "sha": "d70d210320c4dcce67774c5bf1f545912b99e5d8",
+      "short_sha": "d70d2103",
+      "date": "2026-10-12T04:05:09Z",
+      "author_name": "Syncthing Release Automation",
+      "author_login": "st-release",
+      "subject": "chore(gui, man, authors): update docs, translations, and contributors",
+      "message": "chore(gui, man, authors): update docs, translations, and contributors",
+      "html_url": "https://github.com/syncthing/syncthing/commit/d70d210320c4dcce67774c5bf1f545912b99e5d8"
+    },
+    {
+      "sha": "ab8dcf844e68316b8a441ba94476ec500f8ed174",
+      "short_sha": "ab8dcf84",
+      "date": "2026-10-18T08:45:48Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "fix(protocol): convert panics on bad data to protocol errors (#10923)",
+      "message": "fix(protocol): convert panics on bad data to protocol errors (#10923)\n\nA couple of \"panic: bug: foo\" type things, where the bug could be\ncontrolled by the supposedly untrusted side.\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/ab8dcf844e68316b8a441ba94476ec500f8ed174"
+    },
+    {
+      "sha": "7eee65afc6bb38de0151946e217cdc64bfaca143",
+      "short_sha": "7eee65af",
+      "date": "2026-10-18T09:09:03Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "chore(protocol): add protovalidate validation of incoming messages, reasonable limits (#10838)",
+      "message": "chore(protocol): add protovalidate validation of incoming messages, reasonable limits (#10838)\n\nThis adds pre-validation directly at the unmarshal step, of annotations\nadded to the protobuf definitions. This seeks to weed out unreasonable\nsituations early, by ensuring offsets are positive, string lengths are\nlimited, etc. Some of the limits are a bit subjective, but I think I've\nput them above what is expected and reasonable...\n\n---------\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/7eee65afc6bb38de0151946e217cdc64bfaca143"
+    },
+    {
+      "sha": "f07853b51704027937bb57f1838f61e7a969b090",
+      "short_sha": "f07853b5",
+      "date": "2026-10-18T09:24:47Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "fix(model): verify local change before applying metadata shortcut (fixes #10924) (#10925)",
+      "message": "fix(model): verify local change before applying metadata shortcut (fixes #10924) (#10925)\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/f07853b51704027937bb57f1838f61e7a969b090"
+    },
+    {
+      "sha": "ab919748764616dfd8740140aff9896528d376be",
+      "short_sha": "ab919748",
+      "date": "2026-10-18T09:30:45Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "fix(model): ensure parent ownership is copied properly (fixes #8399) (#10926)",
+      "message": "fix(model): ensure parent ownership is copied properly (fixes #8399) (#10926)\n\nWhen creating multiple directories, inherit ownership all the way up\n(down).\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/ab919748764616dfd8740140aff9896528d376be"
+    },
+    {
+      "sha": "2d2ffc160ed60c8e62141fefd7a0b71960e9e77d",
+      "short_sha": "2d2ffc16",
+      "date": "2026-09-12T08:00:03Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "fix: cap body sizes for incoming requests to public services",
+      "message": "fix: cap body sizes for incoming requests to public services\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/2d2ffc160ed60c8e62141fefd7a0b71960e9e77d"
+    },
+    {
+      "sha": "775573cb2c062af3c9ce443e4e8a57abbacd7c64",
+      "short_sha": "775573cb",
+      "date": "2026-10-19T03:55:11Z",
+      "author_name": "Syncthing Release Automation",
+      "author_login": "st-release",
+      "subject": "chore(gui, man, authors): update docs, translations, and contributors",
+      "message": "chore(gui, man, authors): update docs, translations, and contributors",
+      "html_url": "https://github.com/syncthing/syncthing/commit/775573cb2c062af3c9ce443e4e8a57abbacd7c64"
+    },
+    {
+      "sha": "d6d0181f7d466381c4b39ec8fd944c364f939b32",
+      "short_sha": "d6d0181f",
+      "date": "2026-10-20T19:54:38Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "fix(model): properly compare blocks when reconciling receive-only (fixes #10928) (#10929)",
+      "message": "fix(model): properly compare blocks when reconciling receive-only (fixes #10928) (#10929)\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/d6d0181f7d466381c4b39ec8fd944c364f939b32"
+    }
+  ]
+}

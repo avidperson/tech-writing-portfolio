@@ -1,0 +1,213 @@
+/* ==========================================================================
+   2-Page Annotated Before & After Visual Comparison Showcase (US Letter)
+   ========================================================================== */
+
+:root {
+  --navy: #0c4a6e;
+  --accent: #0284c7;
+  --crimson: #b91c1c;
+  --emerald: #15803d;
+  --ink: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+  --surface: #ffffff;
+  --subtle: #f8fafc;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, Consolas, monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: #e2e8f0;
+  line-height: 1.38;
+}
+
+.sheet {
+  width: 8.5in;
+  min-height: 11in;
+  margin: 0.3in auto;
+  padding: 0.28in 0.34in;
+  background: var(--surface);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 0.12in;
+}
+
+.banner {
+  background: var(--navy);
+  color: #ffffff;
+  padding: 0.1in 0.16in;
+  border-radius: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.14in;
+}
+
+.banner h1 {
+  margin: 0;
+  font-size: 11.2pt;
+  font-weight: 800;
+}
+
+.banner .tag {
+  font-family: var(--font-mono);
+  font-size: 7.8pt;
+  color: #bae6fd;
+  white-space: nowrap;
+}
+
+.pair-card {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.09in 0.11in;
+  background: var(--subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 0.07in;
+}
+
+.pair-title {
+  margin: 0;
+  font-size: 9.2pt;
+  font-weight: 800;
+  color: var(--navy);
+  border-bottom: 1.5px solid var(--accent);
+  padding-bottom: 2.5pt;
+}
+
+.spread-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.12in;
+}
+
+.shot-box {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 0.05in;
+  display: flex;
+  flex-direction: column;
+  gap: 0.04in;
+}
+
+.shot-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 7.4pt;
+  font-weight: 700;
+}
+
+.pill {
+  display: inline-block;
+  padding: 1pt 6pt;
+  border-radius: 999px;
+  font-size: 7pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.pill-before { background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
+.pill-after  { background: #f0fdf4; color: #166534; border: 1px solid #86efac; }
+
+.shot-box img {
+  display: block;
+  width: 100%;
+  max-height: 2.82in;
+  object-fit: contain;
+  object-position: top center;
+  border: 1px solid #e2e8f0;
+  border-radius: 3px;
+  background: #ffffff;
+}
+
+.page2 .shot-box img {
+  max-height: 3.15in;
+}
+
+.annotations {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.08in;
+  font-size: 7.3pt;
+  color: var(--muted);
+}
+
+.note-item {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  padding: 4pt 6pt;
+}
+
+.note-item strong {
+  color: var(--ink);
+}
+
+table.scorecard {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 7.5pt;
+  background: #ffffff;
+}
+
+table.scorecard th, table.scorecard td {
+  border: 1px solid var(--border);
+  padding: 3.5pt 5.5pt;
+  text-align: left;
+  vertical-align: top;
+}
+
+table.scorecard thead th {
+  background: var(--navy);
+  color: #ffffff;
+  font-size: 7.3pt;
+}
+
+table.scorecard tbody tr:nth-child(even) {
+  background: var(--subtle);
+}
+
+.sheet-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  font-size: 7pt;
+  color: #64748b;
+  border-top: 1px solid var(--border);
+  padding-top: 4pt;
+}
+
+@media print {
+  @page { size: letter; margin: 0; }
+  html, body {
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .sheet {
+    width: 8.5in;
+    height: 11in;
+    min-height: 0;
+    margin: 0;
+    padding: 0.26in 0.34in;
+    box-shadow: none;
+    overflow: hidden;
+    break-after: page;
+    page-break-after: always;
+  }
+  .sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}

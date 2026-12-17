@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="t-configure-auto-updates" xml:lang="en-US">
+  <title>Enable Unattended Security Updates and Verify Time Sync</title>
+  <shortdesc>Configure automated Debian security patching and verify NTP time synchronization for reliable TLS certificates and audit logs.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>An authenticated SSH session with <cmdname>sudo</cmdname> access on the <keyword keyref="product-name"/>.</li>
+        <li>Outbound HTTPS (TCP 443) and NTP (UDP 123) connectivity to upstream Debian and Raspberry Pi repositories.</li>
+      </ul>
+    </prereq>
+
+    <context>
+      <p>
+        Headless servers often run for months between interactive logins. Enabling
+        <codeph>unattended-upgrades</codeph> applies critical Debian security advisories
+        automatically, while <codeph>systemd-timesyncd</codeph> keeps the software clock accurate
+        because the Raspberry Pi 4 lacks a built-in battery-backed RTC.
+      </p>
+    </context>
+
+    <steps>
+      <step>
+        <cmd>Install the <codeph>unattended-upgrades</codeph> package:</cmd>
+        <info>
+          <codeblock>sudo apt install -y unattended-upgrades</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Enable automatic periodic updates using Debian's package configurator:</cmd>
+        <info>
+          <codeblock>sudo dpkg-reconfigure -plow unattended-upgrades</codeblock>
+          <p>
+            Select <uicontrol>Yes</uicontrol> when prompted to automatically download and install
+            stable updates. This writes <filepath>/etc/apt/apt.conf.d/20auto-upgrades</filepath>.
+          </p>
+        </info>
+      </step>
+      <step>
+        <cmd>Run a dry-run simulation to confirm package origins match without errors:</cmd>
+        <info>
+          <codeblock>sudo unattended-upgrade --dry-run --debug</codeblock>
+        </info>
+        <stepresult>
+          Debug output evaluates configured origins from
+          <filepath>/etc/apt/apt.conf.d/50unattended-upgrades</filepath> and exits with status
+          code <codeph>0</codeph>.
+        </stepresult>
+      </step>
+      <step>
+        <cmd>Verify network time synchronization via <cmdname>timedatectl</cmdname>:</cmd>
+        <info>
+          <codeblock>timedatectl status</codeblock>
+        </info>
+        <stepresult>
+          Output confirms <systemoutput>System clock synchronized: yes</systemoutput> and
+          <systemoutput>NTP service: active</systemoutput>.
+        </stepresult>
+      </step>
+    </steps>
+
+    <result>
+      <p>
+        Security updates install automatically on schedule, and accurate NTP timestamps keep TLS
+        validation and <cmdname>journalctl</cmdname> logs consistent.
+      </p>
+    </result>
+
+    <postreq>
+      <p>
+        Bookmark <xref href="../reference/r-admin-commands.dita"/> and
+        <xref href="../reference/r-ports-and-paths.dita"/> for routine server maintenance.
+      </p>
+      <note conref="../../reuse/warnings-warehouse.dita#warnings-warehouse/warn-power-loss"/>
+    </postreq>
+  </taskbody>
+</task>

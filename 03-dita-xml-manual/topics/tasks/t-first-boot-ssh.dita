@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="t-first-boot-ssh" xml:lang="en-US">
+  <title>Discover the Server and Complete First SSH Login</title>
+  <shortdesc>Locate the newly booted <keyword keyref="product-name"/> on your network, establish an authenticated SSH session, and apply initial OS updates.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>MicroSD card flashed using <xref href="t-flash-os-lite.dita"/> and inserted into the <keyword keyref="product-name"/>.</li>
+        <li>Workstation connected to the same local subnet as the Raspberry Pi.</li>
+      </ul>
+    </prereq>
+
+    <context>
+      <p>
+        First boot expands the root ext4 filesystem, runs first-boot customisation, and generates
+        unique SSH host keys. Allow 60 to 90 seconds after powering on before attempting SSH
+        connections.
+      </p>
+    </context>
+
+    <steps>
+      <step>
+        <cmd>Verify mDNS hostname resolution from your workstation:</cmd>
+        <info>
+          <codeblock>ping -c 3 rpi-srv-01.local</codeblock>
+          <p>
+            If your network blocks mDNS (UDP 5353), look up the DHCP lease IP address assigned to
+            <codeph>rpi-srv-01</codeph> in your router's client table.
+          </p>
+        </info>
+      </step>
+      <step>
+        <cmd>Connect over SSH using your provisioned username and <keyword keyref="ssh-key-type"/> private key:</cmd>
+        <info>
+          <codeblock>ssh -i ~/.ssh/id_ed25519 adminuser@rpi-srv-01.local</codeblock>
+        </info>
+        <stepresult>
+          OpenSSH prompts you to accept the server's new host key fingerprint and then opens a
+          remote shell prompt without asking for a Linux account password.
+        </stepresult>
+      </step>
+      <step>
+        <cmd>Update package indexes and install all current Debian and Raspberry Pi OS security patches:</cmd>
+        <info>
+          <codeblock>sudo apt update &amp;&amp; sudo apt full-upgrade -y</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Confirm healthy power supply and thermal status:</cmd>
+        <info>
+          <codeblock>vcgencmd get_throttled &amp;&amp; vcgencmd measure_temp</codeblock>
+        </info>
+        <stepresult>
+          Output displays <systemoutput>throttled=0x0</systemoutput> and a normal idle SoC
+          temperature.
+        </stepresult>
+      </step>
+      <step>
+        <cmd>Reboot if kernel or firmware packages were upgraded:</cmd>
+        <info>
+          <codeblock>sudo reboot</codeblock>
+        </info>
+      </step>
+    </steps>
+
+    <result>
+      <p>
+        The headless server is reachable on TCP port <keyword keyref="ssh-port"/>, fully patched,
+        and verified free of under-voltage throttling.
+      </p>
+    </result>
+
+    <postreq>
+      <p>
+        Proceed to <xref href="t-harden-ssh-firewall.dita"/> to lock down SSH daemon settings and
+        enable the host firewall.
+      </p>
+    </postreq>
+  </taskbody>
+</task>

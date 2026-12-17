@@ -1,0 +1,4 @@
+Exit Code,Rule / Condition,Retry Policy,Operator Action
+0,Scan passed (0 findings),None,Proceed with static site publish
+1,Link | anchor | heading defect detected,Do not retry,Inspect file:line diagnostics & fix source markup
+2,Invalid CLI flag or unreadable input (<path>),Do not retry,Verify file path & command syntax via doccheck --help

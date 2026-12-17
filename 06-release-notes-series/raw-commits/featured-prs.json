@@ -1,0 +1,169 @@
+[
+  {
+    "number": 10810,
+    "title": "feat(api): magic token authentication from `syncthing browse`",
+    "html_url": "https://github.com/syncthing/syncthing/pull/10810",
+    "state": "closed",
+    "merged_at": "2026-10-27T11:24:30Z",
+    "merge_commit_sha": "9da9c11ef1dc52f1bc2bd57e920a682b723056e1",
+    "user_login": "tbodt",
+    "labels": [
+      "enhancement"
+    ],
+    "changed_files": 6,
+    "additions": 249,
+    "deletions": 29,
+    "body": "### Purpose\r\n\r\nSyncthing's authentication options have seemed sort of lacking to me for a while. I can choose between no authentication (and now the admin interface is accessible to theoretically every website I visit), or password authentication (why do I need a password? it's all on one computer!). This PR adds magic tokens with which the `syncthing browse` and `syncthing serve` commands can magically log you in.\r\n\r\nI hope that adding this and refining it enough will make it eventually possible to change the default from \"zero auth\" to \"token auth only\".\r\n\r\n### Testing\r\n\r\nSome unit tests, and manually tested using syncthing browser and syncthing serve, both of which create a token when they open the browser.\r\n\r\n### Documentation\r\n\r\nTODO"
+  },
+  {
+    "number": 10930,
+    "title": "feat: add max size config to trashcan and simple versioner (fixes #9581)",
+    "html_url": "https://github.com/syncthing/syncthing/pull/10930",
+    "state": "closed",
+    "merged_at": "2026-11-25T16:28:45Z",
+    "merge_commit_sha": "1107b3cd11dbe267a8b80bbe1f89fb86a070b5c3",
+    "user_login": "calmh",
+    "labels": [
+      "enhancement",
+      "maintainer-responsibility"
+    ],
+    "changed_files": 7,
+    "additions": 187,
+    "deletions": 46,
+    "body": "New `maxSize` option accepted, applied after time based-cleanup has run, removes oldest files to stay within size limit."
+  },
+  {
+    "number": 10929,
+    "title": "fix(model): properly compare blocks when reconciling receive-only (fixes #10928)",
+    "html_url": "https://github.com/syncthing/syncthing/pull/10929",
+    "state": "closed",
+    "merged_at": "2026-10-20T19:54:39Z",
+    "merge_commit_sha": "d6d0181f7d466381c4b39ec8fd944c364f939b32",
+    "user_login": "calmh",
+    "labels": [
+      "bug",
+      "maintainer-responsibility"
+    ],
+    "changed_files": 1,
+    "additions": 1,
+    "deletions": 1,
+    "body": ""
+  },
+  {
+    "number": 10918,
+    "title": "fix(discover): skip unnecessary identical global announce updates; obey retry-after",
+    "html_url": "https://github.com/syncthing/syncthing/pull/10918",
+    "state": "closed",
+    "merged_at": "2026-10-09T10:11:31Z",
+    "merge_commit_sha": "a0fd63763f153dd0969199ab889fdfb53de33c00",
+    "user_login": "calmh",
+    "labels": [
+      "bug",
+      "maintainer-responsibility"
+    ],
+    "changed_files": 1,
+    "additions": 30,
+    "deletions": 4,
+    "body": "We might send unnecessary updates because something changed by the actual announcement remains identical; skip those.\n"
+  },
+  {
+    "number": 10889,
+    "title": "fix(monitor): continue log writes when stdout is unavailable on detached Windows consoles (fixes #10882)",
+    "html_url": "https://github.com/syncthing/syncthing/pull/10889",
+    "state": "closed",
+    "merged_at": "2026-09-22T12:47:42Z",
+    "merge_commit_sha": "5c0a725b8273d35a80546100548ac92bae7f11a1",
+    "user_login": "Shablone",
+    "labels": [
+      "bug"
+    ],
+    "changed_files": 3,
+    "additions": 89,
+    "deletions": 2,
+    "body": "### Purpose\r\n\r\n#10726 introduces a problematic side effect which only surfaced recently in #10882:\r\nOn Windows 24H2 stdout will be invalid when Syncthing is started detached from a console. This caused the monitors logwriter to fail silently before it writes it a log file.\r\nThis PR fixes this by letting the multiwriter continue even after failing on stdout.\r\n\r\n### Testing\r\n\r\n#10882 can be reproduced without this PRs commit. With this PR logging does work again.\r\nFollowing scenarios are tested in which the logfile will be written again\r\n-console: syncthing.exe\r\n-console: start \"\" syncthing.exe\r\n-console: start \"\" syncthing.exe serve --log-file=path\r\n-explorer: double click\r\n\r\n\r\n`go test ./lib/osutil ` checks if the introduced tolerantMultiWriter writes to all targets even on errors.\r\n\r\n"
+  },
+  {
+    "number": 10838,
+    "title": "chore(protocol): add protovalidate validation of incoming messages, reasonable limits",
+    "html_url": "https://github.com/syncthing/syncthing/pull/10838",
+    "state": "closed",
+    "merged_at": "2026-10-18T09:09:04Z",
+    "merge_commit_sha": "7eee65afc6bb38de0151946e217cdc64bfaca143",
+    "user_login": "calmh",
+    "labels": [
+      "chore",
+      "maintainer-responsibility"
+    ],
+    "changed_files": 14,
+    "additions": 632,
+    "deletions": 811,
+    "body": "This adds pre-validation directly at the unmarshal step, of annotations added to the protobuf definitions. This seeks to weed out unreasonable situations early, by ensuring offsets are positive, string lengths are limited, etc. Some of the limits are a bit subjective, but I think I've put them above what is expected and reasonable..."
+  },
+  {
+    "number": 10944,
+    "title": "fix: invalid files on remote devices are not \"available\" (fixes #10943)",
+    "html_url": "https://github.com/syncthing/syncthing/pull/10944",
+    "state": "closed",
+    "merged_at": "2026-10-27T11:25:16Z",
+    "merge_commit_sha": "ed38528d7fba3dd6a42c9c9fc6780af432dc15d2",
+    "user_login": "calmh",
+    "labels": [
+      "bug",
+      "maintainer-responsibility"
+    ],
+    "changed_files": 2,
+    "additions": 16,
+    "deletions": 5,
+    "body": "Properly exclude them from the corresponding query.\n"
+  },
+  {
+    "number": 10916,
+    "title": "fix(sqlite): avoid early garbage collection of deleted recv-enc files",
+    "html_url": "https://github.com/syncthing/syncthing/pull/10916",
+    "state": "closed",
+    "merged_at": "2026-10-07T17:07:33Z",
+    "merge_commit_sha": "84329b277f79ecd4a233957a00a4af0b6ef00ab0",
+    "user_login": "calmh",
+    "labels": [
+      "bug",
+      "maintainer-responsibility"
+    ],
+    "changed_files": 1,
+    "additions": 6,
+    "deletions": 1,
+    "body": ""
+  },
+  {
+    "number": 10880,
+    "title": "fix(model): introducers should not be able to add themselves to folders",
+    "html_url": "https://github.com/syncthing/syncthing/pull/10880",
+    "state": "closed",
+    "merged_at": "2026-09-12T09:09:59Z",
+    "merge_commit_sha": "466857ae7a12671ab9b41140b9399c516497335f",
+    "user_login": "calmh",
+    "labels": [
+      "bug",
+      "maintainer-responsibility"
+    ],
+    "changed_files": 2,
+    "additions": 69,
+    "deletions": 0,
+    "body": "As documented and intended, introducers should be able to vouch for folders shared with them, but not other folders.\r\n"
+  },
+  {
+    "number": 10874,
+    "title": "fix(gui): add accessible labels to buttons in Edit Device modal (fixes #10873)",
+    "html_url": "https://github.com/syncthing/syncthing/pull/10874",
+    "state": "closed",
+    "merged_at": "2026-09-12T09:10:40Z",
+    "merge_commit_sha": "ece726ce7eea96b827fd88f9fcb7f1c7e76eef36",
+    "user_login": "tomasz1986",
+    "labels": [
+      "bug"
+    ],
+    "changed_files": 1,
+    "additions": 4,
+    "deletions": 4,
+    "body": "fix(gui): add accessible labels to buttons in Edit Device modal (fixes #10873)\r\n\r\nCurrently, the buttons show text on mouse hover or keyboard focus, but\r\nthey are inaccessible to screen readers due to a lack of any readable\r\nlabels.\r\n\r\nHowever, there is not enough space to add full-length textual labels\r\nthat would be visible to everyone. Therefore, add only aria labels for\r\nscreen readers, while keyboard and mouse users can still learn their\r\nfunction via the tooltips.\r\n\r\nSigned-off-by: Tomasz Wilczyński <twilczynski@naver.com>"
+  }
+]

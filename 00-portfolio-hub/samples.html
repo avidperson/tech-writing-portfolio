@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Selected technical writing samples and editorial case studies by Armen Vardanyan — OpenAPI 3.0 references, MkDocs portals, OASIS DITA 1.3 manuals, SVG architecture packs, and ISO/SOC 2 SOPs.">
+  <meta name="author" content="Armen Vardanyan">
+  <meta property="og:type" content="article">
+  <meta property="article:author" content="Armen Vardanyan">
+  <meta property="og:title" content="Writing Samples — Armen Vardanyan">
+  <meta property="og:description" content="Browse live technical writing samples and editorial case studies across developer APIs, Docs-as-Code, DITA XML, visual guides, and compliance SOPs.">
+  <meta property="og:url" content="https://avidperson.github.io/tech-writing-portfolio/samples.html">
+  <meta property="og:image" content="https://avidperson.github.io/tech-writing-portfolio/assets/og-card.png?v=5">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="2400">
+  <meta property="og:image:height" content="1260">
+  <meta property="og:image:alt" content="Armen Vardanyan — Technical Writer Portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://avidperson.github.io/tech-writing-portfolio/assets/og-card.png?v=5">
+  <script>
+    try {
+      document.querySelector('meta[name="color-scheme"]').content =
+        localStorage.getItem("color-scheme") || "light dark";
+    } catch (_) {}
+  </script>
+  <title>Writing Samples — Armen Vardanyan</title>
+  <link rel="canonical" href="https://avidperson.github.io/tech-writing-portfolio/samples.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='21.5' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='%23ffffff' text-anchor='middle'%3EAV%3C/text%3E%3C/svg%3E">
+  <link rel="preload" href="./assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./css/base.css">
+  <link rel="stylesheet" href="./css/subpages.css">
+</head>
+<body data-page="samples" class="subpage-body">
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="edge-fade edge-fade-bottom" aria-hidden="true"></div>
+
+  <!-- Unified Single-Row Sticky Header (Part 1 Option 2: Custom Filter Popover on Compact Screens, Inline Pills on Desktop) -->
+  <header class="page-sticky-header">
+    <div class="container page-header-inner samples-header-bar">
+      <a href="./index.html" class="back-link">
+        <span>About Me</span>
+      </a>
+
+      <h1 id="samples-page-heading" class="page-header-title samples-header-title">Writing Samples</h1>
+
+      <div class="header-right-group">
+        <!-- Desktop & Wide Landscape Inline Filter Pills -->
+        <div
+          class="filter-tablist"
+          role="tablist"
+          aria-label="Filter writing samples by specialty"
+        >
+          <button
+            type="button"
+            role="tab"
+            id="tab-all"
+            class="filter-tab"
+            data-track="all"
+            aria-selected="true"
+            tabindex="0"
+          >
+            <span>All</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-software"
+            class="filter-tab"
+            data-track="software"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            <span>Software &amp; APIs</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-enterprise"
+            class="filter-tab"
+            data-track="enterprise"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            <span>Enterprise &amp; DITA</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            id="tab-freelance"
+            class="filter-tab"
+            data-track="freelance"
+            aria-selected="false"
+            tabindex="-1"
+          >
+            <span>Visual &amp; UX</span>
+          </button>
+        </div>
+
+        <!-- Mobile & Tablet Custom-Styled Filter Popover (Zero Native OS Select) -->
+        <div id="filter-popover-wrap" class="filter-popover-wrap">
+          <button
+            type="button"
+            id="filter-popover-btn"
+            class="filter-popover-btn"
+            aria-haspopup="menu"
+            aria-expanded="false"
+            aria-controls="filter-popover-menu"
+            aria-label="Filter writing samples"
+          >
+            <svg class="filter-btn-icon" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+            </svg>
+            <span id="filter-popover-label" class="filter-btn-label">All</span>
+          </button>
+
+          <div
+            id="filter-popover-menu"
+            class="filter-popover-menu"
+            role="menu"
+            aria-label="Filter writing samples by specialty"
+            hidden
+          >
+            <button type="button" role="menuitemradio" class="filter-menu-item" data-track="all" aria-checked="true">
+              <span class="filter-menu-check" aria-hidden="true">✓</span>
+              <span class="filter-menu-text">All Samples</span>
+              <span class="filter-menu-count" data-count-for="all">11</span>
+            </button>
+            <button type="button" role="menuitemradio" class="filter-menu-item" data-track="software" aria-checked="false">
+              <span class="filter-menu-check" aria-hidden="true">✓</span>
+              <span class="filter-menu-text">Software &amp; APIs</span>
+              <span class="filter-menu-count" data-count-for="software">6</span>
+            </button>
+            <button type="button" role="menuitemradio" class="filter-menu-item" data-track="enterprise" aria-checked="false">
+              <span class="filter-menu-check" aria-hidden="true">✓</span>
+              <span class="filter-menu-text">Enterprise &amp; DITA</span>
+              <span class="filter-menu-count" data-count-for="enterprise">5</span>
+            </button>
+            <button type="button" role="menuitemradio" class="filter-menu-item" data-track="freelance" aria-checked="false">
+              <span class="filter-menu-check" aria-hidden="true">✓</span>
+              <span class="filter-menu-text">Visual &amp; UX</span>
+              <span class="filter-menu-count" data-count-for="freelance">5</span>
+            </button>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          title="Toggle light and dark theme"
+          aria-label="Toggle light and dark theme"
+        >
+          <svg class="theme-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+            <defs>
+              <mask id="theme-moon-mask">
+                <rect width="24" height="24" fill="#ffffff"/>
+                <circle class="theme-cutout" cx="23" cy="5" r="4.6" fill="#000000"/>
+              </mask>
+            </defs>
+            <circle class="theme-core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#theme-moon-mask)"/>
+            <g class="theme-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="2.2" x2="12" y2="4.2"/>
+              <line x1="12" y1="19.8" x2="12" y2="21.8"/>
+              <line x1="2.2" y1="12" x2="4.2" y2="12"/>
+              <line x1="19.8" y1="12" x2="21.8" y2="12"/>
+              <line x1="5.07" y1="5.07" x2="6.49" y2="6.49"/>
+              <line x1="17.51" y1="17.51" x2="18.93" y2="18.93"/>
+              <line x1="5.07" y1="18.93" x2="6.49" y2="17.51"/>
+              <line x1="17.51" y1="6.49" x2="18.93" y2="5.07"/>
+            </g>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="filter-backdrop" class="filter-backdrop" hidden aria-hidden="true"></div>
+
+  <!-- Option 3: 76px Vector Motif Banners across all screen sizes -->
+  <main id="main-content" class="subpage-main">
+    <div class="container">
+      <div id="error-banner" class="error-banner" role="alert" hidden></div>
+
+      <div id="projects-panel" role="tabpanel" aria-labelledby="tab-all">
+        <ul id="catalog-grid" class="project-grid" role="list" aria-label="Writing samples gallery" aria-busy="true">
+          <li aria-hidden="true"><div class="skeleton-card"><div class="skeleton-banner"></div><div class="skeleton-body"><div class="skeleton-line is-title"></div><div class="skeleton-line"></div><div class="skeleton-line is-short"></div></div></div></li>
+          <li aria-hidden="true"><div class="skeleton-card"><div class="skeleton-banner"></div><div class="skeleton-body"><div class="skeleton-line is-title"></div><div class="skeleton-line"></div><div class="skeleton-line is-short"></div></div></div></li>
+          <li aria-hidden="true"><div class="skeleton-card"><div class="skeleton-banner"></div><div class="skeleton-body"><div class="skeleton-line is-title"></div><div class="skeleton-line"></div><div class="skeleton-line is-short"></div></div></div></li>
+        </ul>
+      </div>
+
+      <noscript>
+        <section class="noscript-samples" aria-label="Direct links to writing samples">
+          <h2>Writing Samples (JavaScript Disabled)</h2>
+          <ul>
+            <li><a href="./deliverables/01-docs-as-code-portal/index.html">Syncthing Docs-as-Code Product Portal</a></li>
+            <li><a href="./deliverables/02-rest-api-reference/index.html">Open-Meteo OpenAPI 3.0 REST Reference &amp; Quickstart</a></li>
+            <li><a href="./deliverables/03-dita-xml-manual/html5/index.html">Raspberry Pi Headless Server DITA 1.3 XML Manual</a></li>
+            <li><a href="./deliverables/04-before-after-manual-overhaul/comparison-showcase/before-after-comparison.html">DS18B20 Legacy Datasheet Overhaul (Before &amp; After)</a></li>
+            <li><a href="./deliverables/05-visual-architecture-pack/reference-card/quick-start-reference-card.html">Syncthing Visual Architecture &amp; Quick-Start Pack</a></li>
+            <li><a href="./deliverables/06-release-notes-series/html/index.html">Syncthing Release Notes &amp; Source-to-Draft Series</a></li>
+            <li><a href="./deliverables/07-compliance-sop-playbook/deliverables/sop.html">Technical Documentation Review, Approval &amp; Release SOP</a></li>
+            <li><a href="./deliverables/08-doc-automation-utility/index.html">doccheck — Documentation Audit &amp; CSV-to-Table CLI</a></li>
+            <li><a href="./deliverables/09-ai-draft-audit/report/audit-comparison.html">AI Draft Fact-Check &amp; RAG-Ready Restructuring Audit</a></li>
+            <li><a href="./deliverables/10-in-app-microcopy-pack/showcase/index.html">Syncthing Web GUI In-App Microcopy &amp; UX Help Pack</a></li>
+            <li><a href="./deliverables/11-open-source-pr-package/html/open-source-contributions.html">Open-Source Documentation PR Package (Syncthing, Click, Rich)</a></li>
+          </ul>
+        </section>
+      </noscript>
+    </div>
+  </main>
+
+  <!-- Case Study Editorial Modal (Full-Size Preview Inside Popup; closes ONLY via X button) -->
+  <dialog id="case-study-modal" class="case-study-modal" aria-labelledby="modal-project-title" closedby="none">
+    <div class="modal-surface">
+      <div class="modal-topbar">
+        <div class="modal-meta-pills">
+          <span id="modal-project-wave" class="meta-chip"></span>
+          <span id="modal-project-status" class="status-pill" hidden></span>
+        </div>
+        <form method="dialog">
+          <button type="submit" class="modal-close-btn" aria-label="Close case study">
+            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18M6 6l12 12"/>
+            </svg>
+          </button>
+        </form>
+      </div>
+
+      <div class="modal-body-wrap">
+        <div class="modal-scroll">
+        <div class="modal-hero">
+          <div class="modal-hero-copy">
+            <h2 id="modal-project-title" class="modal-title"></h2>
+            <p id="modal-project-metric" class="modal-metric"></p>
+            <ul id="modal-project-tools" class="tool-list" role="list" aria-label="Tools and technologies used"></ul>
+          </div>
+          <a
+            id="modal-thumb-frame"
+            class="modal-thumb-frame"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open live deliverable in a new tab"
+          >
+            <img id="modal-project-thumb" class="modal-thumb" src="" alt="" width="640" height="400">
+          </a>
+        </div>
+
+        <div class="modal-grid">
+          <section class="case-study-card">
+            <h2>Goal &amp; Audience</h2>
+            <p id="cs-goal-audience"></p>
+          </section>
+
+          <section class="case-study-card">
+            <h2>What I Delivered</h2>
+            <p id="cs-scope-ownership"></p>
+          </section>
+
+          <section class="case-study-card">
+            <h2>Tools &amp; Verification</h2>
+            <p id="cs-tools-workflow"></p>
+          </section>
+
+          <section class="case-study-card">
+            <h2>Editorial Decisions</h2>
+            <p id="cs-editorial-decisions"></p>
+          </section>
+        </div>
+
+        <section id="cs-deliverables-section" class="case-study-deliverables">
+          <h2>Companion Files &amp; Formats</h2>
+          <div id="cs-artifact-links" class="artifact-links"></div>
+        </section>
+      </div>
+        <button type="button" id="modal-back-to-top" class="back-to-top-btn modal-back-to-top" aria-label="Back to top" aria-hidden="true" tabindex="-1"><span>↑</span></button>
+      </div>
+
+      <div class="modal-footer">
+        <div id="modal-action-links" class="modal-action-links"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <button type="button" id="page-back-to-top" class="back-to-top-btn" aria-label="Back to top" aria-hidden="true" tabindex="-1"><span>↑</span></button>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

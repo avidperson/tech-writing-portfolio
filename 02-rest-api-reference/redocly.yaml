@@ -1,0 +1,6 @@
+extends:
+  - recommended
+
+rules:
+  # Open-Meteo public free-tier endpoints intentionally require no authentication
+  security-defined: off

@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="t-harden-ssh-firewall" xml:lang="en-US">
+  <title>Harden OpenSSH and Enable the UFW Firewall</title>
+  <shortdesc>Enforce key-only SSH login through a drop-in configuration file and restrict inbound network ports using Uncomplicated Firewall (UFW).</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>An active SSH session with <cmdname>sudo</cmdname> privileges on the <keyword keyref="product-name"/>.</li>
+        <li>A verified <keyword keyref="ssh-key-type"/> public key present in <filepath>~/.ssh/authorized_keys</filepath>.</li>
+      </ul>
+      <note conref="../../reuse/warnings-warehouse.dita#warnings-warehouse/warn-ssh-lockout"/>
+    </prereq>
+
+    <context>
+      <p>
+        Placing overrides inside <filepath>/etc/ssh/sshd_config.d/</filepath> keeps custom security
+        policies isolated from package-maintained defaults during future OS upgrades.
+      </p>
+    </context>
+
+    <steps>
+      <step>
+        <cmd>Create a drop-in OpenSSH hardening file at <filepath>/etc/ssh/sshd_config.d/99-hardening.conf</filepath>:</cmd>
+        <info>
+          <codeblock>sudo tee /etc/ssh/sshd_config.d/99-hardening.conf &gt; /dev/null &lt;&lt;'EOF'
+PermitRootLogin no
+PubkeyAuthentication yes
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+X11Forwarding no
+EOF</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Validate the OpenSSH daemon configuration syntax before reloading:</cmd>
+        <info>
+          <codeblock>sudo sshd -t</codeblock>
+        </info>
+        <stepresult>
+          The command exits silently with status code <codeph>0</codeph> when syntax is valid.
+        </stepresult>
+      </step>
+      <step>
+        <cmd>Reload the OpenSSH service and test login from a second terminal window while keeping your current session open:</cmd>
+        <info>
+          <codeblock>sudo systemctl reload ssh</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Install UFW and configure the default policy to deny inbound traffic and allow outbound traffic:</cmd>
+        <info>
+          <codeblock>sudo apt install -y ufw
+sudo ufw default deny incoming
+sudo ufw default allow outgoing</codeblock>
+        </info>
+      </step>
+      <step>
+        <cmd>Allow inbound OpenSSH traffic before enabling the firewall:</cmd>
+        <info>
+          <note conref="../../reuse/warnings-warehouse.dita#warnings-warehouse/warn-ufw-allow-ssh-first"/>
+          <codeblock>sudo ufw allow OpenSSH
+sudo ufw enable
+sudo ufw status verbose</codeblock>
+        </info>
+        <stepresult>
+          <cmdname>ufw status verbose</cmdname> reports <systemoutput>Status: active</systemoutput>
+          with <systemoutput>OpenSSH (22/tcp) ALLOW IN Anywhere</systemoutput>.
+        </stepresult>
+      </step>
+    </steps>
+
+    <result>
+      <p>
+        The server rejects root and password SSH logins and drops unsolicited inbound traffic on
+        all ports except TCP port <keyword keyref="ssh-port"/>.
+      </p>
+    </result>
+
+    <postreq>
+      <p>
+        Continue to <xref href="t-configure-auto-updates.dita"/> to automate ongoing security
+        updates and confirm clock synchronization.
+      </p>
+    </postreq>
+  </taskbody>
+</task>

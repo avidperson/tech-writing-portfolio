@@ -1,0 +1,72 @@
+From 58ef2c8bc6747d8729e803a9ef56345d63a75f4b Mon Sep 17 00:00:00 2001
+From: Armen Vardanyan <armen@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 20:10:34 +0400
+Subject: [PATCH] Document optional arguments before variadic arguments
+
+---
+ docs/arguments.md | 49 +++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 49 insertions(+)
+
+diff --git a/docs/arguments.md b/docs/arguments.md
+index 6d5b7e9..69ddc80 100644
+--- a/docs/arguments.md
++++ b/docs/arguments.md
+@@ -95,6 +95,55 @@ And from the command line:
+    more about how to handle files in parameters.
+ ```
+ 
++### Optional Arguments Before Variadic Arguments
++
++Declaring an optional argument (`required=False` or with a `default`) before a
++**required** variadic argument (`nargs=-1, required=True`) raises a `TypeError`
++at parse time:
++
++```text
++TypeError: Parsing optional argument 'unit' before required variadic argument 'cities' is ambiguous. Use an option instead.
++```
++
++This combination is disallowed because positional parsing cannot unambiguously
++decide whether a single input belongs to the optional argument or to the
++required variadic argument. Make the leading parameter a {ref}`click.Option
++<options>` instead (for example, `--unit`).
++
++Declaring an optional argument before an **optional** variadic argument
++(`nargs=-1` without `required=True`) is permitted, and Click assigns positional
++values left to right:
++
++```{eval-rst}
++.. click:example::
++
++    @click.command()
++    @click.argument('unit', default='celsius')
++    @click.argument('cities', nargs=-1)
++    def forecast(unit: str, cities: tuple[str, ...]):
++        """Show forecast for CITIES using UNIT."""
++        click.echo(f"{unit}: {', '.join(cities) or 'none'}")
++
++And from the command line:
++
++.. click:run::
++
++    invoke(forecast, args=[])
++    invoke(forecast, args=['kelvin'])
++    invoke(forecast, args=['kelvin', 'paris', 'london'])
++```
++
++```{admonition} Use Optional Arguments Before Optional Variadics Sparingly
++:class: warning
++
++   Because positional values are always assigned to the leading optional
++   argument first, callers cannot omit `unit` while still passing values to
++   `cities` (passing only `paris` sets `unit='paris'` and `cities=()`). Use
++   this pattern sparingly, and prefer an {ref}`option <options>` whenever
++   callers should be able to rely on the default while supplying variadic
++   arguments.
++```
++
+ ## Argument Escape Sequences
+ 
+ If you want to process arguments that look like options, like a file
+-- 
+2.56.1.windows.2
+

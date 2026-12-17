@@ -1,0 +1,42 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html lang="en-us"><head><meta charset="UTF-8"><meta name="copyright" content="(C) Copyright 2026"><meta name="generator" content="DITA-OT"><meta name="description" content="Understand how a headless Raspberry Pi 4 / 5 boots, acquires network identity, and accepts remote administration without a monitor or desktop environment."><meta name="prodname" content="Raspberry Pi Headless Server"><meta name="version" content="1"><meta name="release" content="0"><title>Headless Raspberry Pi Server Architecture</title><link rel="stylesheet" type="text/css" href="../../commonltr.css"><link rel="stylesheet" type="text/css" href="../../manual.css"></head><body id="c-headless-architecture"><nav class="toc" role="navigation"><ul><li>Concepts<ul><li class="active"><a href="../../topics/concepts/c-headless-architecture.html">Headless Raspberry Pi Server Architecture</a></li><li><a href="../../topics/concepts/c-ssh-key-authentication.html">SSH Key-Based Authentication Model</a></li><li><a href="../../topics/concepts/c-storage-and-power.html">Power Supply and microSD Storage Reliability</a></li></ul></li><li><span>Setup and Hardening Tasks</span></li><li><span>Technical Reference</span></li></ul></nav><main role="main"><article role="article" aria-labelledby="ariaid-title1">
+  <h1 class="title topictitle1" id="ariaid-title1">Headless Raspberry Pi Server Architecture</h1>
+  
+  <div class="body conbody"><p class="shortdesc">Understand how a headless <span class="keyword">Raspberry Pi 4 / 5</span> boots, acquires network identity, and accepts remote administration without a monitor or desktop environment.</p>
+    <p class="p">
+      A headless <span class="keyword">Raspberry Pi 4 / 5</span> runs <span class="keyword">Raspberry Pi OS Lite (64-bit, Bookworm)</span> with no
+      attached display, keyboard, or graphical window manager. Removing the desktop stack reduces
+      memory consumption, shrinks the package attack surface, and simplifies unattended operation
+      for infrastructure services such as reverse proxies, DNS resolvers, and file synchronization
+      nodes.
+    </p>
+
+    <section class="section" id="c-headless-architecture__boot-and-network-flow"><h2 class="title sectiontitle">First-Boot Provisioning Model</h2>
+      
+      <p class="p">
+        Starting with Debian 12 (Bookworm), <span class="keyword">Raspberry Pi OS Lite (64-bit, Bookworm)</span> ships with no default
+        username or password. Administrators pre-provision initial settings before first boot
+        using <span class="keyword">Raspberry Pi Imager</span> (<span class="keyword">1.8+</span>), which writes
+        a first-boot configuration script onto the FAT32 boot firmware partition
+        (<span class="ph filepath">/boot/firmware/</span>).
+      </p>
+      <ol class="ol">
+        <li class="li">The firmware loads the 64-bit Linux kernel and applies hardware overlays defined in <span class="ph filepath">/boot/firmware/config.txt</span>.</li>
+        <li class="li">First-boot initialization creates the designated administrative user, installs the authorized <span class="keyword">Ed25519</span> public key, configures Wi-Fi regulatory domain and credentials if needed, and starts the <samp class="ph systemoutput sysout">ssh</samp> systemd unit.</li>
+        <li class="li">NetworkManager acquires an IPv4/IPv6 lease via DHCP and registers the configured hostname over multicast DNS (<code class="ph codeph">&lt;hostname&gt;.local</code> on UDP port 5353).</li>
+      </ol>
+    </section>
+
+    <section class="section" id="c-headless-architecture__management-plane"><h2 class="title sectiontitle">Remote Management Boundary</h2>
+      
+      <p class="p">
+        All ongoing configuration happens over OpenSSH on TCP port <span class="keyword">22</span>.
+        Administrative privileges are granted through <span class="keyword cmdname">sudo</span> rather than direct
+        root login. See <a class="xref" href="c-ssh-key-authentication.html" title="Learn why Ed25519 public-key authentication replaces password logins on headless Raspberry Pi 4 / 5 servers.">SSH Key-Based Authentication Model</a> for the cryptographic
+        authentication model and <a class="xref" href="../tasks/t-flash-os-lite.html" title="Write Raspberry Pi OS Lite (64-bit, Bookworm) to a microSD card and pre-configure SSH key login, hostname, and networking before first boot.">Flash Raspberry Pi OS Lite with Headless Pre-Configuration</a> to prepare boot
+        media.
+      </p>
+    </section>
+  </div>
+<nav role="navigation" class="related-links"><div class="linklist reltasks"><strong>Related tasks</strong><br><ul class="linklist"><li class="linklist"><a class="link" href="../tasks/t-flash-os-lite.html" title="Write Raspberry Pi OS Lite (64-bit, Bookworm) to a microSD card and pre-configure SSH key login, hostname, and networking before first boot.">Flash Raspberry Pi OS Lite with Headless Pre-Configuration</a></li><li class="linklist"><a class="link" href="../tasks/t-first-boot-ssh.html" title="Locate the newly booted Raspberry Pi 4 / 5 on your network, establish an authenticated SSH session, and apply initial OS updates.">Discover the Server and Complete First SSH Login</a></li></ul></div><div class="linklist relref"><strong>Related reference</strong><br><ul class="linklist"><li class="linklist"><a class="link" href="../reference/r-ports-and-paths.html" title="Quick-reference tables of default ports, systemd services, and filesystem paths on Raspberry Pi OS Lite (64-bit, Bookworm) (Manual v1.0).">Network Ports, Systemd Units, and Configuration Paths</a></li></ul></div></nav></article></main></body></html>

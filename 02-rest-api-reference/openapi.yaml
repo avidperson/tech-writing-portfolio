@@ -1,0 +1,1138 @@
+openapi: 3.0.3
+info:
+  title: Open-Meteo Weather Forecast REST API
+  version: 1.0.0
+  description: |
+    OpenAPI 3.0.3 specification for the **Open-Meteo Weather Forecast API**, verified against live HTTP responses from `https://api.open-meteo.com`.
+
+    ## Access & Authentication
+    - **Free Non-Commercial Tier (`https://api.open-meteo.com`):** Requires **no API key** and no account registration. Open-Meteo licenses forecast data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for non-commercial use.
+    - **Commercial Tier (`https://customer-api.open-meteo.com`):** Commercial applications must subscribe to an Open-Meteo API plan and pass `apikey=<YOUR_KEY>` as a query parameter.
+
+    ## Rate Limits (Free Non-Commercial Tier)
+    - **Per Minute:** `600` weighted calls
+    - **Per Hour:** `5,000` weighted calls
+    - **Per Day:** `10,000` weighted calls
+
+    *(Requests querying many coordinates, long date windows, or dozens of variables carry a higher fractional call weight.)*
+
+    ## Response Structure Conventions
+    - **Grid-Cell Snapping:** Returned `latitude`, `longitude`, and `elevation` reflect the center and digital elevation model (DEM) height of the selected numerical weather prediction grid cell, which normally differs slightly from the input coordinates.
+    - **Parallel Time-Series Arrays:** `hourly` and `daily` objects contain a `time` array paired with one equal-length value array per requested weather variable. Companion `hourly_units` and `daily_units` objects map every field name to its unit string (for example, `"°C"`, `"km/h"`, `"mp/h"`, `"mm"`, `"wmo code"`).
+    - **Multi-Location Batching:** Passing comma-separated `latitude` and `longitude` lists returns a top-level JSON **array** of forecast objects instead of a single JSON object.
+  termsOfService: https://open-meteo.com/en/terms
+  contact:
+    name: Open-Meteo Upstream Documentation
+    url: https://open-meteo.com/en/docs
+  license:
+    name: Attribution 4.0 International (CC BY 4.0)
+    url: https://creativecommons.org/licenses/by/4.0/
+
+servers:
+  - url: https://api.open-meteo.com
+    description: Public Non-Commercial Forecast Server (no API key required)
+  - url: https://customer-api.open-meteo.com
+    description: Commercial Forecast Server (requires apikey query parameter)
+
+tags:
+  - name: Weather Forecast
+    description: Multi-model best-match global and regional weather forecasts combining high-resolution local models with global ensembles.
+  - name: Global NWP Models
+    description: Model-specific forecast endpoints targeting ECMWF IFS/AIFS and NOAA GFS/HRRR numerical weather prediction outputs directly.
+
+paths:
+  /v1/forecast:
+    get:
+      tags:
+        - Weather Forecast
+      operationId: getWeatherForecast
+      summary: Retrieve best-match current, hourly, and daily weather forecasts
+      description: |
+        Returns current weather conditions, hourly time-series forecasts, and daily aggregations for one or more WGS84 coordinates by automatically blending the highest-resolution national and global weather models available for each location (up to 1–2 km resolution in Europe and North America, 9–11 km globally).
+
+        - **Single coordinate pair:** Returns a single `ForecastResponse` JSON object.
+        - **Comma-separated coordinate lists:** Returns a JSON array (`MultiLocationForecastResponse`) with one `ForecastResponse` element per coordinate pair (`location_id` appears on index `1..N-1`).
+      parameters:
+        - $ref: "#/components/parameters/Latitude"
+        - $ref: "#/components/parameters/Longitude"
+        - $ref: "#/components/parameters/Elevation"
+        - $ref: "#/components/parameters/CurrentVariables"
+        - $ref: "#/components/parameters/HourlyVariables"
+        - $ref: "#/components/parameters/DailyVariables"
+        - $ref: "#/components/parameters/TemperatureUnit"
+        - $ref: "#/components/parameters/WindSpeedUnit"
+        - $ref: "#/components/parameters/PrecipitationUnit"
+        - $ref: "#/components/parameters/Timeformat"
+        - $ref: "#/components/parameters/Timezone"
+        - $ref: "#/components/parameters/ForecastDays"
+        - $ref: "#/components/parameters/PastDays"
+        - $ref: "#/components/parameters/StartDate"
+        - $ref: "#/components/parameters/EndDate"
+        - $ref: "#/components/parameters/Models"
+        - $ref: "#/components/parameters/CellSelection"
+        - $ref: "#/components/parameters/ApiKey"
+      x-codeSamples:
+        - lang: cURL
+          label: cURL
+          source: |
+            curl -sS "https://api.open-meteo.com/v1/forecast?latitude=52.52&longitude=13.41&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_direction_10m&hourly=temperature_2m,precipitation_probability,precipitation,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&timezone=Europe%2FBerlin&forecast_days=1"
+        - lang: Python
+          label: Python (requests)
+          source: |
+            import requests
+
+            response = requests.get(
+                "https://api.open-meteo.com/v1/forecast",
+                params={
+                    "latitude": 52.52,
+                    "longitude": 13.41,
+                    "current": "temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m",
+                    "hourly": "temperature_2m,precipitation_probability,wind_speed_10m",
+                    "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum",
+                    "timezone": "Europe/Berlin",
+                    "forecast_days": 1,
+                },
+                timeout=15,
+            )
+            response.raise_for_status()
+            data = response.json()
+            print(f"Current Berlin temp: {data['current']['temperature_2m']} {data['current_units']['temperature_2m']}")
+      responses:
+        "200":
+          description: Forecast payload calculated and returned successfully.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/ForecastResponse"
+                  - $ref: "#/components/schemas/MultiLocationForecastResponse"
+              examples:
+                BerlinSingleLocation:
+                  summary: Single location (Berlin — current, hourly, and daily in Europe/Berlin)
+                  value:
+                    latitude: 52.512604
+                    longitude: 13.419517
+                    generationtime_ms: 0.3838539123535156
+                    utc_offset_seconds: 3600
+                    timezone: Europe/Berlin
+                    timezone_abbreviation: GMT+1
+                    elevation: 38.0
+                    current_units:
+                      time: iso8601
+                      interval: seconds
+                      temperature_2m: "°C"
+                      relative_humidity_2m: "%"
+                      apparent_temperature: "°C"
+                      precipitation: mm
+                      weather_code: wmo code
+                      wind_speed_10m: km/h
+                      wind_direction_10m: "°"
+                    current:
+                      time: "2026-12-12T06:30"
+                      interval: 900
+                      temperature_2m: 0.8
+                      relative_humidity_2m: 83
+                      apparent_temperature: -3.9
+                      precipitation: 0.0
+                      weather_code: 3
+                      wind_speed_10m: 15.8
+                      wind_direction_10m: 291
+                    hourly_units:
+                      time: iso8601
+                      temperature_2m: "°C"
+                      precipitation_probability: "%"
+                      precipitation: mm
+                      wind_speed_10m: km/h
+                    hourly:
+                      time:
+                        - "2026-12-12T00:00"
+                        - "2026-12-12T01:00"
+                        - "2026-12-12T02:00"
+                      temperature_2m:
+                        - 2.1
+                        - 1.8
+                        - 1.2
+                      precipitation_probability:
+                        - 0
+                        - 0
+                        - 0
+                      precipitation:
+                        - 0.0
+                        - 0.0
+                        - 0.0
+                      wind_speed_10m:
+                        - 15.9
+                        - 15.3
+                        - 15.0
+                    daily_units:
+                      time: iso8601
+                      weather_code: wmo code
+                      temperature_2m_max: "°C"
+                      temperature_2m_min: "°C"
+                      precipitation_sum: mm
+                    daily:
+                      time:
+                        - "2026-12-12"
+                      weather_code:
+                        - 71
+                      temperature_2m_max:
+                        - 2.9
+                      temperature_2m_min:
+                        - -0.1
+                      precipitation_sum:
+                        - 2.0
+                MultiCoordinateBatch:
+                  summary: Multi-location batch array (Berlin and Paris with timezone=auto)
+                  value:
+                    - latitude: 52.512604
+                      longitude: 13.419517
+                      generationtime_ms: 0.09238719940185547
+                      utc_offset_seconds: 3600
+                      timezone: Europe/Berlin
+                      timezone_abbreviation: GMT+1
+                      elevation: 38.0
+                      current_units:
+                        time: iso8601
+                        interval: seconds
+                        temperature_2m: "°C"
+                        wind_speed_10m: km/h
+                        weather_code: wmo code
+                      current:
+                        time: "2026-12-12T06:30"
+                        interval: 900
+                        temperature_2m: 0.8
+                        wind_speed_10m: 15.8
+                        weather_code: 3
+                    - latitude: 48.853382
+                      longitude: 2.355208
+                      generationtime_ms: 0.07534027099609375
+                      utc_offset_seconds: 3600
+                      timezone: Europe/Paris
+                      timezone_abbreviation: GMT+1
+                      elevation: 46.0
+                      location_id: 1
+                      current_units:
+                        time: iso8601
+                        interval: seconds
+                        temperature_2m: "°C"
+                        wind_speed_10m: km/h
+                        weather_code: wmo code
+                      current:
+                        time: "2026-12-12T06:30"
+                        interval: 900
+                        temperature_2m: 1.6
+                        wind_speed_10m: 2.3
+                        weather_code: 45
+                ImperialUnixtime:
+                  summary: Imperial units (fahrenheit, mph, inch) with UNIX epoch timestamps
+                  value:
+                    latitude: 40.710335
+                    longitude: -73.99308
+                    generationtime_ms: 0.05793571472167969
+                    utc_offset_seconds: 0
+                    timezone: GMT
+                    timezone_abbreviation: GMT
+                    elevation: 32.0
+                    current_units:
+                      time: unixtime
+                      interval: seconds
+                      temperature_2m: "°F"
+                      precipitation: inch
+                      wind_speed_10m: mp/h
+                    current:
+                      time: 1797053400
+                      interval: 900
+                      temperature_2m: 41.2
+                      precipitation: 0.0
+                      wind_speed_10m: 9.9
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsError"
+
+  /v1/ecmwf:
+    get:
+      tags:
+        - Global NWP Models
+      operationId: getEcmwfForecast
+      summary: Retrieve ECMWF IFS and AIFS global open-data weather forecasts
+      description: |
+        Queries the European Centre for Medium-Range Weather Forecasts (**ECMWF**) open-data numerical weather prediction models (`ifs025` at 0.25° / ~25 km resolution and `aifs025` AI-driven forecasts) directly without regional model blending. Supports `hourly` and `daily` forecast series (`current` 15-minute snapshots are provided on `/v1/forecast` and `/v1/gfs`).
+      parameters:
+        - $ref: "#/components/parameters/Latitude"
+        - $ref: "#/components/parameters/Longitude"
+        - $ref: "#/components/parameters/Elevation"
+        - $ref: "#/components/parameters/HourlyVariables"
+        - $ref: "#/components/parameters/DailyVariables"
+        - $ref: "#/components/parameters/TemperatureUnit"
+        - $ref: "#/components/parameters/WindSpeedUnit"
+        - $ref: "#/components/parameters/PrecipitationUnit"
+        - $ref: "#/components/parameters/Timeformat"
+        - $ref: "#/components/parameters/Timezone"
+        - $ref: "#/components/parameters/ForecastDays"
+        - $ref: "#/components/parameters/PastDays"
+        - $ref: "#/components/parameters/StartDate"
+        - $ref: "#/components/parameters/EndDate"
+        - $ref: "#/components/parameters/CellSelection"
+        - $ref: "#/components/parameters/ApiKey"
+      x-codeSamples:
+        - lang: cURL
+          label: cURL
+          source: |
+            curl -sS "https://api.open-meteo.com/v1/ecmwf?latitude=47.3769&longitude=8.5417&hourly=temperature_2m,precipitation,wind_speed_10m&forecast_days=1"
+        - lang: Python
+          label: Python (requests)
+          source: |
+            import requests
+
+            response = requests.get(
+                "https://api.open-meteo.com/v1/ecmwf",
+                params={
+                    "latitude": 47.3769,
+                    "longitude": 8.5417,
+                    "hourly": "temperature_2m,precipitation,wind_speed_10m",
+                    "forecast_days": 1,
+                },
+                timeout=15,
+            )
+            response.raise_for_status()
+            print(response.json()["hourly"]["temperature_2m"][:3])
+      responses:
+        "200":
+          description: ECMWF model forecast returned successfully.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/ForecastResponse"
+                  - $ref: "#/components/schemas/MultiLocationForecastResponse"
+              examples:
+                ZurichEcmwfHourly:
+                  summary: Zurich 24-hour ECMWF forecast (snapped to 0.25° grid cell 47.5, 8.5)
+                  value:
+                    latitude: 47.5
+                    longitude: 8.5
+                    generationtime_ms: 0.07617473602294922
+                    utc_offset_seconds: 0
+                    timezone: GMT
+                    timezone_abbreviation: GMT
+                    elevation: 409.0
+                    hourly_units:
+                      time: iso8601
+                      temperature_2m: "°C"
+                      precipitation: mm
+                      wind_speed_10m: km/h
+                    hourly:
+                      time:
+                        - "2026-12-12T00:00"
+                        - "2026-12-12T01:00"
+                        - "2026-12-12T02:00"
+                      temperature_2m:
+                        - 0.2
+                        - 0.0
+                        - -0.2
+                      precipitation:
+                        - 0.0
+                        - 0.0
+                        - 0.0
+                      wind_speed_10m:
+                        - 8.4
+                        - 7.7
+                        - 6.4
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsError"
+
+  /v1/gfs:
+    get:
+      tags:
+        - Global NWP Models
+      operationId: getGfsForecast
+      summary: Retrieve NOAA GFS and HRRR North American & global forecasts
+      description: |
+        Queries the U.S. National Oceanic and Atmospheric Administration (**NOAA**) **GFS** global model (`0.11°` / `0.25°`, up to 16 days) seamlessly combined with **HRRR** (`3 km` High-Resolution Rapid Refresh, updated hourly over the continental United States).
+      parameters:
+        - $ref: "#/components/parameters/Latitude"
+        - $ref: "#/components/parameters/Longitude"
+        - $ref: "#/components/parameters/Elevation"
+        - $ref: "#/components/parameters/CurrentVariables"
+        - $ref: "#/components/parameters/HourlyVariables"
+        - $ref: "#/components/parameters/DailyVariables"
+        - $ref: "#/components/parameters/TemperatureUnit"
+        - $ref: "#/components/parameters/WindSpeedUnit"
+        - $ref: "#/components/parameters/PrecipitationUnit"
+        - $ref: "#/components/parameters/Timeformat"
+        - $ref: "#/components/parameters/Timezone"
+        - $ref: "#/components/parameters/ForecastDays"
+        - $ref: "#/components/parameters/PastDays"
+        - $ref: "#/components/parameters/StartDate"
+        - $ref: "#/components/parameters/EndDate"
+        - $ref: "#/components/parameters/CellSelection"
+        - $ref: "#/components/parameters/ApiKey"
+      x-codeSamples:
+        - lang: cURL
+          label: cURL
+          source: |
+            curl -sS "https://api.open-meteo.com/v1/gfs?latitude=40.7128&longitude=-74.006&hourly=temperature_2m,precipitation,wind_speed_10m&forecast_days=1"
+        - lang: Python
+          label: Python (requests)
+          source: |
+            import requests
+
+            response = requests.get(
+                "https://api.open-meteo.com/v1/gfs",
+                params={
+                    "latitude": 40.7128,
+                    "longitude": -74.006,
+                    "hourly": "temperature_2m,precipitation,wind_speed_10m",
+                    "forecast_days": 1,
+                },
+                timeout=15,
+            )
+            response.raise_for_status()
+            print(response.json()["elevation"])
+      responses:
+        "200":
+          description: NOAA GFS/HRRR forecast returned successfully.
+          content:
+            application/json:
+              schema:
+                oneOf:
+                  - $ref: "#/components/schemas/ForecastResponse"
+                  - $ref: "#/components/schemas/MultiLocationForecastResponse"
+              examples:
+                NewYorkGfsHourly:
+                  summary: New York 24-hour NOAA GFS/HRRR forecast
+                  value:
+                    latitude: 40.710335
+                    longitude: -73.99308
+                    generationtime_ms: 0.06759166717529297
+                    utc_offset_seconds: 0
+                    timezone: GMT
+                    timezone_abbreviation: GMT
+                    elevation: 32.0
+                    hourly_units:
+                      time: iso8601
+                      temperature_2m: "°C"
+                      precipitation: mm
+                      wind_speed_10m: km/h
+                    hourly:
+                      time:
+                        - "2026-12-12T00:00"
+                        - "2026-12-12T01:00"
+                        - "2026-12-12T02:00"
+                      temperature_2m:
+                        - 8.2
+                        - 7.2
+                        - 7.1
+                      precipitation:
+                        - 0.0
+                        - 0.0
+                        - 0.0
+                      wind_speed_10m:
+                        - 16.1
+                        - 13.6
+                        - 16.3
+        "400":
+          $ref: "#/components/responses/BadRequestError"
+        "404":
+          $ref: "#/components/responses/NotFoundError"
+        "429":
+          $ref: "#/components/responses/TooManyRequestsError"
+
+components:
+  parameters:
+    Latitude:
+      name: latitude
+      in: query
+      required: true
+      style: form
+      explode: false
+      description: |
+        Geographical WGS84 latitude (`-90.0` South to `90.0` North). Pass a single decimal number (e.g., `52.52`) or a comma-separated list of up to 1,000 latitudes matching the length of `longitude` (e.g., `52.52,48.85`).
+      schema:
+        oneOf:
+          - type: number
+            format: double
+            minimum: -90
+            maximum: 90
+          - type: array
+            minItems: 1
+            maxItems: 1000
+            items:
+              type: number
+              format: double
+              minimum: -90
+              maximum: 90
+      example: 52.52
+
+    Longitude:
+      name: longitude
+      in: query
+      required: true
+      style: form
+      explode: false
+      description: |
+        Geographical WGS84 longitude (`-180.0` West to `180.0` East). Pass a single decimal number (e.g., `13.41`) or a comma-separated list matching the exact element count of `latitude` (e.g., `13.41,2.35`).
+      schema:
+        oneOf:
+          - type: number
+            format: double
+            minimum: -180
+            maximum: 180
+          - type: array
+            minItems: 1
+            maxItems: 1000
+            items:
+              type: number
+              format: double
+              minimum: -180
+              maximum: 180
+      example: 13.41
+
+    Elevation:
+      name: elevation
+      in: query
+      required: false
+      style: form
+      explode: false
+      description: |
+        Optional manual elevation in meters above sea level used for vertical temperature downscaling (`0.65 °C` per 100 m). Defaults to a 90-meter Copernicus Digital Elevation Model lookup. Pass `nan` to disable vertical downscaling.
+      schema:
+        oneOf:
+          - type: number
+            format: double
+          - type: string
+            enum:
+              - nan
+      example: 38.0
+
+    CurrentVariables:
+      name: current
+      in: query
+      required: false
+      style: form
+      explode: false
+      description: |
+        Comma-separated list of 15-minute current-condition variables to include in the `current` response object.
+      schema:
+        type: array
+        items:
+          type: string
+          enum:
+            - temperature_2m
+            - relative_humidity_2m
+            - apparent_temperature
+            - is_day
+            - precipitation
+            - rain
+            - showers
+            - snowfall
+            - weather_code
+            - cloud_cover
+            - pressure_msl
+            - surface_pressure
+            - wind_speed_10m
+            - wind_direction_10m
+            - wind_gusts_10m
+      example:
+        - temperature_2m
+        - relative_humidity_2m
+        - precipitation
+        - weather_code
+        - wind_speed_10m
+
+    HourlyVariables:
+      name: hourly
+      in: query
+      required: false
+      style: form
+      explode: false
+      description: |
+        Comma-separated list of hourly meteorological variables returned as parallel arrays inside `hourly`.
+      schema:
+        type: array
+        items:
+          type: string
+          enum:
+            - temperature_2m
+            - relative_humidity_2m
+            - dew_point_2m
+            - apparent_temperature
+            - precipitation_probability
+            - precipitation
+            - rain
+            - showers
+            - snowfall
+            - snow_depth
+            - weather_code
+            - pressure_msl
+            - surface_pressure
+            - cloud_cover
+            - visibility
+            - evapotranspiration
+            - wind_speed_10m
+            - wind_speed_80m
+            - wind_speed_120m
+            - wind_direction_10m
+            - wind_gusts_10m
+            - uv_index
+            - is_day
+      example:
+        - temperature_2m
+        - precipitation_probability
+        - precipitation
+        - wind_speed_10m
+
+    DailyVariables:
+      name: daily
+      in: query
+      required: false
+      style: form
+      explode: false
+      description: |
+        Comma-separated list of daily aggregated variables returned inside `daily`. Supply `timezone` (e.g., `Europe/Berlin` or `auto`) so midnight boundaries align to local civil days.
+      schema:
+        type: array
+        items:
+          type: string
+          enum:
+            - weather_code
+            - temperature_2m_max
+            - temperature_2m_min
+            - apparent_temperature_max
+            - apparent_temperature_min
+            - sunrise
+            - sunset
+            - daylight_duration
+            - sunshine_duration
+            - uv_index_max
+            - precipitation_sum
+            - rain_sum
+            - showers_sum
+            - snowfall_sum
+            - precipitation_hours
+            - precipitation_probability_max
+            - wind_speed_10m_max
+            - wind_gusts_10m_max
+            - wind_direction_10m_dominant
+      example:
+        - weather_code
+        - temperature_2m_max
+        - temperature_2m_min
+        - precipitation_sum
+
+    TemperatureUnit:
+      name: temperature_unit
+      in: query
+      required: false
+      description: Unit system for all temperature and apparent-temperature fields (`°C` or `°F`).
+      schema:
+        type: string
+        default: celsius
+        enum:
+          - celsius
+          - fahrenheit
+
+    WindSpeedUnit:
+      name: wind_speed_unit
+      in: query
+      required: false
+      description: |
+        Unit system for wind speed and wind gust fields. Note that `wind_speed_unit=mph` renders the unit string `"mp/h"` in `*_units` response objects.
+      schema:
+        type: string
+        default: kmh
+        enum:
+          - kmh
+          - ms
+          - mph
+          - kn
+
+    PrecipitationUnit:
+      name: precipitation_unit
+      in: query
+      required: false
+      description: Unit system for precipitation, rain, and shower totals (`mm` or `inch`).
+      schema:
+        type: string
+        default: mm
+        enum:
+          - mm
+          - inch
+
+    Timeformat:
+      name: timeformat
+      in: query
+      required: false
+      description: |
+        Timestamp representation across `current.time`, `hourly.time`, and `daily.time`. Selecting `unixtime` returns integer UNIX epoch seconds in GMT+0; add `utc_offset_seconds` when converting to local wall-clock time.
+      schema:
+        type: string
+        default: iso8601
+        enum:
+          - iso8601
+          - unixtime
+
+    Timezone:
+      name: timezone
+      in: query
+      required: false
+      description: |
+        IANA time zone database identifier (such as `Europe/Berlin` or `America/New_York`), `GMT`, or `auto` (resolves local time zone automatically from `latitude` and `longitude`).
+      schema:
+        type: string
+        default: GMT
+      example: Europe/Berlin
+
+    ForecastDays:
+      name: forecast_days
+      in: query
+      required: false
+      description: |
+        Number of forecast days starting today (`0` to `16`). Mutually exclusive with `start_date` and `end_date`.
+      schema:
+        type: integer
+        minimum: 0
+        maximum: 16
+        default: 7
+
+    PastDays:
+      name: past_days
+      in: query
+      required: false
+      description: |
+        Number of archived recent forecast days prior to today (`0` to `93`) prepended to time-series arrays. Mutually exclusive with `start_date` and `end_date`.
+      schema:
+        type: integer
+        minimum: 0
+        maximum: 93
+        default: 0
+
+    StartDate:
+      name: start_date
+      in: query
+      required: false
+      description: |
+        Explicit inclusive start date in ISO-8601 `YYYY-MM-DD` format. Must be paired with `end_date` (`end_date >= start_date`) and cannot be combined with `past_days`.
+      schema:
+        type: string
+        format: date
+      example: "2026-12-12"
+
+    EndDate:
+      name: end_date
+      in: query
+      required: false
+      description: |
+        Explicit inclusive end date in ISO-8601 `YYYY-MM-DD` format (`end_date >= start_date`). Must be paired with `start_date`.
+      schema:
+        type: string
+        format: date
+      example: "2026-12-14"
+
+    Models:
+      name: models
+      in: query
+      required: false
+      style: form
+      explode: false
+      description: |
+        Comma-separated list of numerical weather prediction models to query on `/v1/forecast` (defaults to `best_match`).
+      schema:
+        type: array
+        items:
+          type: string
+          enum:
+            - best_match
+            - ecmwf_ifs025
+            - ecmwf_aifs025
+            - gfs_seamless
+            - icon_seamless
+            - meteofrance_seamless
+            - jma_seamless
+            - ukmo_seamless
+
+    CellSelection:
+      name: cell_selection
+      in: query
+      required: false
+      description: |
+        Grid-cell selection heuristic: `land` matches a nearby land grid cell with comparable elevation, `sea` prefers open-water grid cells, and `nearest` selects the closest grid center unconditionally.
+      schema:
+        type: string
+        default: land
+        enum:
+          - land
+          - sea
+          - nearest
+
+    ApiKey:
+      name: apikey
+      in: query
+      required: false
+      description: |
+        Commercial subscription API key required only when querying `https://customer-api.open-meteo.com`. Omit on the free public server.
+      schema:
+        type: string
+
+  responses:
+    BadRequestError:
+      description: |
+        Invalid query parameter value, out-of-range WGS84 coordinate, unknown weather variable identifier, mismatched batch coordinate array lengths, or inverted `start_date`/`end_date` window.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            OutOfRangeLatitude:
+              summary: Latitude outside [-90, 90] bounds
+              value:
+                error: true
+                reason: "Latitude must be in range of -90 to 90°. Given: 120.0."
+            InvalidWeatherVariable:
+              summary: Unknown weather variable identifier
+              value:
+                error: true
+                reason: "Invalid value: Cannot initialize SurfacePressureAndHeightVariable<VariableAndPreviousDay, VariableOrSpread<ForecastPressureVariable>, ForecastHeightVariable> from invalid String value invalid_variable_name"
+            MismatchedCoordinateCounts:
+              summary: Unequal latitude and longitude list counts
+              value:
+                error: true
+                reason: "Parameter 'latitude' and 'longitude' must have the same number of elements"
+            InvalidDateRange:
+              summary: end_date earlier than start_date
+              value:
+                reason: "End-date must be larger or equals than start-date"
+                error: true
+
+    NotFoundError:
+      description: Unknown API route or unsupported endpoint path under `/v1/`.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            UnknownEndpointPath:
+              summary: Unrecognized endpoint path
+              value:
+                reason: "Not Found"
+                error: true
+
+    TooManyRequestsError:
+      description: |
+        Per-minute (`600`), per-hour (`5,000`), or daily (`10,000`) free-tier request quota exceeded for the client IP address.
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            DailyQuotaExceeded:
+              summary: Free-tier rate limit exceeded
+              value:
+                error: true
+                reason: "Minutely API request limit exceeded. Please try again in one minute."
+
+  schemas:
+    TimestampValue:
+      description: ISO-8601 date/date-time string (`timeformat=iso8601`) or UNIX epoch integer seconds (`timeformat=unixtime`).
+      oneOf:
+        - type: string
+          example: "2026-12-12T06:30"
+        - type: integer
+          format: int64
+          example: 1797053400
+
+    NumericSeries:
+      type: array
+      description: Parallel time-series array of numeric measurements (or `null` beyond a model's forecast horizon).
+      items:
+        type: number
+        format: double
+        nullable: true
+
+    UnitsMap:
+      type: object
+      description: Dynamic dictionary mapping every returned variable name (plus `time` and optional `interval`) to its display unit string.
+      required:
+        - time
+      properties:
+        time:
+          type: string
+          enum:
+            - iso8601
+            - unixtime
+        interval:
+          type: string
+          example: seconds
+      additionalProperties:
+        type: string
+
+    CurrentConditions:
+      type: object
+      description: Latest 15-minute model snapshot containing `time`, `interval`, and all variables requested in `current`.
+      required:
+        - time
+        - interval
+      properties:
+        time:
+          $ref: "#/components/schemas/TimestampValue"
+        interval:
+          type: integer
+          description: Model aggregation interval in seconds (typically `900` for 15 minutes).
+          example: 900
+        temperature_2m:
+          type: number
+          format: double
+          nullable: true
+        relative_humidity_2m:
+          type: number
+          format: double
+          nullable: true
+        apparent_temperature:
+          type: number
+          format: double
+          nullable: true
+        is_day:
+          type: integer
+          enum:
+            - 0
+            - 1
+          nullable: true
+        precipitation:
+          type: number
+          format: double
+          nullable: true
+        rain:
+          type: number
+          format: double
+          nullable: true
+        showers:
+          type: number
+          format: double
+          nullable: true
+        snowfall:
+          type: number
+          format: double
+          nullable: true
+        weather_code:
+          type: integer
+          description: WMO Weather interpretation code (`0`–`99`).
+          nullable: true
+        cloud_cover:
+          type: number
+          format: double
+          nullable: true
+        pressure_msl:
+          type: number
+          format: double
+          nullable: true
+        surface_pressure:
+          type: number
+          format: double
+          nullable: true
+        wind_speed_10m:
+          type: number
+          format: double
+          nullable: true
+        wind_direction_10m:
+          type: number
+          format: double
+          nullable: true
+        wind_gusts_10m:
+          type: number
+          format: double
+          nullable: true
+      additionalProperties:
+        oneOf:
+          - type: number
+            nullable: true
+          - type: string
+            nullable: true
+
+    HourlySeries:
+      type: object
+      description: Parallel hourly arrays indexed by `time`. Every requested variable array has the same element count as `time`.
+      required:
+        - time
+      properties:
+        time:
+          type: array
+          items:
+            $ref: "#/components/schemas/TimestampValue"
+        temperature_2m:
+          $ref: "#/components/schemas/NumericSeries"
+        relative_humidity_2m:
+          $ref: "#/components/schemas/NumericSeries"
+        dew_point_2m:
+          $ref: "#/components/schemas/NumericSeries"
+        apparent_temperature:
+          $ref: "#/components/schemas/NumericSeries"
+        precipitation_probability:
+          $ref: "#/components/schemas/NumericSeries"
+        precipitation:
+          $ref: "#/components/schemas/NumericSeries"
+        rain:
+          $ref: "#/components/schemas/NumericSeries"
+        showers:
+          $ref: "#/components/schemas/NumericSeries"
+        snowfall:
+          $ref: "#/components/schemas/NumericSeries"
+        weather_code:
+          type: array
+          items:
+            type: integer
+            nullable: true
+        wind_speed_10m:
+          $ref: "#/components/schemas/NumericSeries"
+        wind_direction_10m:
+          $ref: "#/components/schemas/NumericSeries"
+        wind_gusts_10m:
+          $ref: "#/components/schemas/NumericSeries"
+      additionalProperties:
+        type: array
+        items:
+          oneOf:
+            - type: number
+              nullable: true
+            - type: string
+              nullable: true
+
+    DailySeries:
+      type: object
+      description: Parallel daily aggregated arrays indexed by calendar date (or UNIX timestamp) in `time`.
+      required:
+        - time
+      properties:
+        time:
+          type: array
+          items:
+            $ref: "#/components/schemas/TimestampValue"
+        weather_code:
+          type: array
+          items:
+            type: integer
+            nullable: true
+        temperature_2m_max:
+          $ref: "#/components/schemas/NumericSeries"
+        temperature_2m_min:
+          $ref: "#/components/schemas/NumericSeries"
+        apparent_temperature_max:
+          $ref: "#/components/schemas/NumericSeries"
+        apparent_temperature_min:
+          $ref: "#/components/schemas/NumericSeries"
+        sunrise:
+          type: array
+          items:
+            $ref: "#/components/schemas/TimestampValue"
+        sunset:
+          type: array
+          items:
+            $ref: "#/components/schemas/TimestampValue"
+        precipitation_sum:
+          $ref: "#/components/schemas/NumericSeries"
+        precipitation_probability_max:
+          $ref: "#/components/schemas/NumericSeries"
+        wind_speed_10m_max:
+          $ref: "#/components/schemas/NumericSeries"
+      additionalProperties:
+        type: array
+        items:
+          oneOf:
+            - type: number
+              nullable: true
+            - type: string
+              nullable: true
+
+    ForecastResponse:
+      type: object
+      description: Single-location forecast payload containing resolved grid coordinates, timezone metadata, unit maps, and requested weather series.
+      required:
+        - latitude
+        - longitude
+        - generationtime_ms
+        - utc_offset_seconds
+        - timezone
+        - timezone_abbreviation
+        - elevation
+      properties:
+        latitude:
+          type: number
+          format: double
+          description: Resolved WGS84 latitude of the weather model grid cell center.
+          example: 52.512604
+        longitude:
+          type: number
+          format: double
+          description: Resolved WGS84 longitude of the weather model grid cell center.
+          example: 13.419517
+        generationtime_ms:
+          type: number
+          format: double
+          description: Server-side forecast computation latency in milliseconds.
+          example: 0.3838539123535156
+        utc_offset_seconds:
+          type: integer
+          description: Applied offset from UTC in seconds (e.g., `3600` for `GMT+1`).
+          example: 3600
+        timezone:
+          type: string
+          description: Resolved IANA time zone name or `GMT`.
+          example: Europe/Berlin
+        timezone_abbreviation:
+          type: string
+          description: Short time zone offset label (e.g., `GMT+1`, `CEST`, `GMT`).
+          example: GMT+1
+        elevation:
+          type: number
+          format: double
+          description: Elevation in meters above sea level used for vertical downscaling.
+          example: 38.0
+        location_id:
+          type: integer
+          minimum: 0
+          description: Zero-based index present on elements `1..N-1` inside multi-coordinate batch responses.
+          example: 1
+        current_units:
+          $ref: "#/components/schemas/UnitsMap"
+        current:
+          $ref: "#/components/schemas/CurrentConditions"
+        hourly_units:
+          $ref: "#/components/schemas/UnitsMap"
+        hourly:
+          $ref: "#/components/schemas/HourlySeries"
+        daily_units:
+          $ref: "#/components/schemas/UnitsMap"
+        daily:
+          $ref: "#/components/schemas/DailySeries"
+
+    MultiLocationForecastResponse:
+      type: array
+      description: Top-level JSON array returned when multiple comma-separated coordinates are passed to `latitude` and `longitude`.
+      minItems: 2
+      items:
+        $ref: "#/components/schemas/ForecastResponse"
+
+    ErrorResponse:
+      type: object
+      description: Standard JSON error envelope returned by Open-Meteo across `400`, `404`, and `429` error statuses.
+      required:
+        - error
+        - reason
+      properties:
+        error:
+          type: boolean
+          enum:
+            - true
+          description: Always `true` when an error occurs.
+          example: true
+        reason:
+          type: string
+          description: Human-readable diagnostic message explaining the invalid parameter, coordinate bound, or rate-limit condition.
+          example: "Latitude must be in range of -90 to 90°. Given: 120.0."
+      additionalProperties: false

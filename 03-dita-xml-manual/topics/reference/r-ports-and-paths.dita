@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE reference PUBLIC "-//OASIS//DTD DITA Reference//EN" "reference.dtd">
+<reference id="r-ports-and-paths" xml:lang="en-US">
+  <title>Network Ports, Systemd Units, and Configuration Paths</title>
+  <shortdesc>Quick-reference tables of default ports, systemd services, and filesystem paths on <keyword keyref="os-name"/> (Manual v<keyword keyref="manual-version"/>).</shortdesc>
+  <refbody>
+    <section id="ports-table-section">
+      <title>Default Network Ports</title>
+      <table frame="all" rowsep="1" colsep="1">
+        <title>Headless Server Network Ports</title>
+        <tgroup cols="4">
+          <colspec colname="c1" colwidth="15%"/>
+          <colspec colname="c2" colwidth="16%"/>
+          <colspec colname="c3" colwidth="28%"/>
+          <colspec colname="c4" colwidth="41%"/>
+          <thead>
+            <row>
+              <entry>Port / Protocol</entry>
+              <entry>Direction</entry>
+              <entry>Service Unit</entry>
+              <entry>Operational Role</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><codeph><keyword keyref="ssh-port"/>/TCP</codeph></entry>
+              <entry>Inbound</entry>
+              <entry><codeph>ssh.service</codeph></entry>
+              <entry>Encrypted administrative shell (<keyword keyref="ssh-key-type"/> key authentication).</entry>
+            </row>
+            <row>
+              <entry><codeph>5353/UDP</codeph></entry>
+              <entry>LAN Multicast</entry>
+              <entry><codeph>avahi-daemon.service</codeph></entry>
+              <entry>Resolves <codeph>&lt;hostname&gt;.local</codeph> addresses on local networks without central DNS.</entry>
+            </row>
+            <row>
+              <entry><codeph>123/UDP</codeph></entry>
+              <entry>Outbound</entry>
+              <entry><codeph>systemd-timesyncd.service</codeph></entry>
+              <entry>Synchronizes system clock with upstream NTP pools at boot and runtime.</entry>
+            </row>
+            <row>
+              <entry><codeph>443/TCP</codeph></entry>
+              <entry>Outbound</entry>
+              <entry><codeph>apt-daily-upgrade.timer</codeph></entry>
+              <entry>Downloads signed Debian and Raspberry Pi OS security packages over HTTPS.</entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+
+    <section id="paths-table-section">
+      <title>Critical Configuration Paths</title>
+      <table frame="all" rowsep="1" colsep="1">
+        <title>System Configuration Paths (<keyword keyref="os-name"/>)</title>
+        <tgroup cols="2">
+          <colspec colname="c1" colwidth="44%"/>
+          <colspec colname="c2" colwidth="56%"/>
+          <thead>
+            <row>
+              <entry>Filesystem Path</entry>
+              <entry>Purpose</entry>
+            </row>
+          </thead>
+          <tbody>
+            <row>
+              <entry><filepath>/boot/firmware/config.txt</filepath></entry>
+              <entry>Firmware hardware parameters, memory splits, and Device Tree overlays (Bookworm boot mount point).</entry>
+            </row>
+            <row>
+              <entry><filepath>/etc/ssh/sshd_config.d/99-hardening.conf</filepath></entry>
+              <entry>Upgrade-safe drop-in policy disabling root login and password authentication.</entry>
+            </row>
+            <row>
+              <entry><filepath>~/.ssh/authorized_keys</filepath></entry>
+              <entry>Authorized <keyword keyref="ssh-key-type"/> public keys permitted to sign in as the administrative user.</entry>
+            </row>
+            <row>
+              <entry><filepath>/etc/ufw/user.rules</filepath></entry>
+              <entry>Persistent IPv4 firewall rules managed by <cmdname>ufw</cmdname>.</entry>
+            </row>
+            <row>
+              <entry><filepath>/etc/apt/apt.conf.d/50unattended-upgrades</filepath></entry>
+              <entry>Repository origins, package blacklists, and reboot policies for automated security updates.</entry>
+            </row>
+          </tbody>
+        </tgroup>
+      </table>
+    </section>
+  </refbody>
+</reference>

@@ -1,0 +1,138 @@
+{
+  "base_tag": "v2.1.5",
+  "head_tag": "v2.1.6",
+  "compare_url": "https://github.com/syncthing/syncthing/compare/v2.1.5...v2.1.6",
+  "total_commits": 13,
+  "commits": [
+    {
+      "sha": "466857ae7a12671ab9b41140b9399c516497335f",
+      "short_sha": "466857ae",
+      "date": "2026-09-12T09:09:59Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "fix(model): introducers should not be able to add themselves to folders (#10880)",
+      "message": "fix(model): introducers should not be able to add themselves to folders (#10880)\n\nAs documented and intended, introducers should be able to vouch for\nfolders shared with them, but not other folders.\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/466857ae7a12671ab9b41140b9399c516497335f"
+    },
+    {
+      "sha": "ece726ce7eea96b827fd88f9fcb7f1c7e76eef36",
+      "short_sha": "ece726ce",
+      "date": "2026-09-12T09:10:39Z",
+      "author_name": "Tomasz Wilczyński",
+      "author_login": "tomasz1986",
+      "subject": "fix(gui): add accessible labels to buttons in Edit Device modal (fixes #10873) (#10874)",
+      "message": "fix(gui): add accessible labels to buttons in Edit Device modal (fixes #10873) (#10874)\n\nfix(gui): add accessible labels to buttons in Edit Device modal (fixes\n#10873)\n\nCurrently, the buttons show text on mouse hover or keyboard focus, but\nthey are inaccessible to screen readers due to a lack of any readable\nlabels.\n\nHowever, there is not enough space to add full-length textual labels\nthat would be visible to everyone. Therefore, add only aria labels for\nscreen readers, while keyboard and mouse users can still learn their\nfunction via the tooltips.\n\nSigned-off-by: Tomasz Wilczyński <twilczynski@naver.com>\n\nSigned-off-by: Tomasz Wilczyński <twilczynski@naver.com>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/ece726ce7eea96b827fd88f9fcb7f1c7e76eef36"
+    },
+    {
+      "sha": "813863cdf4e62e157651e00bf436be401f16f0c3",
+      "short_sha": "813863cd",
+      "date": "2026-09-12T08:14:08Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "doc: simplify security reporting note",
+      "message": "doc: simplify security reporting note\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/813863cdf4e62e157651e00bf436be401f16f0c3"
+    },
+    {
+      "sha": "849798cfc0196d7970bda644525a88e4bca38324",
+      "short_sha": "849798cf",
+      "date": "2026-09-14T03:53:07Z",
+      "author_name": "Syncthing Release Automation",
+      "author_login": "st-release",
+      "subject": "chore(gui, man, authors): update docs, translations, and contributors",
+      "message": "chore(gui, man, authors): update docs, translations, and contributors",
+      "html_url": "https://github.com/syncthing/syncthing/commit/849798cfc0196d7970bda644525a88e4bca38324"
+    },
+    {
+      "sha": "bb19c017ae672b766338e21ab8c4d8ef6024fae3",
+      "short_sha": "bb19c017",
+      "date": "2026-09-14T12:46:03Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "fix(model): properly error out when a temp file can't be created (#10883)",
+      "message": "fix(model): properly error out when a temp file can't be created (#10883)\n\nSuch as when the base filename contains a character disallowed on the\ncurrent filesystem...\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/bb19c017ae672b766338e21ab8c4d8ef6024fae3"
+    },
+    {
+      "sha": "e7b8efb4109af70c04d185556fca1270ab5fd147",
+      "short_sha": "e7b8efb4",
+      "date": "2026-09-22T12:32:44Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "fix: disable keepalive on most outgoing HTTP connections (#10891)",
+      "message": "fix: disable keepalive on most outgoing HTTP connections (#10891)\n\nWhere we don't expect connection reuse for further requests this reduces\nthe number of open connection server-side.\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/e7b8efb4109af70c04d185556fca1270ab5fd147"
+    },
+    {
+      "sha": "5c0a725b8273d35a80546100548ac92bae7f11a1",
+      "short_sha": "5c0a725b",
+      "date": "2026-09-22T12:47:41Z",
+      "author_name": "Shablone",
+      "author_login": "Shablone",
+      "subject": "fix(monitor): continue log writes when stdout is unavailable on detached Windows consoles (fixes #10882) (#10889)",
+      "message": "fix(monitor): continue log writes when stdout is unavailable on detached Windows consoles (fixes #10882) (#10889)\n\n### Purpose\n\n#10726 introduces a problematic side effect which only surfaced recently\nin #10882:\nOn Windows 24H2 stdout will be invalid when Syncthing is started\ndetached from a console. This caused the monitors logwriter to fail\nsilently before it writes it a log file.\nThis PR fixes this by letting the multiwriter continue even after\nfailing on stdout.\n\n### Testing\n\n#10882 can be reproduced without this PRs commit. With this PR logging\ndoes work again.\nFollowing scenarios are tested in which the logfile will be written\nagain\n-console: syncthing.exe\n-console: start \"\" syncthing.exe\n-console: start \"\" syncthing.exe serve --log-file=path\n-explorer: double click\n\n\n`go test ./lib/osutil ` checks if the introduced tolerantMultiWriter\nwrites to all targets even on errors.\n\n---------\n\nSigned-off-by: Elias <1elias.bauer@gmail.com>\nCo-authored-by: Elias <1elias.bauer@gmail.com>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/5c0a725b8273d35a80546100548ac92bae7f11a1"
+    },
+    {
+      "sha": "94c3c1cdef718d568686620cbff268eeaaf2c87d",
+      "short_sha": "94c3c1cd",
+      "date": "2026-09-22T12:50:39Z",
+      "author_name": "Giridhar",
+      "author_login": "giri256",
+      "subject": "fix(gui): improve header and button color contrast (fixes #10488) (#10815)",
+      "message": "fix(gui): improve header and button color contrast (fixes #10488) (#10815)\n\n### Purpose\n\nImprove the contrast of semantic request-dialog headers and buttons in\nthe light, dark, and black GUI themes.\n\nThe light theme keeps its bright semantic colors and uses black text for\nsuccess, warning, and danger alerts plus success/warning buttons. Danger\nbuttons use the existing darker red with white text. The dark themes use\ndarker success, warning, and danger backgrounds with white text.\n\nThe lowest enabled-state contrast ratio is 4.509:1, meeting WCAG AA for\nnormal text.\n\n### Testing\n\n- `go run build.go assets`\n- `go run build.go build syncthing`\n- `git diff --check`\n- Checked the base and interactive semantic color pairs with a WCAG\ncontrast calculation; all enabled states are at least 4.5:1.\n- Loaded the generated GUI assets in Chromium and verified the computed\nforeground/background colors for success, warning, and danger alerts and\nbuttons in both light and dark themes.\n\n### Screenshots\n\nRendered light and dark fixtures locally to verify the complete alert\nand button combinations. The computed colors matched the intended theme\nrules and no clipping or layout changes were introduced.\n\n### Documentation\n\nNo documentation changes are required; this only corrects existing theme\ncolors.\n\nSigned-off-by: Giridhar <giridharpavan593@gmail.com>\nCo-authored-by: Giridhar <giridharpavan593@gmail.com>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/94c3c1cdef718d568686620cbff268eeaaf2c87d"
+    },
+    {
+      "sha": "b223f729c63561a6e9e08e3f66c3284e207eb443",
+      "short_sha": "b223f729",
+      "date": "2026-09-28T03:57:45Z",
+      "author_name": "Syncthing Release Automation",
+      "author_login": "st-release",
+      "subject": "chore(gui, man, authors): update docs, translations, and contributors",
+      "message": "chore(gui, man, authors): update docs, translations, and contributors",
+      "html_url": "https://github.com/syncthing/syncthing/commit/b223f729c63561a6e9e08e3f66c3284e207eb443"
+    },
+    {
+      "sha": "9bb4747df2f757c84ae3fbe78c5965a8c3bc76a7",
+      "short_sha": "9bb4747d",
+      "date": "2026-09-30T05:53:20Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "fix(watchaggregator): properly convert floating-point time duration (fixes #10899) (#10900)",
+      "message": "fix(watchaggregator): properly convert floating-point time duration (fixes #10899) (#10900)\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/9bb4747df2f757c84ae3fbe78c5965a8c3bc76a7"
+    },
+    {
+      "sha": "05b6704ef5080b8013c690b83b831d0dbedca5a0",
+      "short_sha": "05b6704e",
+      "date": "2026-09-30T07:05:59Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "fix: use global short lived HTTP client with proper HTTP/2 support (#10901)",
+      "message": "fix: use global short lived HTTP client with proper HTTP/2 support (#10901)\n\nIn e7b8efb41 I disabled keepalives in several HTTP clients, which\ninadvertently also disabled HTTP/2. However, the TLS setup announced h2\nas a supported protocol, which caused confusion. This fixes that, and\nmakes sure to use the same client in all relevant places.\n\nThe old option to do usage reporting posts with InsecureSkipVerify goes\naway -- nobody should have ever used it.\n\n---------\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/05b6704ef5080b8013c690b83b831d0dbedca5a0"
+    },
+    {
+      "sha": "7ad73b408adc792cabeed41d89a37b93e2bd84d0",
+      "short_sha": "7ad73b40",
+      "date": "2026-10-04T06:16:09Z",
+      "author_name": "Jakob Borg",
+      "author_login": "calmh",
+      "subject": "fix: remove unnecessary delay in index transmission (#10908)",
+      "message": "fix: remove unnecessary delay in index transmission (#10908)\n\nPrior to refactoring, this delay kicked in once all batches were sent.\nNow, it came between each batch. Fix that.\n\n---------\n\nSigned-off-by: Jakob Borg <jakob@kastelo.net>",
+      "html_url": "https://github.com/syncthing/syncthing/commit/7ad73b408adc792cabeed41d89a37b93e2bd84d0"
+    },
+    {
+      "sha": "4461a1ce354d3990660966ad70176e00246adb61",
+      "short_sha": "4461a1ce",
+      "date": "2026-10-05T04:03:55Z",
+      "author_name": "Syncthing Release Automation",
+      "author_login": "st-release",
+      "subject": "chore(gui, man, authors): update docs, translations, and contributors",
+      "message": "chore(gui, man, authors): update docs, translations, and contributors",
+      "html_url": "https://github.com/syncthing/syncthing/commit/4461a1ce354d3990660966ad70176e00246adb61"
+    }
+  ]
+}

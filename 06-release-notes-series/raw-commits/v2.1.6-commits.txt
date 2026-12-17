@@ -1,0 +1,18 @@
+# Raw GitHub Commit Log: syncthing/syncthing (v2.1.5...v2.1.6)
+# Release Published: 2026-10-06T06:08:27Z
+# Release URL: https://github.com/syncthing/syncthing/releases/tag/v2.1.6
+# Total Commits: 13
+
+466857ae | 2026-09-12 | calmh | fix(model): introducers should not be able to add themselves to folders (#10880)
+ece726ce | 2026-09-12 | tomasz1986 | fix(gui): add accessible labels to buttons in Edit Device modal (fixes #10873) (#10874)
+813863cd | 2026-09-12 | calmh | doc: simplify security reporting note
+849798cf | 2026-09-14 | st-release | chore(gui, man, authors): update docs, translations, and contributors
+bb19c017 | 2026-09-14 | calmh | fix(model): properly error out when a temp file can't be created (#10883)
+e7b8efb4 | 2026-09-22 | calmh | fix: disable keepalive on most outgoing HTTP connections (#10891)
+5c0a725b | 2026-09-22 | Shablone | fix(monitor): continue log writes when stdout is unavailable on detached Windows consoles (fixes #10882) (#10889)
+94c3c1cd | 2026-09-22 | giri256 | fix(gui): improve header and button color contrast (fixes #10488) (#10815)
+b223f729 | 2026-09-28 | st-release | chore(gui, man, authors): update docs, translations, and contributors
+9bb4747d | 2026-09-30 | calmh | fix(watchaggregator): properly convert floating-point time duration (fixes #10899) (#10900)
+05b6704e | 2026-09-30 | calmh | fix: use global short lived HTTP client with proper HTTP/2 support (#10901)
+7ad73b40 | 2026-10-04 | calmh | fix: remove unnecessary delay in index transmission (#10908)
+4461a1ce | 2026-10-05 | st-release | chore(gui, man, authors): update docs, translations, and contributors

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>doccheck — Documentation Automation Utility Reference</title>
+  <style>
+    :root {
+      --bg: #f8fafc; --surface: #ffffff; --ink: #0f172a; --muted: #475569;
+      --accent: #0369a1; --navy: #0f2942; --border: #cbd5e1; --code-bg: #0f172a; --code-ink: #e2e8f0;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120; --surface: #111827; --ink: #f1f5f9; --muted: #94a3b8;
+        --accent: #38bdf8; --navy: #0284c7; --border: #334155; --code-bg: #020617; --code-ink: #e2e8f0;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: var(--font-sans); background: var(--bg); color: var(--ink); line-height: 1.62;
+    }
+    .topbar {
+      background: #0f2942; color: #ffffff; padding: 14px 20px; border-bottom: 3px solid #0284c7;
+    }
+    .topbar-inner {
+      max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .topbar a { color: #bae6fd; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+    .topbar a:hover { text-decoration: underline; }
+    main {
+      max-width: 960px; margin: 24px auto 48px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 28px 32px;
+    }
+    h1 { margin-top: 0; font-size: 1.75rem; border-bottom: 2px solid var(--accent); padding-bottom: 8px; }
+    h2 { margin-top: 2rem; font-size: 1.32rem; color: var(--accent); border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+    h3 { margin-top: 1.35rem; font-size: 1.06rem; }
+    a { color: var(--accent); }
+    code {
+      font-family: var(--font-mono); font-size: 0.88em; background: color-mix(in srgb, var(--border) 35%, transparent);
+      padding: 0.12em 0.36em; border-radius: 4px;
+    }
+    pre.code-block {
+      background: var(--code-bg); color: var(--code-ink); padding: 14px 16px; border-radius: 8px;
+      overflow-x: auto; font-size: 0.85rem; line-height: 1.48; border: 1px solid #334155;
+    }
+    pre.code-block code { background: none; padding: 0; color: inherit; font-size: inherit; }
+    .table-wrap { overflow-x: auto; margin: 14px 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+    thead th { background: #0f2942; color: #ffffff; }
+    tbody tr:nth-child(even) { background: color-mix(in srgb, var(--border) 18%, transparent); }
+    blockquote {
+      margin: 14px 0; padding: 10px 14px; border-left: 4px solid var(--accent);
+      background: color-mix(in srgb, var(--accent) 10%, transparent); border-radius: 0 6px 6px 0;
+    }
+    hr { border: 0; border-top: 1px solid var(--border); margin: 22px 0; }
+    @media (max-width: 640px) { main { padding: 18px 16px; margin: 12px; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <strong>08-doc-automation-utility · doccheck CLI Reference</strong>
+      <a href="../../index.html#software">&larr; Back to Portfolio Hub</a>
+    </div>
+  </header>
+  <main>
+    <h1 id="doccheck-documentation-link-heading-table-cli-utility-08-doc-automation-utility"><code>doccheck</code> — Documentation Link, Heading &amp; Table CLI Utility (<code>08-doc-automation-utility/</code>)</h1>
+<h2 id="case-study">Case Study</h2>
+<h3 id="project-goal-audience">Project Goal &amp; Audience</h3>
+<p>Provide technical writers, documentation engineers, and CI maintainers with a zero-runtime-dependency Python CLI (<code>doccheck</code>) that detects broken links, missing anchors, and heading skips across Markdown and DITA XML repositories while converting CSV data into Markdown or OASIS DITA CALS tables.</p>
+<h3 id="scope-ownership">Scope &amp; Ownership</h3>
+<p>Designed and implemented the <code>doccheck</code> Python package (<code>pyproject.toml</code>, <code>src/doccheck/</code>), sample Markdown, DITA 1.3 XML, and CSV fixtures (<code>samples/</code>), a nineteen-test <code>pytest</code> suite (<code>tests/</code>), and this CLI reference guide verified against live executions on <code>../01-docs-as-code-portal/</code>.</p>
+<h3 id="tools-workflow">Tools &amp; Workflow</h3>
+<p>Built exclusively on Python 3.10+ standard library modules (<code>argparse</code>, <code>csv</code>, <code>urllib</code>, <code>xml.parsers.expat</code>, <code>concurrent.futures</code>), executed nineteen <code>pytest</code> unit and integration tests inside an isolated <code>.venv</code> (including an ephemeral local HTTP server testing <code>HEAD</code>-to-<code>GET</code> fallback), and verified every flag against <code>--help</code>.</p>
+<h3 id="key-editorial-decisions">Key Editorial Decisions</h3>
+<p>Scoped fenced and inline code spans out of Markdown scanning to prevent false link alerts, surfaced exact <code>file:line: [RULE_ID]</code> diagnostics with deterministic CI exit codes (<code>0</code>, <code>1</code>, <code>2</code>), and organized reference tables separately for <code>scan</code> options, <code>csv2table</code> options, rule IDs, and runtime errors.</p>
+<h3 id="deliverable-links">Deliverable Links</h3>
+<ul><li>Package &amp; CLI Source: <a href="./pyproject.toml"><code>pyproject.toml</code></a>, <a href="./src/doccheck/cli.py"><code>src/doccheck/cli.py</code></a>, <a href="./src/doccheck/scanner.py"><code>src/doccheck/scanner.py</code></a>, <a href="./src/doccheck/csv_converter.py"><code>src/doccheck/csv_converter.py</code></a></li><li>Samples &amp; Tests: <a href="./samples/tables/cli-exit-codes.csv"><code>samples/</code></a>, <a href="./tests/test_scanner.py"><code>tests/</code></a></li></ul>
+<hr>
+<h2 id="1-installation-quick-verification">1. Installation &amp; Quick Verification</h2>
+<p><code>doccheck</code> requires <strong>Python 3.10+</strong> and uses zero third-party runtime packages (<code>pytest</code> is optional for running the test suite).</p>
+<p>=== &quot;Linux / macOS&quot;</p>
+<pre class="code-block" data-lang="bash"><code>cd 08-doc-automation-utility
+python3 -m venv .venv
+./.venv/bin/pip install -e &quot;.[dev]&quot;
+./.venv/bin/doccheck --version
+./.venv/bin/pytest</code></pre>
+<p>=== &quot;Windows (PowerShell)&quot;</p>
+<pre class="code-block" data-lang="powershell"><code>cd 08-doc-automation-utility
+python -m venv .venv
+.\.venv\Scripts\pip install -e &quot;.[dev]&quot;
+.\.venv\Scripts\doccheck --version
+.\.venv\Scripts\pytest</code></pre>
+<p>Expected version output:</p>
+<pre class="code-block" data-lang="text"><code>doccheck 0.1.0</code></pre>
+<hr>
+<h2 id="2-cli-subcommands-flag-reference">2. CLI Subcommands &amp; Flag Reference</h2>
+<pre class="code-block" data-lang="text"><code>doccheck [--version] [-h] {scan,csv2table} ...</code></pre>
+<h3 id="doccheck-scan-path-options"><code>doccheck scan &lt;path&gt;</code> Options</h3>
+<p>Recursively scans Markdown (<code>.md</code>, <code>.markdown</code>) and XML/DITA (<code>.xml</code>, <code>.dita</code>, <code>.ditamap</code>) files for broken internal/external links, missing heading slugs or XML <code>@id</code> anchors, malformed XML, and heading hierarchy violations.</p>
+<div class="table-wrap"><table><thead><tr><th>Argument / Flag</th><th>Value / Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>path</code></td><td><code>PATH</code> <em>(required)</em></td><td>—</td><td>Target directory or single file path to scan.</td></tr><tr><td><code>--check-external</code></td><td><code>flag</code></td><td><code>False</code></td><td>Probe <code>http://</code> and <code>https://</code> URLs concurrently via <code>HEAD</code> with automatic <code>GET</code> fallback on HTTP <code>400</code>/<code>403</code>/<code>404</code>/<code>405</code>/<code>501</code>.</td></tr><tr><td><code>--timeout SECONDS</code></td><td><code>float</code></td><td><code>10.0</code></td><td>Per-request network timeout in seconds when <code>--check-external</code> is enabled (<code>&gt; 0</code>).</td></tr><tr><td><code>--max-workers N</code></td><td><code>int</code></td><td><code>4</code></td><td>Concurrent worker threads used for deduplicated external URL probes (<code>&gt;= 1</code>).</td></tr><tr><td><code>--allow-multiple-h1</code></td><td><code>flag</code></td><td><code>False</code></td><td>Suppress <code>MULTIPLE_H1</code> when a single Markdown file intentionally contains multiple <code>#</code> headings.</td></tr><tr><td><code>--exclude GLOB</code></td><td><code>string</code> <em>(repeatable)</em></td><td><code>[]</code></td><td>Exclude relative file paths or basenames matching <code>GLOB</code> (for example, <code>--exclude &quot;style-guide.md&quot;</code>).</td></tr><tr><td><code>--no-default-excludes</code></td><td><code>flag</code></td><td><code>False</code></td><td>Disable built-in directory exclusions (<code>.git</code>, <code>.venv</code>, <code>venv</code>, <code>node_modules</code>, <code>__pycache__</code>, <code>site</code>, <code>dist</code>, <code>build</code>, <code>.cache</code>).</td></tr><tr><td><code>--format {text,json}</code></td><td><code>enum</code></td><td><code>text</code></td><td>Render human-readable <code>text</code> lines or structured <code>json</code> report output for CI artifacts.</td></tr><tr><td><code>-o FILE</code>, <code>--output FILE</code></td><td><code>PATH</code></td><td><code>stdout</code></td><td>Write the rendered scan report to <code>FILE</code> instead of standard output.</td></tr></tbody></table></div>
+<h3 id="doccheck-csv2table-csv-file-options"><code>doccheck csv2table &lt;csv_file&gt;</code> Options</h3>
+<p>Transforms a delimited CSV file (or <code>-</code> from <code>stdin</code>) into a padded GitHub-Flavored Markdown table or a well-formed OASIS DITA 1.3 CALS XML <code>&lt;table&gt;</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Argument / Flag</th><th>Value / Type</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><code>csv_file</code></td><td>`PATH \</td><td>-` <em>(required)</em></td><td>—</td><td>Path to input <code>.csv</code> file, or <code>-</code> to read CSV content from standard input.</td></tr><tr><td><code>-t</code>, <code>--to {markdown,dita}</code></td><td><code>enum</code></td><td><code>markdown</code></td><td>Target table format: GitHub-Flavored <code>markdown</code> or OASIS DITA 1.3 CALS XML (<code>dita</code>).</td></tr><tr><td><code>-o FILE</code>, <code>--output FILE</code></td><td><code>PATH</code></td><td><code>stdout</code></td><td>Write generated table markup to <code>FILE</code> instead of standard output.</td></tr><tr><td><code>--delimiter CHAR</code></td><td><code>char</code></td><td><code>,</code></td><td>Single-character CSV field delimiter (for example, <code>;</code> or <code>\t</code>).</td></tr><tr><td><code>--align LIST</code></td><td><code>string</code></td><td>All <code>left</code></td><td>Comma-separated column alignments (<code>left</code>, <code>center</code>, <code>right</code>) matching exact CSV column count.</td></tr><tr><td><code>--title TEXT</code></td><td><code>string</code></td><td>Omitted</td><td>Adds <code>&lt;title&gt;TEXT&lt;/title&gt;</code> inside DITA <code>&lt;table&gt;</code> or a bold <code>**TEXT**</code> caption above Markdown output.</td></tr><tr><td><code>--table-id ID</code></td><td><code>string</code></td><td><code>tbl_&lt;stem&gt;</code></td><td>Sets the sanitized XML <code>id</code> attribute on DITA <code>&lt;table&gt;</code> elements (defaults to <code>tbl_&lt;filename&gt;</code>).</td></tr></tbody></table></div>
+<h3 id="process-exit-codes">Process Exit Codes</h3>
+<div class="table-wrap"><table><thead><tr><th>Exit Code</th><th>Meaning</th><th>CI Pipeline Interpretation</th></tr></thead><tbody><tr><td><code>0</code></td><td>Success (<code>0</code> scan findings, or CSV table converted cleanly)</td><td>Pass job step</td></tr><tr><td><code>1</code></td><td>Validation failure (<code>1</code> or more link, anchor, XML, or heading findings)</td><td>Fail PR quality gate and display <code>file:line</code> report</td></tr><tr><td><code>2</code></td><td>CLI usage error, missing input path, malformed CSV row count, or unwritable <code>-o</code> path</td><td>Fix pipeline command invocation or input file</td></tr></tbody></table></div>
+<hr>
+<h2 id="3-verified-input-output-examples">3. Verified Input &amp; Output Examples</h2>
+<p>Every command and output block below was executed locally using <code>doccheck 0.1.0</code>.</p>
+<h3 id="example-a-clean-mixed-markdown-dita-xml-directory-exit-code-0">Example A: Clean Mixed Markdown + DITA XML Directory (<code>Exit Code 0</code>)</h3>
+<pre class="code-block" data-lang="bash"><code>doccheck scan samples/clean-docs</code></pre>
+<pre class="code-block" data-lang="text"><code>doccheck scan target: samples\clean-docs
+Scanned 3 file(s) (2 Markdown, 1 XML/DITA) | Headings: 8 | Internal links: 8 | External links: 0
+Result: PASS (0 issues found)</code></pre>
+<h3 id="example-b-defective-markdown-dita-xml-sample-audit-exit-code-1">Example B: Defective Markdown + DITA XML Sample Audit (<code>Exit Code 1</code>)</h3>
+<pre class="code-block" data-lang="bash"><code>doccheck scan samples/defective-docs</code></pre>
+<pre class="code-block" data-lang="text"><code>doccheck scan target: samples\defective-docs
+Scanned 2 file(s) (1 Markdown, 1 XML/DITA) | Headings: 5 | Internal links: 4 | External links: 0
+Result: FAIL (7 issue(s) found)
+
+  broken-guide.md:5: [HEADING_SKIP] Heading level jumped from H1 to H3 (&#x27;Skipped H2 Directly to H3&#x27;); expected H2 or shallower.
+  broken-guide.md:9: [MULTIPLE_H1] Multiple H1 headings in one document (&#x27;Duplicate Top-Level H1&#x27;).
+  broken-guide.md:11: [BROKEN_ANCHOR] Anchor &#x27;#section-does-not-exist&#x27; not found in &#x27;broken-guide.md&#x27;.
+  broken-guide.md:11: [BROKEN_INTERNAL_LINK] Target path does not exist: &#x27;./deleted-architecture.md&#x27;.
+  broken-topic.dita:6: [EMPTY_XML_TITLE] &lt;title&gt; element is empty.
+  broken-topic.dita:7: [BROKEN_ANCHOR] XML/DITA ID &#x27;#ha_cluster/nonexistent_id&#x27; not found in &#x27;broken-topic.dita&#x27;.
+  broken-topic.dita:7: [BROKEN_INTERNAL_LINK] Target path does not exist: &#x27;missing-runbook.dita&#x27;.</code></pre>
+<h3 id="example-c-real-cross-project-audit-against-01-docs-as-code-portal">Example C: Real Cross-Project Audit Against <code>../01-docs-as-code-portal/</code></h3>
+<ol><li>1. Scanning the nine authored Syncthing portal topics (<code>../01-docs-as-code-portal/docs</code>):</li></ol>
+<pre class="code-block" data-lang="bash"><code>    doccheck scan ../01-docs-as-code-portal/docs</code></pre>
+<pre class="code-block" data-lang="text"><code>    doccheck scan target: ..\01-docs-as-code-portal\docs
+    Scanned 9 file(s) (9 Markdown, 0 XML/DITA) | Headings: 67 | Internal links: 26 | External links: 0
+    Result: PASS (0 issues found)</code></pre>
+<ol><li>2. Scanning the entire <code>../01-docs-as-code-portal</code> root directory uncovers a real CommonMark nested-fence edge case in <code>style-guide.md</code> (where a 3-backtick <code> </code>`<code>markdown </code> template encloses an inner 3-backtick <code> </code>`<code>bash </code> block, exposing placeholder link <code>../reference/&lt;target&gt;.md</code> on line 56), and excluding that template file restores a clean CI pass:</li></ol>
+<pre class="code-block" data-lang="bash"><code>    doccheck scan ../01-docs-as-code-portal</code></pre>
+<pre class="code-block" data-lang="text"><code>    doccheck scan target: ..\01-docs-as-code-portal
+    Scanned 13 file(s) (13 Markdown, 0 XML/DITA) | Headings: 96 | Internal links: 45 | External links: 0
+    Result: FAIL (1 issue(s) found)
+
+      style-guide.md:56: [BROKEN_INTERNAL_LINK] Target path does not exist: &#x27;../reference/&lt;target&gt;.md&#x27;.</code></pre>
+<pre class="code-block" data-lang="bash"><code>    doccheck scan ../01-docs-as-code-portal --exclude style-guide.md</code></pre>
+<pre class="code-block" data-lang="text"><code>    doccheck scan target: ..\01-docs-as-code-portal
+    Scanned 12 file(s) (12 Markdown, 0 XML/DITA) | Headings: 88 | Internal links: 44 | External links: 0
+    Result: PASS (0 issues found)</code></pre>
+<h3 id="example-d-csv-conversion-to-markdown-oasis-dita-1-3-cals-xml">Example D: CSV Conversion to Markdown &amp; OASIS DITA 1.3 CALS XML</h3>
+<p>Input file (<a href="./samples/tables/cli-exit-codes.csv"><code>samples/tables/cli-exit-codes.csv</code></a>):</p>
+<pre class="code-block" data-lang="csv"><code>Exit Code,Rule / Condition,Retry Policy,Operator Action
+0,Scan passed (0 findings),None,Proceed with static site publish
+1,Link | anchor | heading defect detected,Do not retry,Inspect file:line diagnostics &amp; fix source markup
+2,Invalid CLI flag or unreadable input (&lt;path&gt;),Do not retry,Verify file path &amp; command syntax via doccheck --help</code></pre>
+<ol><li>1. <strong>Convert to aligned Markdown (<code>|</code> pipes escaped automatically):</strong></li></ol>
+<pre class="code-block" data-lang="bash"><code>    doccheck csv2table samples/tables/cli-exit-codes.csv --to markdown --align center,left,center,left</code></pre>
+<pre class="code-block" data-lang="markdown"><code>    | Exit Code | Rule / Condition                              | Retry Policy | Operator Action                                       |
+    | :-------: | :-------------------------------------------- | :----------: | :---------------------------------------------------- |
+    |     0     | Scan passed (0 findings)                      |     None     | Proceed with static site publish                      |
+    |     1     | Link \| anchor \| heading defect detected     | Do not retry | Inspect file:line diagnostics &amp; fix source markup     |
+    |     2     | Invalid CLI flag or unreadable input (&lt;path&gt;) | Do not retry | Verify file path &amp; command syntax via doccheck --help |</code></pre>
+<ol><li>2. <strong>Convert to OASIS DITA 1.3 CALS XML (<code>&amp;</code> and <code>&lt;path&gt;</code> escaped automatically):</strong></li></ol>
+<pre class="code-block" data-lang="bash"><code>    doccheck csv2table samples/tables/cli-exit-codes.csv --to dita --align center,left,center,left --title &quot;doccheck CLI Exit Codes&quot; --table-id tbl_cli_exit_codes</code></pre>
+<pre class="code-block" data-lang="xml"><code>    &lt;table id=&quot;tbl_cli_exit_codes&quot; frame=&quot;all&quot; rowsep=&quot;1&quot; colsep=&quot;1&quot;&gt;
+      &lt;title&gt;doccheck CLI Exit Codes&lt;/title&gt;
+      &lt;tgroup cols=&quot;4&quot;&gt;
+        &lt;colspec colnum=&quot;1&quot; colname=&quot;col1&quot; align=&quot;center&quot;/&gt;
+        &lt;colspec colnum=&quot;2&quot; colname=&quot;col2&quot; align=&quot;left&quot;/&gt;
+        &lt;colspec colnum=&quot;3&quot; colname=&quot;col3&quot; align=&quot;center&quot;/&gt;
+        &lt;colspec colnum=&quot;4&quot; colname=&quot;col4&quot; align=&quot;left&quot;/&gt;
+        &lt;thead&gt;
+          &lt;row&gt;
+            &lt;entry colname=&quot;col1&quot;&gt;Exit Code&lt;/entry&gt;
+            &lt;entry colname=&quot;col2&quot;&gt;Rule / Condition&lt;/entry&gt;
+            &lt;entry colname=&quot;col3&quot;&gt;Retry Policy&lt;/entry&gt;
+            &lt;entry colname=&quot;col4&quot;&gt;Operator Action&lt;/entry&gt;
+          &lt;/row&gt;
+        &lt;/thead&gt;
+        &lt;tbody&gt;
+          &lt;row&gt;
+            &lt;entry colname=&quot;col1&quot;&gt;0&lt;/entry&gt;
+            &lt;entry colname=&quot;col2&quot;&gt;Scan passed (0 findings)&lt;/entry&gt;
+            &lt;entry colname=&quot;col3&quot;&gt;None&lt;/entry&gt;
+            &lt;entry colname=&quot;col4&quot;&gt;Proceed with static site publish&lt;/entry&gt;
+          &lt;/row&gt;
+          &lt;row&gt;
+            &lt;entry colname=&quot;col1&quot;&gt;1&lt;/entry&gt;
+            &lt;entry colname=&quot;col2&quot;&gt;Link | anchor | heading defect detected&lt;/entry&gt;
+            &lt;entry colname=&quot;col3&quot;&gt;Do not retry&lt;/entry&gt;
+            &lt;entry colname=&quot;col4&quot;&gt;Inspect file:line diagnostics &amp;amp; fix source markup&lt;/entry&gt;
+          &lt;/row&gt;
+          &lt;row&gt;
+            &lt;entry colname=&quot;col1&quot;&gt;2&lt;/entry&gt;
+            &lt;entry colname=&quot;col2&quot;&gt;Invalid CLI flag or unreadable input (&amp;lt;path&amp;gt;)&lt;/entry&gt;
+            &lt;entry colname=&quot;col3&quot;&gt;Do not retry&lt;/entry&gt;
+            &lt;entry colname=&quot;col4&quot;&gt;Verify file path &amp;amp; command syntax via doccheck --help&lt;/entry&gt;
+          &lt;/row&gt;
+        &lt;/tbody&gt;
+      &lt;/tgroup&gt;
+    &lt;/table&gt;</code></pre>
+<hr>
+<h2 id="4-diagnostic-rules-common-error-messages">4. Diagnostic Rules &amp; Common Error Messages</h2>
+<h3 id="scanner-diagnostic-rules-exit-code-1">Scanner Diagnostic Rules (<code>Exit Code 1</code>)</h3>
+<div class="table-wrap"><table><thead><tr><th>Rule ID</th><th>Applies To</th><th>Trigger Condition</th><th>Corrective Action</th></tr></thead><tbody><tr><td><code>BROKEN_INTERNAL_LINK</code></td><td>Markdown, XML/DITA</td><td>Relative link, image <code>src</code>, <code>&lt;xref href&gt;</code>, <code>&lt;topicref href&gt;</code>, or <code>conref</code> file does not exist on disk.</td><td>Fix the relative path, restore the target file, or exclude intentional template files with <code>--exclude</code>.</td></tr><tr><td><code>BROKEN_ANCHOR</code></td><td>Markdown, XML/DITA</td><td>Target file exists, but <code>#heading-slug</code> (Markdown) or <code>#topic_id/element_id</code> (XML/DITA) is missing.</td><td>Match the target heading slug / <code>@id</code> attribute or add an explicit <code>{#anchor-id}</code> / <code>id=&quot;...&quot;</code>.</td></tr><tr><td><code>BROKEN_EXTERNAL_LINK</code></td><td>Markdown, XML/DITA</td><td><code>--check-external</code> received HTTP <code>&gt;= 400</code>, DNS failure, TLS error, or socket timeout.</td><td>Update the URL, raise <code>--timeout</code> for slow endpoints, or verify <code>scope=&quot;external&quot;</code> URLs include <code>https://</code>.</td></tr><tr><td><code>MISSING_H1</code></td><td>Markdown</td><td>First heading in the file starts deeper than <code>#</code> (<code>H1</code>).</td><td>Open the topic with a single <code># Title</code> (<code>H1</code>) heading.</td></tr><tr><td><code>MULTIPLE_H1</code></td><td>Markdown</td><td>More than one <code>#</code> (<code>H1</code>) heading appears outside fenced code blocks.</td><td>Demote secondary sections to <code>##</code> (<code>H2</code>), or pass <code>--allow-multiple-h1</code> if intentional.</td></tr><tr><td><code>HEADING_SKIP</code></td><td>Markdown</td><td>Heading depth jumps downward by more than one level (such as <code>H1</code> → <code>H3</code> or <code>H2</code> → <code>H4</code>).</td><td>Insert the missing intermediate heading level or adjust heading depth sequentially.</td></tr><tr><td><code>EMPTY_HEADING</code></td><td>Markdown</td><td>Heading marker (<code>#</code>..<code>######</code>) has no visible title text.</td><td>Add descriptive heading text or delete the stray <code>#</code> line.</td></tr><tr><td><code>MALFORMED_XML</code></td><td>XML/DITA</td><td>XML parser encountered unclosed tags, unescaped <code>&amp;</code>/<code>&lt;</code>, or invalid attribute syntax.</td><td>Fix XML syntax at the reported line number before running DITA-OT builds.</td></tr><tr><td><code>MISSING_XML_TITLE</code></td><td>XML/DITA</td><td><code>&lt;topic&gt;</code>, <code>&lt;concept&gt;</code>, <code>&lt;task&gt;</code>, <code>&lt;reference&gt;</code>, <code>&lt;glossentry&gt;</code>, or <code>&lt;troubleshooting&gt;</code> lacks a direct <code>&lt;title&gt;</code>.</td><td>Add a direct <code>&lt;title&gt;...&lt;/title&gt;</code> child element to the topic root.</td></tr><tr><td><code>EMPTY_XML_TITLE</code></td><td>XML/DITA</td><td><code>&lt;title&gt;</code> contains only whitespace and has no <code>conref</code>/<code>conkeyref</code>/<code>keyref</code> attribute.</td><td>Populate <code>&lt;title&gt;</code> text or supply a valid <code>conref</code>/<code>conkeyref</code> target.</td></tr></tbody></table></div>
+<h3 id="cli-runtime-input-errors-exit-code-2">CLI Runtime &amp; Input Errors (<code>Exit Code 2</code>)</h3>
+<div class="table-wrap"><table><thead><tr><th>Exact <code>stderr</code> Message</th><th>Cause</th><th>Resolution</th></tr></thead><tbody><tr><td><code>doccheck: error: scan path does not exist: &#x27;&lt;path&gt;&#x27;</code></td><td>Directory or file passed to <code>doccheck scan</code> was not found.</td><td>Check working directory and path spelling.</td></tr><tr><td><code>doccheck: error: --timeout must be greater than 0</code></td><td>Zero or negative float passed to <code>--timeout</code>.</td><td>Pass a positive timeout in seconds (e.g., <code>--timeout 15</code>).</td></tr><tr><td><code>doccheck: error: CSV input file not found: &lt;path&gt;</code></td><td>File passed to <code>doccheck csv2table</code> does not exist.</td><td>Verify file path or pass <code>-</code> to read CSV rows from <code>stdin</code>.</td></tr><tr><td><code>doccheck: error: CSV input is empty; at least one header row is required.</code></td><td>CSV file or <code>stdin</code> stream contained zero non-blank rows.</td><td>Populate at least a comma-separated header row.</td></tr><tr><td><code>doccheck: error: CSV row &lt;N&gt; has &lt;X&gt; column(s), expected &lt;Y&gt; to match header.</code></td><td>Row <code>&lt;N&gt;</code> has unquoted commas or missing trailing delimiters.</td><td>Quote fields containing commas (<code>&quot;a, b&quot;</code>) so every row matches the header column count.</td></tr><tr><td><code>doccheck: error: Alignment count (&lt;X&gt;) does not match CSV column count (&lt;Y&gt;).</code></td><td><code>--align</code> list has fewer or more entries than CSV columns.</td><td>Supply one <code>left</code>, <code>center</code>, or <code>right</code> entry per column (e.g., <code>--align center,left,center,left</code>).</td></tr></tbody></table></div>
+  </main>
+</body>
+</html>

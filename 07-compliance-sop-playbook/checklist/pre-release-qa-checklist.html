@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CHK-DOC-001 — Pre-Release Documentation QA Checklist</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <section class="page" aria-label="1-Page Pre-Release Documentation QA Checklist">
+    <header class="banner">
+      <div>
+        <h1>Pre-Release Documentation QA Checklist</h1>
+        <p>Mandatory Gate 3 / Gate 4 Verification Record · Companion to SOP-DOC-001 v2.0 (Retain signed copy in Gate 5 Audit Packet)</p>
+      </div>
+      <span class="badge">CHK-DOC-001 · v2.0</span>
+    </header>
+
+    <table class="meta">
+      <tbody>
+        <tr>
+          <td class="k">Document ID / Title</td><td class="v">&nbsp;</td>
+          <td class="k">Version / Git Tag</td><td class="v">&nbsp;</td>
+        </tr>
+        <tr>
+          <td class="k">Ticket / PR URL</td><td class="v">&nbsp;</td>
+          <td class="k">Release Tier</td><td class="v"><span class="box"></span>Major &nbsp;<span class="box"></span>Minor &nbsp;<span class="box"></span>Patch &nbsp;<span class="box"></span>Hotfix</td>
+        </tr>
+        <tr>
+          <td class="k">Author / Tech SME</td><td class="v">&nbsp;</td>
+          <td class="k">Compliance Flagged?</td><td class="v"><span class="box"></span>Yes (Legal/Safety Req.) &nbsp;<span class="box"></span>No</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table class="checks">
+      <thead>
+        <tr>
+          <th style="text-align:center;">ID</th>
+          <th>Verification Criterion (All Applicable Items Must Pass Before Gate 4 Sign-Off)</th>
+          <th style="text-align:center;">Gate</th>
+          <th style="text-align:center;">Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="group"><td colspan="4">A. Scope &amp; Document Control (Gate 0 / Gate 4)</td></tr>
+        <tr><td class="col-id">A1</td><td>Change ticket logged with Document ID, product version, and Release Tier (Major / Minor / Patch / Hotfix).</td><td class="col-gate">G0</td><td class="col-status"><span class="box"></span>P &nbsp;<span class="box"></span>F &nbsp;<span class="box"></span>N/A</td></tr>
+        <tr><td class="col-id">A2</td><td>Document Control block updated (incremented Version, Effective Date, Owner, Revision History row).</td><td class="col-gate">G4</td><td class="col-status"><span class="box"></span>P &nbsp;<span class="box"></span>F &nbsp;<span class="box"></span>N/A</td></tr>
+        <tr><td class="col-id">A3</td><td>Superseded version archival plan or OBSOLETE withdrawal action recorded for Gate 5.</td><td class="col-gate">G5</td><td class="col-status"><span class="box"></span>P &nbsp;<span class="box"></span>F &nbsp;<span class="box"></span>N/A</td></tr>
+        <tr class="group"><td colspan="4">B. Technical Accuracy &amp; Live Verification (Gate 1 / Gate 2)</td></tr>
+        <tr><td class="col-id">B1</td><td>Every documented CLI command, API request, flag, and UI procedure executed against a live build.</td><td class="col-gate">G1</td><td class="col-status"><span class="box"></span>P &nbsp;<span class="box"></span>F &nbsp;<span class="box"></span>N/A</td></tr>
+        <tr><td class="col-id">B2</td><td>Zero invented parameters, unverified metrics, or unfinished placeholder copy/missing visuals.</td><td class="col-gate">G1</td><td class="col-status"><span class="box"></span>P &nbsp;<span class="box"></span>F &nbsp;<span class="box"></span>N/A</td></tr>
+        <tr><td class="col-id">B3</td><td>Architecture diagrams, tables, and code payloads match current production behavior and schemas.</td><td class="col-gate">G2</td><td class="col-status"><span class="box"></span>P &nbsp;<span class="box"></span>F &nbsp;<span class="box"></span>N/A</td></tr>
+        <tr><td class="col-id">B4</td><td>Independent Technical SME Pull Request approval recorded with tested build/commit SHA.</td><td class="col-gate">G2</td><td class="col-status"><span class="box"></span>P &nbsp;<span class="box"></span>F &nbsp;<span class="box"></span>N/A</td></tr>
+        <tr class="group"><td colspan="4">C. Editorial, Formatting &amp; Accessibility (Gate 3)</td></tr>
+        <tr><td class="col-id">C1</td><td>Uses active voice, imperative task steps, bold UI labels, and monospace commands/paths/identifiers.</td><td class="col-gate">G3</td><td class="col-status"><span class="box"></span>P &nbsp;<span class="box"></span>F &nbsp;<span class="box"></span>N/A</td></tr>
+        <tr><td class="col-id">C2</td><td>Zero spelling/grammar defects; product names and terms match the approved terminology glossary.</td><td class="col-gate">G3</td><td class="col-status"><span class="box"></span>P &nbsp;<span class="box"></span>F &nbsp;<span class="box"></span>N/A</td></tr>
+        <tr><td class="col-id">C3</td><td>Semantic heading hierarchy (no skipped heading levels) and descriptive alt text on every image/SVG.</td><td class="col-gate">G3</td><td class="col-status"><span class="box"></span>P &nbsp;<span class="box"></span>F &nbsp;<span class="box"></span>N/A</td></tr>
+        <tr><td class="col-id">C4</td><td>High-contrast visuals, scannable tables, and self-descriptive link labels (no bare &#x27;click here&#x27; links).</td><td class="col-gate">G3</td><td class="col-status"><span class="box"></span>P &nbsp;<span class="box"></span>F &nbsp;<span class="box"></span>N/A</td></tr>
+        <tr class="group"><td colspan="4">D. Build, Link &amp; Pagination Integrity (Gate 1 / Gate 3)</td></tr>
+        <tr><td class="col-id">D1</td><td>Strict documentation build and style/schema linters exit cleanly with 0 errors and 0 warnings.</td><td class="col-gate">G1</td><td class="col-status"><span class="box"></span>P &nbsp;<span class="box"></span>F &nbsp;<span class="box"></span>N/A</td></tr>
+        <tr><td class="col-id">D2</td><td>100% of internal anchors, relative file paths, and external reference URLs verified reachable.</td><td class="col-gate">G1</td><td class="col-status"><span class="box"></span>P &nbsp;<span class="box"></span>F &nbsp;<span class="box"></span>N/A</td></tr>
+        <tr><td class="col-id">D3</td><td>Rendered HTML, DOCX, and PDF outputs inspected: 0 clipped tables, 0 orphan headings, 0 SVG overlaps.</td><td class="col-gate">G3</td><td class="col-status"><span class="box"></span>P &nbsp;<span class="box"></span>F &nbsp;<span class="box"></span>N/A</td></tr>
+        <tr><td class="col-id">D4</td><td>PDF nested outline bookmarks and Word TOC / running PAGE-NUMPAGES fields verified functional.</td><td class="col-gate">G3</td><td class="col-status"><span class="box"></span>P &nbsp;<span class="box"></span>F &nbsp;<span class="box"></span>N/A</td></tr>
+        <tr class="group"><td colspan="4">E. Security, Privacy &amp; Compliance (Gate 3 / Gate 4)</td></tr>
+        <tr><td class="col-id">E1</td><td>All API keys, tokens, credentials, internal hostnames, and personal data redacted from examples/logs.</td><td class="col-gate">G3</td><td class="col-status"><span class="box"></span>P &nbsp;<span class="box"></span>F &nbsp;<span class="box"></span>N/A</td></tr>
+        <tr><td class="col-id">E2</td><td>Required safety callouts, privacy/licensing notices, and Compliance/Legal sign-off recorded (if flagged).</td><td class="col-gate">G3</td><td class="col-status"><span class="box"></span>P &nbsp;<span class="box"></span>F &nbsp;<span class="box"></span>N/A</td></tr>
+        <tr><td class="col-id">E3</td><td>Segregation of Duties verified: Author is not the sole Technical SME or sole Release Approver.</td><td class="col-gate">G4</td><td class="col-status"><span class="box"></span>P &nbsp;<span class="box"></span>F &nbsp;<span class="box"></span>N/A</td></tr>
+        <tr class="group"><td colspan="4">F. Release Readiness &amp; Audit Packet (Gate 4 / Gate 5)</td></tr>
+        <tr><td class="col-id">F1</td><td>Latest PR commit SHA matches the SHA approved at Gates 2 and 3 (zero unreviewed late edits).</td><td class="col-gate">G4</td><td class="col-status"><span class="box"></span>P &nbsp;<span class="box"></span>F &nbsp;<span class="box"></span>N/A</td></tr>
+        <tr><td class="col-id">F2</td><td>Audit Packet destination, Git release tag format, and 24-hour live smoke-check owner assigned.</td><td class="col-gate">G5</td><td class="col-status"><span class="box"></span>P &nbsp;<span class="box"></span>F &nbsp;<span class="box"></span>N/A</td></tr>
+      </tbody>
+    </table>
+
+    <div class="waiver">
+      <strong>Formal Waiver (Non-Critical Gate 3 Only · Max 14 Calendar Days — Prohibited for B1–B4, E1–E3, F1):</strong>
+      Waived Item: ______ &nbsp;|&nbsp; Remediation Ticket: ____________ &nbsp;|&nbsp; Expiry Date: ____________ &nbsp;|&nbsp; Doc Owner Sign-Off: __________________
+    </div>
+
+    <table class="signoff">
+      <tbody>
+        <tr>
+          <td class="role">Gate 2 — Technical SME</td>
+          <td style="width:28%;">Name:</td>
+          <td style="width:24%;"><span class="box"></span>Approved &nbsp;<span class="box"></span>Rework</td>
+          <td style="width:24%;">Date / SHA:</td>
+        </tr>
+        <tr>
+          <td class="role">Gate 3 — Editorial &amp; QA</td>
+          <td>Name:</td>
+          <td><span class="box"></span>Passed &nbsp;&nbsp;&nbsp;<span class="box"></span>Failed</td>
+          <td>Date:</td>
+        </tr>
+        <tr>
+          <td class="role">Gate 4 — Release Approver</td>
+          <td>Name:</td>
+          <td><span class="box"></span>Approved &nbsp;<span class="box"></span>Hold</td>
+          <td>Date:</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer class="footer">
+      <span>SOP-DOC-001 v2.0 Companion Artifact · CHK-DOC-001 (Reusable Pre-Release QA Checklist)</span>
+      <span>Page 1 of 1 · Controlled Template</span>
+    </footer>
+  </section>
+</body>
+</html>

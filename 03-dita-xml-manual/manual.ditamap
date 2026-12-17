@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="rpi-headless-manual" xml:lang="en-US">
+  <title>Raspberry Pi Headless Server Configuration Manual</title>
+  <topicmeta>
+    <author>Armen Vardanyan</author>
+    <prodinfo>
+      <prodname>Raspberry Pi Headless Server</prodname>
+      <vrmlist>
+        <vrm version="1" release="0"/>
+      </vrmlist>
+    </prodinfo>
+  </topicmeta>
+
+  <!-- Key definitions loaded as resource-only for single-sourced variable resolution -->
+  <mapref href="keys.ditamap" processing-role="resource-only"/>
+
+  <topichead navtitle="Concepts">
+    <topicref href="topics/concepts/c-headless-architecture.dita" type="concept"/>
+    <topicref href="topics/concepts/c-ssh-key-authentication.dita" type="concept"/>
+    <topicref href="topics/concepts/c-storage-and-power.dita" type="concept"/>
+  </topichead>
+
+  <topichead navtitle="Setup and Hardening Tasks">
+    <topicref href="topics/tasks/t-flash-os-lite.dita" type="task"/>
+    <topicref href="topics/tasks/t-first-boot-ssh.dita" type="task"/>
+    <topicref href="topics/tasks/t-harden-ssh-firewall.dita" type="task"/>
+    <topicref href="topics/tasks/t-configure-auto-updates.dita" type="task"/>
+  </topichead>
+
+  <topichead navtitle="Technical Reference">
+    <topicref href="topics/reference/r-admin-commands.dita" type="reference"/>
+    <topicref href="topics/reference/r-ports-and-paths.dita" type="reference"/>
+  </topichead>
+
+  <!-- Relationship table linking Concepts, Tasks, and Reference topics -->
+  <reltable title="Topic Relationships">
+    <relheader>
+      <relcolspec type="concept"/>
+      <relcolspec type="task"/>
+      <relcolspec type="reference"/>
+    </relheader>
+    <relrow>
+      <relcell>
+        <topicref href="topics/concepts/c-headless-architecture.dita"/>
+      </relcell>
+      <relcell>
+        <topicref href="topics/tasks/t-flash-os-lite.dita"/>
+        <topicref href="topics/tasks/t-first-boot-ssh.dita"/>
+      </relcell>
+      <relcell>
+        <topicref href="topics/reference/r-ports-and-paths.dita"/>
+      </relcell>
+    </relrow>
+    <relrow>
+      <relcell>
+        <topicref href="topics/concepts/c-ssh-key-authentication.dita"/>
+      </relcell>
+      <relcell>
+        <topicref href="topics/tasks/t-harden-ssh-firewall.dita"/>
+      </relcell>
+      <relcell>
+        <topicref href="topics/reference/r-admin-commands.dita"/>
+        <topicref href="topics/reference/r-ports-and-paths.dita"/>
+      </relcell>
+    </relrow>
+    <relrow>
+      <relcell>
+        <topicref href="topics/concepts/c-storage-and-power.dita"/>
+      </relcell>
+      <relcell>
+        <topicref href="topics/tasks/t-configure-auto-updates.dita"/>
+      </relcell>
+      <relcell>
+        <topicref href="topics/reference/r-admin-commands.dita"/>
+      </relcell>
+    </relrow>
+  </reltable>
+</map>

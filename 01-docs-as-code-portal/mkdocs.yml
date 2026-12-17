@@ -1,0 +1,71 @@
+site_name: Syncthing Operations & Administration Portal
+site_description: Unofficial Docs-as-Code product documentation portal for Syncthing continuous file synchronization, structured with the Diátaxis framework.
+site_author: Armen Vardanyan
+
+strict: true
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: blue
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: light-blue
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+
+extra_css:
+  - stylesheets/extra.css
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - def_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.tabbed:
+      alternate_style: true
+
+nav:
+  - Overview & Architecture:
+      - System Architecture Overview: index.md
+  - Tutorials:
+      - "Quickstart: Pair & Sync Two Devices": tutorials/quickstart.md
+  - How-To Guides:
+      - "Exclude Files with .stignore": how-to/ignore-patterns.md
+      - Configure File Versioning: how-to/file-versioning.md
+      - Enforce Folder Sync Modes: how-to/folder-types.md
+      - Tunnel Remote GUI Over SSH: how-to/remote-gui-ssh.md
+  - Reference:
+      - Configuration & Paths Reference: reference/configuration.md
+      - CLI Commands & Flags Reference: reference/cli.md
+      - Troubleshooting Matrix: reference/troubleshooting.md

@@ -1,0 +1,75 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html lang="en-us"><head><meta charset="UTF-8"><meta name="copyright" content="(C) Copyright 2026"><meta name="generator" content="DITA-OT"><meta name="description" content="Locate the newly booted Raspberry Pi 4 / 5 on your network, establish an authenticated SSH session, and apply initial OS updates."><meta name="prodname" content="Raspberry Pi Headless Server"><meta name="version" content="1"><meta name="release" content="0"><title>Discover the Server and Complete First SSH Login</title><link rel="stylesheet" type="text/css" href="../../commonltr.css"><link rel="stylesheet" type="text/css" href="../../manual.css"></head><body id="t-first-boot-ssh"><nav class="toc" role="navigation"><ul><li><span>Concepts</span></li><li>Setup and Hardening Tasks<ul><li><a href="../../topics/tasks/t-flash-os-lite.html">Flash Raspberry Pi OS Lite with Headless Pre-Configuration</a></li><li class="active"><a href="../../topics/tasks/t-first-boot-ssh.html">Discover the Server and Complete First SSH Login</a></li><li><a href="../../topics/tasks/t-harden-ssh-firewall.html">Harden OpenSSH and Enable the UFW Firewall</a></li><li><a href="../../topics/tasks/t-configure-auto-updates.html">Enable Unattended Security Updates and Verify Time Sync</a></li></ul></li><li><span>Technical Reference</span></li></ul></nav><main role="main"><article role="article" aria-labelledby="ariaid-title1">
+  <h1 class="title topictitle1" id="ariaid-title1">Discover the Server and Complete First SSH Login</h1>
+  
+  <div class="body taskbody"><p class="shortdesc">Locate the newly booted <span class="keyword">Raspberry Pi 4 / 5</span> on your network, establish an authenticated SSH session, and apply initial OS updates.</p>
+    <section class="section prereq">
+      <ul class="ul">
+        <li class="li">MicroSD card flashed using <a class="xref" href="t-flash-os-lite.html" title="Write Raspberry Pi OS Lite (64-bit, Bookworm) to a microSD card and pre-configure SSH key login, hostname, and networking before first boot.">Flash Raspberry Pi OS Lite with Headless Pre-Configuration</a> and inserted into the <span class="keyword">Raspberry Pi 4 / 5</span>.</li>
+        <li class="li">Workstation connected to the same local subnet as the Raspberry Pi.</li>
+      </ul>
+    </section>
+
+    <section class="section context">
+      <p class="p">
+        First boot expands the root ext4 filesystem, runs first-boot customisation, and generates
+        unique SSH host keys. Allow 60 to 90 seconds after powering on before attempting SSH
+        connections.
+      </p>
+    </section>
+
+    <section><ol class="ol steps"><li class="li step stepexpand">
+        <span class="ph cmd">Verify mDNS hostname resolution from your workstation:</span>
+        <div class="itemgroup info">
+          <pre class="pre codeblock"><code>ping -c 3 rpi-srv-01.local</code></pre>
+          <p class="p">
+            If your network blocks mDNS (UDP 5353), look up the DHCP lease IP address assigned to
+            <code class="ph codeph">rpi-srv-01</code> in your router's client table.
+          </p>
+        </div>
+      </li><li class="li step stepexpand">
+        <span class="ph cmd">Connect over SSH using your provisioned username and <span class="keyword">Ed25519</span> private key:</span>
+        <div class="itemgroup info">
+          <pre class="pre codeblock"><code>ssh -i ~/.ssh/id_ed25519 adminuser@rpi-srv-01.local</code></pre>
+        </div>
+        <div class="itemgroup stepresult">
+          OpenSSH prompts you to accept the server's new host key fingerprint and then opens a
+          remote shell prompt without asking for a Linux account password.
+        </div>
+      </li><li class="li step stepexpand">
+        <span class="ph cmd">Update package indexes and install all current Debian and Raspberry Pi OS security patches:</span>
+        <div class="itemgroup info">
+          <pre class="pre codeblock"><code>sudo apt update &amp;&amp; sudo apt full-upgrade -y</code></pre>
+        </div>
+      </li><li class="li step stepexpand">
+        <span class="ph cmd">Confirm healthy power supply and thermal status:</span>
+        <div class="itemgroup info">
+          <pre class="pre codeblock"><code>vcgencmd get_throttled &amp;&amp; vcgencmd measure_temp</code></pre>
+        </div>
+        <div class="itemgroup stepresult">
+          Output displays <samp class="ph systemoutput sysout">throttled=0x0</samp> and a normal idle SoC
+          temperature.
+        </div>
+      </li><li class="li step stepexpand">
+        <span class="ph cmd">Reboot if kernel or firmware packages were upgraded:</span>
+        <div class="itemgroup info">
+          <pre class="pre codeblock"><code>sudo reboot</code></pre>
+        </div>
+      </li></ol></section>
+
+    <section class="section result">
+      <p class="p">
+        The headless server is reachable on TCP port <span class="keyword">22</span>, fully patched,
+        and verified free of under-voltage throttling.
+      </p>
+    </section>
+
+    <section class="section postreq">
+      <p class="p">
+        Proceed to <a class="xref" href="t-harden-ssh-firewall.html" title="Enforce key-only SSH login through a drop-in configuration file and restrict inbound network ports using Uncomplicated Firewall (UFW).">Harden OpenSSH and Enable the UFW Firewall</a> to lock down SSH daemon settings and
+        enable the host firewall.
+      </p>
+    </section>
+  </div>
+<nav role="navigation" class="related-links"><div class="linklist relconcepts"><strong>Related concepts</strong><br><ul class="linklist"><li class="linklist"><a class="link" href="../concepts/c-headless-architecture.html" title="Understand how a headless Raspberry Pi 4 / 5 boots, acquires network identity, and accepts remote administration without a monitor or desktop environment.">Headless Raspberry Pi Server Architecture</a></li></ul></div><div class="linklist relref"><strong>Related reference</strong><br><ul class="linklist"><li class="linklist"><a class="link" href="../reference/r-ports-and-paths.html" title="Quick-reference tables of default ports, systemd services, and filesystem paths on Raspberry Pi OS Lite (64-bit, Bookworm) (Manual v1.0).">Network Ports, Systemd Units, and Configuration Paths</a></li></ul></div></nav></article></main></body></html>

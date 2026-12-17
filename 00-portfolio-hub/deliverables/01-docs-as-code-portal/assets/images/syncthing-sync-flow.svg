@@ -1,0 +1,141 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" role="img" aria-labelledby="flow-title flow-desc">
+  <title id="flow-title">Syncthing Block Exchange Protocol Synchronization Lifecycle</title>
+  <desc id="flow-desc">Five-stage synchronization flow from local file modification and stignore filtering, through SHA-256 block hashing, delta index transmission, changed-block transfer, and atomic temporary-file swap on the receiver, plus concurrent conflict handling.</desc>
+
+  <defs>
+    <marker id="flow-arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#08689b"/>
+    </marker>
+    <marker id="flow-arrow-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f766e"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="2" y="2" width="956" height="516" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- Top Header Banner -->
+  <rect x="2" y="2" width="956" height="50" rx="10" fill="#08689b"/>
+  <rect x="2" y="38" width="956" height="14" fill="#08689b"/>
+  <text x="28" y="33" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="700" fill="#ffffff">Block Exchange Protocol (BEP) File Synchronization Lifecycle</text>
+  <text x="932" y="33" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="12" fill="#e0f2fe">128 KiB – 16 MiB Blocks</text>
+
+  <!-- Stage 1: Detect & Filter -->
+  <rect x="34" y="76" width="162" height="182" rx="8" fill="#ffffff" stroke="#08689b" stroke-width="1.75"/>
+  <rect x="34" y="76" width="162" height="30" rx="8" fill="#08689b"/>
+  <rect x="34" y="94" width="162" height="12" fill="#08689b"/>
+  <text x="46" y="96" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">1. Detect &amp; Filter</text>
+  <text x="46" y="124" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="600" fill="#0369a1">Sender (Peer A)</text>
+  <text x="46" y="146" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#0f172a">• OS watcher (inotify)</text>
+  <text x="46" y="164" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#0f172a">  or periodic rescan</text>
+  <text x="46" y="186" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#0f172a">• Verifies .stfolder</text>
+  <text x="46" y="208" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#0f172a">• Skips paths matched</text>
+  <text x="46" y="226" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#0f172a">  in local .stignore</text>
+
+  <line x1="198" y1="167" x2="218" y2="167" stroke="#08689b" stroke-width="2" marker-end="url(#flow-arrow-blue)"/>
+
+  <!-- Stage 2: Chunk & Hash -->
+  <rect x="222" y="76" width="162" height="182" rx="8" fill="#ffffff" stroke="#08689b" stroke-width="1.75"/>
+  <rect x="222" y="76" width="162" height="30" rx="8" fill="#08689b"/>
+  <rect x="222" y="94" width="162" height="12" fill="#08689b"/>
+  <text x="234" y="96" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">2. Chunk &amp; Hash</text>
+  <text x="234" y="124" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="600" fill="#0369a1">Sender (Peer A)</text>
+  <text x="234" y="146" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#0f172a">• Splits file into</text>
+  <text x="234" y="164" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#0f172a">  fixed-size blocks</text>
+  <text x="234" y="186" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#0f172a">• Computes SHA-256</text>
+  <text x="234" y="204" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#0f172a">  digest per block</text>
+  <text x="234" y="226" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#0f172a">• Bumps version vector</text>
+
+  <line x1="386" y1="167" x2="406" y2="167" stroke="#0f766e" stroke-width="2.5" marker-end="url(#flow-arrow-teal)"/>
+
+  <!-- Stage 3: Delta Index Push -->
+  <rect x="410" y="76" width="162" height="182" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+  <rect x="410" y="76" width="162" height="30" rx="8" fill="#0f766e"/>
+  <rect x="410" y="94" width="162" height="12" fill="#0f766e"/>
+  <text x="422" y="96" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">3. Index Update</text>
+  <text x="422" y="124" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#134e4a">TLS BEP :22000</text>
+  <text x="422" y="146" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#134e4a">• Sends lightweight</text>
+  <text x="422" y="164" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#134e4a">  IndexUpdate packet</text>
+  <text x="422" y="186" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#134e4a">• Contains metadata,</text>
+  <text x="422" y="204" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#134e4a">  version vector &amp;</text>
+  <text x="422" y="222" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#134e4a">  block hash list</text>
+
+  <line x1="574" y1="167" x2="594" y2="167" stroke="#0f766e" stroke-width="2.5" marker-end="url(#flow-arrow-teal)"/>
+
+  <!-- Stage 4: Diff & Pull -->
+  <rect x="598" y="76" width="162" height="182" rx="8" fill="#ffffff" stroke="#08689b" stroke-width="1.75"/>
+  <rect x="598" y="76" width="162" height="30" rx="8" fill="#08689b"/>
+  <rect x="598" y="94" width="162" height="12" fill="#08689b"/>
+  <text x="610" y="96" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">4. Diff &amp; Block Pull</text>
+  <text x="610" y="124" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="600" fill="#0369a1">Receiver (Peer B)</text>
+  <text x="610" y="146" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#0f172a">• Compares remote vs.</text>
+  <text x="610" y="164" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#0f172a">  local block hashes</text>
+  <text x="610" y="186" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#0f172a">• Reuses local blocks</text>
+  <text x="610" y="208" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#0f172a">• Requests only changed</text>
+  <text x="610" y="226" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#0f172a">  blocks from peers</text>
+
+  <line x1="762" y1="167" x2="782" y2="167" stroke="#08689b" stroke-width="2" marker-end="url(#flow-arrow-blue)"/>
+
+  <!-- Stage 5: Verify & Atomic Swap -->
+  <rect x="786" y="76" width="140" height="182" rx="8" fill="#ffffff" stroke="#08689b" stroke-width="1.75"/>
+  <rect x="786" y="76" width="140" height="30" rx="8" fill="#08689b"/>
+  <rect x="786" y="94" width="140" height="12" fill="#08689b"/>
+  <text x="798" y="96" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">5. Atomic Swap</text>
+  <text x="798" y="124" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="600" fill="#0369a1">Receiver (Peer B)</text>
+  <text x="798" y="146" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#0f172a">• Stages into temp</text>
+  <text x="798" y="164" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#334155">  .syncthing.*.tmp</text>
+  <text x="798" y="186" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#0f172a">• Verifies SHA-256</text>
+  <text x="798" y="208" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#0f172a">• Archives old file</text>
+  <text x="798" y="226" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#0f172a">  to .stversions/</text>
+
+  <!-- Lower Left Panel: Block-Level Delta Transfer Example -->
+  <rect x="34" y="282" width="538" height="172" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <rect x="34" y="282" width="538" height="28" rx="8" fill="#e0f2fe"/>
+  <rect x="34" y="298" width="538" height="12" fill="#e0f2fe"/>
+  <text x="50" y="301" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">Block-Level Delta Efficiency (Example: 4-Block File Edit)</text>
+
+  <!-- 4 File Blocks -->
+  <rect x="52" y="328" width="114" height="58" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.25"/>
+  <text x="109" y="349" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="600" fill="#334155">Block 0</text>
+  <text x="109" y="369" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" fill="#475569">Reused Locally</text>
+
+  <rect x="180" y="328" width="118" height="58" rx="5" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+  <text x="239" y="349" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#134e4a">Block 1 (Edited)</text>
+  <text x="239" y="369" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#0f766e">Sent Over BEP</text>
+
+  <rect x="312" y="328" width="114" height="58" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.25"/>
+  <text x="369" y="349" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="600" fill="#334155">Block 2</text>
+  <text x="369" y="369" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" fill="#475569">Reused Locally</text>
+
+  <rect x="440" y="328" width="114" height="58" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.25"/>
+  <text x="497" y="349" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="600" fill="#334155">Block 3</text>
+  <text x="497" y="369" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="10.5" fill="#475569">Reused Locally</text>
+
+  <text x="52" y="416" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#334155">Unchanged SHA-256 digests are copied from the existing destination file on disk;</text>
+  <text x="52" y="435" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#334155">only modified blocks traverse the TLS connection (75% bandwidth saved above).</text>
+
+  <!-- Lower Right Panel: Concurrent Edit Conflict Resolution -->
+  <rect x="594" y="282" width="332" height="172" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <rect x="594" y="282" width="332" height="28" rx="8" fill="#b45309"/>
+  <rect x="594" y="298" width="332" height="12" fill="#b45309"/>
+  <text x="610" y="301" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Concurrent Edit Branch (Sync Conflict)</text>
+
+  <text x="610" y="332" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#451a03">When Peer A and Peer B modify the same file</text>
+  <text x="610" y="350" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#451a03">before exchanging index updates, version vectors</text>
+  <text x="610" y="368" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#451a03">diverge. Syncthing preserves both copies:</text>
+
+  <rect x="610" y="384" width="300" height="54" rx="5" fill="#ffffff" stroke="#b45309" stroke-width="1.25"/>
+  <text x="620" y="404" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="600" fill="#0f172a">report.md (winning version)</text>
+  <text x="620" y="424" font-family="JetBrains Mono, Consolas, monospace" font-size="10" fill="#b45309">report.sync-conflict-YYYYMMDD-HHMMSS-ID.md</text>
+
+  <!-- Bottom Legend Bar -->
+  <rect x="34" y="468" width="892" height="34" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25"/>
+  <rect x="52" y="479" width="14" height="12" rx="2" fill="#08689b"/>
+  <text x="74" y="489" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Local Engine &amp; Disk Step</text>
+
+  <rect x="272" y="479" width="14" height="12" rx="2" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.5"/>
+  <text x="294" y="489" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Network Transfer Over BEP TLS</text>
+
+  <rect x="536" y="479" width="14" height="12" rx="2" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+  <text x="558" y="489" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Non-Destructive Conflict Preservation</text>
+</svg>

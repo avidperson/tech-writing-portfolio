@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://avidperson.github.io/tech-writing-portfolio/sitemap.xml

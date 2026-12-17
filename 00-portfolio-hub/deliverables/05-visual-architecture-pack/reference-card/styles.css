@@ -1,0 +1,242 @@
+/* ==========================================================================
+   Syncthing 2-Page Print-Ready Quick-Start Reference Card Stylesheet
+   ========================================================================== */
+
+:root {
+  --navy: #0c4a6e;
+  --blue: #0284c7;
+  --teal: #0f766e;
+  --indigo: #4338ca;
+  --amber: #b45309;
+  --crimson: #b91c1c;
+  --ink: #0f172a;
+  --ink-muted: #334155;
+  --surface: #ffffff;
+  --subtle: #f1f5f9;
+  --border: #cbd5e1;
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  color: var(--ink);
+  background: #e2e8f0;
+  line-height: 1.38;
+}
+
+.sheet {
+  width: 8.5in;
+  min-height: 11in;
+  margin: 0.35in auto;
+  padding: 0.28in 0.36in;
+  background: var(--surface);
+  box-shadow: 0 8px 28px rgb(15 23 42 / 0.14);
+  display: flex;
+  flex-direction: column;
+  gap: 0.1in;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.12in;
+  padding: 0.08in 0.14in;
+  background: var(--navy);
+  color: #ffffff;
+  border-radius: 6px;
+}
+
+.card-header h1 {
+  margin: 0;
+  font-size: 10.2pt;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.card-header .page-tag {
+  font-family: var(--font-mono);
+  font-size: 7.8pt;
+  font-weight: 600;
+  color: #bae6fd;
+  white-space: nowrap;
+}
+
+.diagram-block {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.05in;
+  background: #ffffff;
+}
+
+.diagram-block img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.sheet-p1 .diagram-block {
+  padding: 0.04in;
+}
+
+.sheet-p1 .diagram-block img {
+  max-height: 3.38in;
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.14in;
+}
+
+.panel {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.1in 0.12in;
+  background: #f8fafc;
+}
+
+.panel h2 {
+  margin: 0 0 0.06in;
+  font-size: 8.8pt;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--navy);
+  border-bottom: 1.5px solid var(--blue);
+  padding-bottom: 0.03in;
+}
+
+.panel ul {
+  margin: 0;
+  padding-left: 0.16in;
+  font-size: 7.7pt;
+  color: var(--ink-muted);
+}
+
+.panel li {
+  margin-bottom: 0.035in;
+}
+
+.panel li:last-child {
+  margin-bottom: 0;
+}
+
+.panel strong {
+  color: var(--ink);
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 7.4pt;
+  background: #e2e8f0;
+  color: var(--ink);
+  padding: 0.5pt 3pt;
+  border-radius: 3px;
+}
+
+table.compact-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 7.4pt;
+}
+
+table.compact-table th,
+table.compact-table td {
+  text-align: left;
+  padding: 2.5pt 4pt;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+table.compact-table th {
+  font-weight: 700;
+  color: var(--navy);
+  background: #e0f2fe;
+}
+
+table.compact-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.callout-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.06in 0.12in;
+  padding: 0.08in 0.11in;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #f8fafc;
+  font-size: 7.4pt;
+  color: var(--ink-muted);
+}
+
+.callout-strip span strong {
+  color: var(--navy);
+}
+
+.warning-box {
+  margin-top: 0.06in;
+  padding: 0.06in 0.09in;
+  border-left: 3px solid var(--crimson);
+  background: #fef2f2;
+  color: #7f1d1d;
+  font-size: 7.3pt;
+  border-radius: 3px;
+}
+
+.sheet-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  font-size: 7pt;
+  color: #64748b;
+  border-top: 1px solid var(--border);
+  padding-top: 0.05in;
+}
+
+@media print {
+  @page {
+    size: letter;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .sheet {
+    width: 8.5in;
+    height: 11in;
+    min-height: 0;
+    margin: 0;
+    padding: 0.28in 0.36in;
+    box-shadow: none;
+    overflow: hidden;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .sheet:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}

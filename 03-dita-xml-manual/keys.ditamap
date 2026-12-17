@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE map PUBLIC "-//OASIS//DTD DITA Map//EN" "map.dtd">
+<map id="rpi-headless-keys" xml:lang="en-US">
+  <title>Key Definitions for Raspberry Pi Headless Server Manual</title>
+
+  <keydef keys="product-name">
+    <topicmeta>
+      <keywords>
+        <keyword>Raspberry Pi 4 / 5</keyword>
+      </keywords>
+    </topicmeta>
+  </keydef>
+
+  <keydef keys="os-name">
+    <topicmeta>
+      <keywords>
+        <keyword>Raspberry Pi OS Lite (64-bit, Bookworm)</keyword>
+      </keywords>
+    </topicmeta>
+  </keydef>
+
+  <keydef keys="imager-name">
+    <topicmeta>
+      <keywords>
+        <keyword>Raspberry Pi Imager</keyword>
+      </keywords>
+    </topicmeta>
+  </keydef>
+
+  <keydef keys="imager-version">
+    <topicmeta>
+      <keywords>
+        <keyword>1.8+</keyword>
+      </keywords>
+    </topicmeta>
+  </keydef>
+
+  <keydef keys="ssh-port">
+    <topicmeta>
+      <keywords>
+        <keyword>22</keyword>
+      </keywords>
+    </topicmeta>
+  </keydef>
+
+  <keydef keys="ssh-key-type">
+    <topicmeta>
+      <keywords>
+        <keyword>Ed25519</keyword>
+      </keywords>
+    </topicmeta>
+  </keydef>
+
+  <keydef keys="manual-version">
+    <topicmeta>
+      <keywords>
+        <keyword>1.0</keyword>
+      </keywords>
+    </topicmeta>
+  </keydef>
+</map>

@@ -1,0 +1,38 @@
+<!DOCTYPE html
+  SYSTEM "about:legacy-compat">
+<html lang="en-us"><head><meta charset="UTF-8"><meta name="copyright" content="(C) Copyright 2026"><meta name="generator" content="DITA-OT"><meta name="description" content="Prevent filesystem corruption and under-voltage throttling on always-on Raspberry Pi 4 / 5 deployments."><meta name="prodname" content="Raspberry Pi Headless Server"><meta name="version" content="1"><meta name="release" content="0"><title>Power Supply and microSD Storage Reliability</title><link rel="stylesheet" type="text/css" href="../../commonltr.css"><link rel="stylesheet" type="text/css" href="../../manual.css"></head><body id="c-storage-and-power"><nav class="toc" role="navigation"><ul><li>Concepts<ul><li><a href="../../topics/concepts/c-headless-architecture.html">Headless Raspberry Pi Server Architecture</a></li><li><a href="../../topics/concepts/c-ssh-key-authentication.html">SSH Key-Based Authentication Model</a></li><li class="active"><a href="../../topics/concepts/c-storage-and-power.html">Power Supply and microSD Storage Reliability</a></li></ul></li><li><span>Setup and Hardening Tasks</span></li><li><span>Technical Reference</span></li></ul></nav><main role="main"><article role="article" aria-labelledby="ariaid-title1">
+  <h1 class="title topictitle1" id="ariaid-title1">Power Supply and microSD Storage Reliability</h1>
+  
+  <div class="body conbody"><p class="shortdesc">Prevent filesystem corruption and under-voltage throttling on always-on <span class="keyword">Raspberry Pi 4 / 5</span> deployments.</p>
+    <p class="p">
+      Two hardware factors cause the majority of unplanned downtime on headless
+      <span class="keyword">Raspberry Pi 4 / 5</span> servers: under-rated USB-C power supplies and ungraceful
+      power loss during flash storage writes.
+    </p>
+
+    <section class="section" id="c-storage-and-power__power-budget"><h2 class="title sectiontitle">Power Supply Requirements</h2>
+      
+      <ul class="ul">
+        <li class="li"><strong class="ph b">Raspberry Pi 4 Model B:</strong> Requires a regulated 5V / 3A (15W) USB-C power supply.</li>
+        <li class="li"><strong class="ph b">Raspberry Pi 5:</strong> Requires a USB-C Power Delivery supply rated at 5V / 5A (25W) for full peripheral power headroom.</li>
+        <li class="li"><strong class="ph b">Diagnostic Check:</strong> Run <span class="keyword cmdname">vcgencmd get_throttled</span> after load; a return value of <code class="ph codeph">throttled=0x0</code> confirms zero under-voltage or thermal throttling events since boot.</li>
+      </ul>
+    </section>
+
+    <section class="section" id="c-storage-and-power__microsd-longevity"><h2 class="title sectiontitle">microSD Card Selection and Clean Shutdowns</h2>
+      
+      <p class="p">
+        Use an A1- or A2-rated high-endurance microSD card (minimum 16 GB) or boot from an
+        external USB 3.0 SSD for write-heavy databases and log aggregators. High-endurance NAND
+        wear-leveling controllers tolerate continuous systemd journal and package-update writes
+        far longer than consumer camera cards.
+      </p>
+      <div class="note caution note_caution"><span class="note__title">CAUTION:</span> <div class="note__body">
+      Do not disconnect USB-C power while the <span class="keyword">Raspberry Pi 4 / 5</span> is running.
+      Abrupt power loss during ext4 filesystem writes can corrupt the microSD root partition.
+      Always shut down gracefully with <span class="keyword cmdname">sudo shutdown -h now</span> and wait for
+      activity LEDs to stop blinking before unplugging power.
+    </div></div>
+    </section>
+  </div>
+<nav role="navigation" class="related-links"><div class="linklist reltasks"><strong>Related tasks</strong><br><ul class="linklist"><li class="linklist"><a class="link" href="../tasks/t-configure-auto-updates.html" title="Configure automated Debian security patching and verify NTP time synchronization for reliable TLS certificates and audit logs.">Enable Unattended Security Updates and Verify Time Sync</a></li></ul></div><div class="linklist relref"><strong>Related reference</strong><br><ul class="linklist"><li class="linklist"><a class="link" href="../reference/r-admin-commands.html" title="Verified command reference for inspecting hardware health, services, firewall rules, and safe power states on Raspberry Pi OS Lite (64-bit, Bookworm).">Headless Administration CLI Reference</a></li></ul></div></nav></article></main></body></html>

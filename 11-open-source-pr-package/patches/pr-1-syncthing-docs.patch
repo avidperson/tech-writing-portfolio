@@ -1,0 +1,63 @@
+From afaa36895b8ce2baa63e7735097af041e351087e Mon Sep 17 00:00:00 2001
+From: Armen Vardanyan <armen@users.noreply.github.com>
+Date: Sun, 13 Dec 2026 20:10:34 +0400
+Subject: [PATCH] docs(versioning): show how to recover an older copy to a
+ separate folder
+
+---
+ users/versioning.rst | 39 +++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+
+diff --git a/users/versioning.rst b/users/versioning.rst
+index 4642df9..47a4ae6 100644
+--- a/users/versioning.rst
++++ b/users/versioning.rst
+@@ -277,6 +277,45 @@ folder is located on a portable storage, such as a USB stick, or if you
+ have the Recycle Bin disabled, then the script will end up deleting all
+ files permanently.
+ 
++Recovering Versioned Files
++--------------------------
++
++To restore an archived file in place, select **Versions** on the folder card in
++the Web GUI and choose the revision to restore. Restoring from the Web GUI
++replaces the current file inside the shared folder and syncs that replacement
++according to the folder's configured mode.
++
++Recovering an Older Copy to a Separate Folder
++~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
++
++To inspect or recover an older copy without modifying the current synced file
++on any device, copy the archived file directly out of the versions directory
++into a separate, unsynced directory on the device where versioning is enabled.
++
++For example, suppose a **Send Only** device updates ``sample.txt`` from
++version A to version B, and a **Receive Only** device with **Staggered File
++Versioning** enabled archives version A in its default ``.stversions``
++directory. With **Simple** and **Staggered** versioning, Syncthing preserves
++the relative subdirectory structure inside ``.stversions`` and inserts a
++``~YYYYMMDD-HHMMSS`` timestamp before the file extension (for **Trash Can**
++versioning, the original filename is kept without a timestamp):
++
++.. code-block:: bash
++
++    # On the device with File Versioning enabled, list archived copies
++    ls -la /path/to/shared-folder/.stversions/
++    # Example output: sample~20261206-143012.txt
++
++    # Copy the older version into a separate, unsynced folder
++    mkdir -p /path/to/unsynced-recovery
++    cp /path/to/shared-folder/.stversions/sample~20261206-143012.txt \
++       /path/to/unsynced-recovery/sample.txt
++
++Because you copy from ``.stversions`` to an unsynced destination, version B of
++``sample.txt`` remains untouched in the shared folder on both devices, no
++**Local Additions** are created on a **Receive Only** peer, and the archived
++copy remains in ``.stversions`` until normal cleanup expires it.
++
+ Configuration Parameter Reference
+ ---------------------------------
+ 
+-- 
+2.56.1.windows.2
+

@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Syncthing In-App Microcopy &amp; Point-of-Need UI Help Pack</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-heading" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <p class="eyebrow">In-App Microcopy &amp; UX Writing Pack · Project 10</p>
+        <h1 id="main-heading" tabindex="-1">Syncthing Web UI Microcopy Audit</h1>
+        <p class="subtitle">
+          Point-of-need UX copy overhaul grounded in verbatim strings from Syncthing's Web GUI
+          (<code>lang-en.json</code>): 3 annotated screen mockups, 10 rewritten tooltips &amp; empty states,
+          6 actionable error-recovery messages, and a 5-step first-run onboarding checklist.
+        </p>
+      </div>
+      <nav aria-label="Pack sections" class="header-nav">
+        <a href="#mockups">Annotated Mockups</a>
+        <a href="#matrix">Microcopy Matrix</a>
+        <a href="#onboarding">5-Step Onboarding</a>
+        <a href="./in-app-microcopy-pack.pdf">PDF Export</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="summary-strip" aria-label="Audit metrics">
+      <div class="stat-card">
+        <span class="stat-value">3</span>
+        <span class="stat-label">Annotated UI Screens</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">10</span>
+        <span class="stat-label">Tooltips &amp; Empty States</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">6</span>
+        <span class="stat-label">Error-Recovery Messages</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">5</span>
+        <span class="stat-label">First-Run Checklist Steps</span>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 1: ANNOTATED UI MOCKUPS ==================== -->
+    <section id="mockups" class="pack-section">
+      <div class="section-heading">
+        <h2>1. Annotated UI Screen Mockups (<code>[1]</code>–<code>[16]</code>)</h2>
+        <p class="section-lead">Each numbered badge maps directly to a row in the Microcopy Matrix below.</p>
+      </div>
+
+      <figure class="mockup-card">
+        <img src="../mockups/svg/01-dashboard-empty-states.svg" alt="Syncthing Web UI Mockup 1 showing empty states and remote device pairing callouts 1 through 5">
+        <figcaption><strong>Screen 1 ([1]–[5]):</strong> Sharing, Restore Versions, and Ignored Devices empty states alongside Add/Edit Remote Device pairing tooltips.</figcaption>
+      </figure>
+
+      <figure class="mockup-card">
+        <img src="../mockups/svg/02-edit-folder-tooltips.svg" alt="Syncthing Web UI Mockup 2 showing Edit Folder modal tooltips and helper copy callouts 6 through 10">
+        <figcaption><strong>Screen 2 ([6]–[10]):</strong> Edit Folder modal helper copy for Folder ID, Receive Only mode, Trash Can versioning, <code>.stignore</code> patterns, and Watch for Changes.</figcaption>
+      </figure>
+
+      <figure class="mockup-card">
+        <img src="../mockups/svg/03-error-recovery-alerts.svg" alt="Syncthing Web UI Mockup 3 showing six actionable error-recovery alerts and destructive confirmation dialogs callouts 11 through 16">
+        <figcaption><strong>Screen 3 ([11]–[16]):</strong> High-stakes error alerts and confirmation dialogs restructured into <em>What happened</em>, <em>Why</em>, and <em>Exact next action</em>.</figcaption>
+      </figure>
+    </section>
+
+    <!-- ==================== SECTION 2: MICROCOPY MATRIX ==================== -->
+    <section id="matrix" class="pack-section">
+      <div class="section-heading">
+        <h2>2. Structured Microcopy Matrix (16 Audited Strings)</h2>
+        <p class="section-lead">
+          All original strings verified verbatim against <code>syncthing/syncthing</code> <code>gui/default/assets/lang/lang-en.json</code>.
+          Markdown source: <a href="../microcopy-matrix.md">microcopy-matrix.md</a>.
+        </p>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filter microcopy matrix">
+        <span class="filter-label" id="matrix-filter-label">Filter:</span>
+        <div class="button-row" role="group" aria-labelledby="matrix-filter-label">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All (16)</button>
+          <button type="button" class="filter-btn" data-filter="tooltip" aria-pressed="false">Tooltips &amp; Empty States (10)</button>
+          <button type="button" class="filter-btn" data-filter="error" aria-pressed="false">Error Recovery (6)</button>
+        </div>
+      </div>
+      <p id="matrix-status" class="filter-status" aria-live="polite">Showing 16 audited microcopy entries.</p>
+
+      <div tabindex="0" role="region" aria-labelledby="matrix-caption" class="table-wrapper">
+        <table class="matrix-table">
+          <caption id="matrix-caption">Sixteen audited Syncthing Web UI microcopy entries mapped from original strings to revised copy, character constraints, and UX rationale</caption>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Screen / UI Element</th>
+              <th scope="col">Original Text (Verified GUI)</th>
+              <th scope="col">Revised Microcopy</th>
+              <th scope="col">Chars / Max</th>
+              <th scope="col">UX Rationale</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- 10 Tooltips & Empty States -->
+            <tr data-kind="tooltip">
+              <th scope="row"><span class="callout-pill pill-blue">[1]</span></th>
+              <td><strong>Screen 1:</strong> Edit Folder &gt; Sharing (Empty State)</td>
+              <td><code>There are no devices to share this folder with.</code></td>
+              <td>No remote devices connected yet. Click <strong>Add Remote Device</strong> on the dashboard and enter the other device's ID to start syncing.</td>
+              <td><code>123 / 140</code></td>
+              <td>Replaces a dead-end message with an explicit path to <strong>Add Remote Device</strong>.</td>
+            </tr>
+            <tr data-kind="tooltip">
+              <th scope="row"><span class="callout-pill pill-blue">[2]</span></th>
+              <td><strong>Screen 1:</strong> Folder Card &gt; Versions Modal (Empty State)</td>
+              <td><code>There are no file versions to restore.</code></td>
+              <td>No archived versions yet. Versions appear here only after a remote peer modifies or deletes a file while File Versioning is enabled.</td>
+              <td><code>132 / 140</code></td>
+              <td>Prevents false bug reports from users testing versioning via local edits instead of remote changes.</td>
+            </tr>
+            <tr data-kind="tooltip">
+              <th scope="row"><span class="callout-pill pill-blue">[3]</span></th>
+              <td><strong>Screen 1:</strong> Actions &gt; Settings &gt; Ignored Devices</td>
+              <td><code>You have no ignored devices.</code></td>
+              <td>No ignored devices. Devices you dismiss with <strong>Ignore</strong> during pairing appear here so you can unblock them later.</td>
+              <td><code>109 / 130</code></td>
+              <td>Explains how entries arrive in this list and confirms ignoring a device is reversible.</td>
+            </tr>
+            <tr data-kind="tooltip">
+              <th scope="row"><span class="callout-pill pill-blue">[4]</span></th>
+              <td><strong>Screen 1:</strong> Add Remote Device &gt; Device ID Tooltip</td>
+              <td><code>The device ID to enter here can be found in the "Actions &gt; Show ID" dialog on the other device. Spaces and dashes are optional (ignored).</code></td>
+              <td>Copy the 56-character ID from <strong>Actions &gt; Show ID</strong> on the other device. Spaces and hyphens are optional.</td>
+              <td><code>101 / 120</code></td>
+              <td>Cuts passive voice by 25%, names the 56-character format for quick visual validation, and leads with an imperative verb.</td>
+            </tr>
+            <tr data-kind="tooltip">
+              <th scope="row"><span class="callout-pill pill-blue">[5]</span></th>
+              <td><strong>Screen 1:</strong> Edit Device &gt; Sharing &gt; Introducer</td>
+              <td><code>Add devices from the introducer to our device list, for mutually shared folders.</code></td>
+              <td>Trust this device to automatically add its peers to your device list for folders you already share together.</td>
+              <td><code>108 / 120</code></td>
+              <td>Replaces vague first-person ("our") phrasing with explicit trust delegation scope.</td>
+            </tr>
+            <tr data-kind="tooltip">
+              <th scope="row"><span class="callout-pill pill-blue">[6]</span></th>
+              <td><strong>Screen 2:</strong> Edit Folder &gt; General &gt; Folder ID</td>
+              <td><code>When adding a new folder, keep in mind that the Folder ID is used to tie folders together between devices. They are case sensitive and must match exactly between all devices.</code></td>
+              <td>Unique, case-sensitive key linking this folder across peers. Must match exactly on every connected device.</td>
+              <td><code>106 / 120</code></td>
+              <td>Cuts length by 38% (172 to 106 chars) while keeping case-sensitivity and exact-match requirements up front.</td>
+            </tr>
+            <tr data-kind="tooltip">
+              <th scope="row"><span class="callout-pill pill-blue">[7]</span></th>
+              <td><strong>Screen 2:</strong> Edit Folder &gt; Advanced &gt; Receive Only</td>
+              <td><code>Files are synchronized from the cluster, but any changes made locally will not be sent to other devices.</code></td>
+              <td>Pulls changes from peers as a local mirror. Local edits stay on this device and never sync outward.</td>
+              <td><code>99 / 115</code></td>
+              <td>Switches to active voice and introduces the clear "local mirror" mental model under 100 characters.</td>
+            </tr>
+            <tr data-kind="tooltip">
+              <th scope="row"><span class="callout-pill pill-blue">[8]</span></th>
+              <td><strong>Screen 2:</strong> File Versioning &gt; Trash Can Cleanout</td>
+              <td><code>The number of days to keep files in the trash can. Zero means forever.</code></td>
+              <td>Days to keep old versions in <code>.stversions/</code> before deletion. Enter <code>0</code> to keep forever; pair with <code>maxSize</code> to cap disk use.</td>
+              <td><code>118 / 130</code></td>
+              <td>Names the on-disk archive path and surfaces <code>maxSize</code> so infinite retention does not silently fill disks.</td>
+            </tr>
+            <tr data-kind="tooltip">
+              <th scope="row"><span class="callout-pill pill-blue">[9]</span></th>
+              <td><strong>Screen 2:</strong> Edit Folder &gt; Ignore Patterns Helper</td>
+              <td><code>Enter ignore patterns, one per line.</code></td>
+              <td>Add one pattern per line (local to this device only). Start comments with <code>//</code> and place <code>!</code> exclusions above broad rules.</td>
+              <td><code>118 / 130</code></td>
+              <td>Prevents the top three <code>.stignore</code> mistakes at point of entry: assuming sync, using <code>#</code> comments, and inverted negation order.</td>
+            </tr>
+            <tr data-kind="tooltip">
+              <th scope="row"><span class="callout-pill pill-blue">[10]</span></th>
+              <td><strong>Screen 2:</strong> Advanced &gt; Watch for Changes</td>
+              <td><code>Watching for changes discovers most changes without periodic scanning.</code></td>
+              <td>Detects file edits immediately via OS events so changes sync in seconds without waiting for a full rescan.</td>
+              <td><code>106 / 120</code></td>
+              <td>Clarifies the real mechanism (OS filesystem events) and concrete sync speed benefit.</td>
+            </tr>
+
+            <!-- 6 Actionable Error-Recovery Messages -->
+            <tr data-kind="error">
+              <th scope="row"><span class="callout-pill pill-red">[11]</span></th>
+              <td><strong>Screen 3:</strong> Danger Banner — Unauthenticated Remote GUI</td>
+              <td><code>The Syncthing admin interface is configured to allow remote access without a password.</code></td>
+              <td><strong>What:</strong> Admin GUI is exposed without a password. <strong>Why:</strong> Anyone on your network can read or alter synced files. <strong>Next:</strong> Open <strong>Actions &gt; Settings &gt; GUI</strong> to set a username and strong password, or bind <strong>GUI Listen Address</strong> to <code>127.0.0.1:8384</code>.</td>
+              <td><code>210 / 220</code></td>
+              <td>States concrete file-exposure risk and gives both exact fixes (credentials or loopback bind).</td>
+            </tr>
+            <tr data-kind="error">
+              <th scope="row"><span class="callout-pill pill-red">[12]</span></th>
+              <td><strong>Screen 3:</strong> Folder Error — <code>folder marker missing</code></td>
+              <td><code>Stopped — folder marker missing (this indicates potential data loss, search docs/forum to get information about how to proceed)</code></td>
+              <td><strong>What:</strong> Sync paused: <code>.stfolder</code> marker is missing. <strong>Why:</strong> An external drive or NAS mount may be offline, so Syncthing stopped to prevent deleting files on peers. <strong>Next:</strong> Confirm your drive is mounted first; only if files are intact, recreate <code>.stfolder</code> and click <strong>Rescan</strong>.</td>
+              <td><code>245 / 260</code></td>
+              <td>Replaces forum deflection with an explicit mount-first guardrail so users never recreate <code>.stfolder</code> on an empty mount point.</td>
+            </tr>
+            <tr data-kind="error">
+              <th scope="row"><span class="callout-pill pill-red">[13]</span></th>
+              <td><strong>Screen 3:</strong> Notice Banner — Filesystem Watcher Errors</td>
+              <td><code>For the following folders an error occurred while starting to watch for changes. It will be retried every minute, so the errors might go away soon. If they persist, try to fix the underlying issue and ask for help if you can't.</code></td>
+              <td><strong>What:</strong> Real-time file watching failed for this folder. <strong>Why:</strong> Linux hit its <code>inotify</code> watch limit or lacked read permissions, so edits wait for periodic rescans. <strong>Next:</strong> Raise <code>fs.inotify.max_user_watches=204800</code> via <code>sysctl</code> or verify folder permissions, then click <strong>Rescan</strong>.</td>
+              <td><code>246 / 260</code></td>
+              <td>Names the two dominant causes, clarifies that periodic rescans remain active, and supplies the exact <code>sysctl</code> parameter.</td>
+            </tr>
+            <tr data-kind="error">
+              <th scope="row"><span class="callout-pill pill-red">[14]</span></th>
+              <td><strong>Screen 3:</strong> Connection Lost Overlay Banner</td>
+              <td><code>Syncthing seems to be down, or there is a problem with your Internet connection. Retrying…</code></td>
+              <td><strong>What:</strong> Lost connection to the local Syncthing service. <strong>Why:</strong> The background process stopped, restarted, or your SSH tunnel closed. <strong>Next:</strong> Confirm Syncthing is running (<code>systemctl status syncthing</code> or local tray) and reload this tab—reconnecting automatically.</td>
+              <td><code>237 / 250</code></td>
+              <td>Eliminates misleading "Internet connection" copy for a local loopback/SSH UI and points directly to service checks.</td>
+            </tr>
+            <tr data-kind="error">
+              <th scope="row"><span class="callout-pill pill-red">[15]</span></th>
+              <td><strong>Screen 3:</strong> Add Remote Device — Invalid Device ID</td>
+              <td><code>The entered device ID does not look valid. It should be a 52 or 56 character string consisting of letters and numbers, with spaces and dashes being optional.</code></td>
+              <td><strong>What:</strong> Invalid Device ID checksum. <strong>Why:</strong> A character was mistyped or truncated during copy-paste. <strong>Next:</strong> Re-copy the full 56-character ID from <strong>Actions &gt; Show ID</strong> on the target device and paste it again.</td>
+              <td><code>181 / 200</code></td>
+              <td>Explains the checksum failure clearly and guides users straight back to <strong>Actions &gt; Show ID</strong> instead of citing legacy 52-char IDs.</td>
+            </tr>
+            <tr data-kind="error">
+              <th scope="row"><span class="callout-pill pill-red">[16]</span></th>
+              <td><strong>Screen 3:</strong> Receive Only — Revert Local Changes Dialog</td>
+              <td><code>Are you sure you want to revert all local changes?</code></td>
+              <td><strong>What:</strong> Discard all local edits in this <strong>Receive Only</strong> folder? <strong>Why:</strong> Local changes diverge from remote peers and are not synced outward. <strong>Next:</strong> Back up any files you want to keep, then click <strong>Revert Local Changes</strong> to restore exact peer parity.</td>
+              <td><code>218 / 240</code></td>
+              <td>Turns a vague yes/no prompt into an informed destructive confirmation with an explicit pre-action backup reminder.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: 5-STEP ONBOARDING CHECKLIST ==================== -->
+    <section id="onboarding" class="pack-section">
+      <div class="section-heading">
+        <h2>3. Five-Step First-Run Onboarding Checklist</h2>
+        <p class="section-lead">
+          Actionable first-launch sequence for <code>http://127.0.0.1:8384</code>.
+          Markdown source: <a href="../onboarding-checklist.md">onboarding-checklist.md</a>.
+        </p>
+      </div>
+
+      <ol class="checklist">
+        <li class="check-item">
+          <div class="check-row">
+            <input type="checkbox" id="step-1" class="step-checkbox">
+            <label for="step-1"><strong>1. Secure the Web GUI:</strong> Open <strong>Actions &gt; Settings &gt; GUI</strong>, confirm <strong>GUI Listen Address</strong> stays bound to <code>127.0.0.1:8384</code>, set a <strong>GUI Authentication User</strong> and strong password, and click <strong>Save</strong>. <em>(Done: reloading prompts for login and clears any auth warning banner.)</em></label>
+          </div>
+        </li>
+        <li class="check-item">
+          <div class="check-row">
+            <input type="checkbox" id="step-2" class="step-checkbox">
+            <label for="step-2"><strong>2. Copy Your Device ID:</strong> On your second peer, open <strong>Actions &gt; Show ID</strong> and copy the complete 56-character Device ID (or run <code>syncthing device-id</code> on a headless server). <em>(Done: full 56-character ID copied without truncation.)</em></label>
+          </div>
+        </li>
+        <li class="check-item">
+          <div class="check-row">
+            <input type="checkbox" id="step-3" class="step-checkbox">
+            <label for="step-3"><strong>3. Pair Your First Remote Peer:</strong> Click <strong>Add Remote Device</strong> on Device A, paste Device B's ID, assign a clear <strong>Device Name</strong>, click <strong>Save</strong>, and accept the pairing banner on Device B. <em>(Done: both devices show <strong>Connected</strong> under Remote Devices.)</em></label>
+          </div>
+        </li>
+        <li class="check-item">
+          <div class="check-row">
+            <input type="checkbox" id="step-4" class="step-checkbox">
+            <label for="step-4"><strong>4. Create &amp; Share a Folder:</strong> Click <strong>Add Folder</strong>, configure <strong>Folder Label</strong> and <strong>Folder Path</strong>, check your paired peer under <strong>Sharing</strong>, click <strong>Save</strong>, and accept the folder invitation on Device B. <em>(Done: folder displays <strong>Up to Date</strong> with <code>.stfolder</code> created.)</em></label>
+          </div>
+        </li>
+        <li class="check-item">
+          <div class="check-row">
+            <input type="checkbox" id="step-5" class="step-checkbox">
+            <label for="step-5"><strong>5. Enable Versioning &amp; Ignore Guardrails:</strong> Configure <strong>Trash Can</strong> (with optional <code>maxSize</code>) or <strong>Staggered</strong> under <strong>Edit Folder &gt; File Versioning</strong> on your backup peer, and add local exclusions in <strong>Ignore Patterns</strong> using <code>//</code> comments. <em>(Done: test edit syncs cleanly and remote overwrite archives in <code>.stversions/</code>.)</em></label>
+          </div>
+        </li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Prepared by Armen Vardanyan · Technical Writing Portfolio (<code>10-in-app-microcopy-pack/</code>)</p>
+      <p>Verified against Syncthing Web GUI (<code>lang-en.json</code>) · <a href="../README.md">Case Study README</a></p>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

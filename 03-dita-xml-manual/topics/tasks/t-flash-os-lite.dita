@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE task PUBLIC "-//OASIS//DTD DITA Task//EN" "task.dtd">
+<task id="t-flash-os-lite" xml:lang="en-US">
+  <title>Flash Raspberry Pi OS Lite with Headless Pre-Configuration</title>
+  <shortdesc>Write <keyword keyref="os-name"/> to a microSD card and pre-configure SSH key login, hostname, and networking before first boot.</shortdesc>
+  <taskbody>
+    <prereq>
+      <ul>
+        <li>An administrative workstation with <keyword keyref="imager-name"/> (<keyword keyref="imager-version"/>) installed.</li>
+        <li>A microSD card (16 GB or larger, A1/A2 rated) inserted into a USB card reader.</li>
+        <li>An existing <keyword keyref="ssh-key-type"/> key pair on your workstation (create one with <cmdname>ssh-keygen -t ed25519</cmdname> if needed).</li>
+      </ul>
+      <note conref="../../reuse/warnings-warehouse.dita#warnings-warehouse/warn-sd-overwrite"/>
+    </prereq>
+
+    <context>
+      <p>
+        Because <keyword keyref="os-name"/> includes no default account, pre-configuring OS
+        Customisation in <keyword keyref="imager-name"/> enables secure first-boot SSH access
+        without connecting a monitor or keyboard.
+      </p>
+    </context>
+
+    <steps>
+      <step>
+        <cmd>Launch <keyword keyref="imager-name"/> and select <uicontrol>Choose Device</uicontrol> to pick your <keyword keyref="product-name"/> model.</cmd>
+      </step>
+      <step>
+        <cmd>Select <uicontrol>Choose OS</uicontrol> &gt; <uicontrol>Raspberry Pi OS (other)</uicontrol> &gt; <uicontrol><keyword keyref="os-name"/></uicontrol>.</cmd>
+      </step>
+      <step>
+        <cmd>Select <uicontrol>Choose Storage</uicontrol> and verify the microSD card device name and capacity before selecting it.</cmd>
+      </step>
+      <step>
+        <cmd>Click <uicontrol>Next</uicontrol>, then select <uicontrol>Edit Settings</uicontrol> to open <uicontrol>OS Customisation</uicontrol>.</cmd>
+      </step>
+      <step>
+        <cmd>On the <uicontrol>General</uicontrol> tab, set a unique hostname (for example, <userinput>rpi-srv-01</userinput>), create a non-default username and password, configure Wi-Fi credentials if not using Ethernet, and select your locale and time zone.</cmd>
+      </step>
+      <step>
+        <cmd>Switch to the <uicontrol>Services</uicontrol> tab, select <uicontrol>Enable SSH</uicontrol>, choose <uicontrol>Allow public-key authentication only</uicontrol>, and paste the contents of <filepath>~/.ssh/id_ed25519.pub</filepath>.</cmd>
+      </step>
+      <step>
+        <cmd>Select <uicontrol>Save</uicontrol>, confirm <uicontrol>Yes</uicontrol> to apply custom settings, and wait for flashing and verification to complete.</cmd>
+        <stepresult>
+          <keyword keyref="imager-name"/> verifies the written blocks and safely ejects the microSD card.
+        </stepresult>
+      </step>
+    </steps>
+
+    <result>
+      <p>
+        Your microSD card now contains <keyword keyref="os-name"/> with first-boot SSH key
+        authentication, hostname, and network settings staged in <filepath>/boot/firmware/</filepath>.
+      </p>
+    </result>
+
+    <postreq>
+      <p>
+        Insert the microSD card into your <keyword keyref="product-name"/>, connect Ethernet (if
+        used), attach USB-C power, and continue to <xref href="t-first-boot-ssh.dita"/>.
+      </p>
+    </postreq>
+  </taskbody>
+</task>

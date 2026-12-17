@@ -1,0 +1,29 @@
+# Raw GitHub Commit Log: syncthing/syncthing (v2.1.7...v2.2.0)
+# Release Published: 2026-12-08T10:17:33Z
+# Release URL: https://github.com/syncthing/syncthing/releases/tag/v2.2.0
+# Total Commits: 24
+
+a4a2da47 | 2026-10-22 | axos88 | fix(model): skip ignored folders when auto-accepting (fixes #10935)
+70b5bc78 | 2026-10-26 | st-release | chore(gui, man, authors): update docs, translations, and contributors
+9da9c11e | 2026-10-27 | tbodt | feat(api): magic token authentication from `syncthing browse` (#10810)
+ed38528d | 2026-10-27 | calmh | fix: invalid files on remote devices are not "available" (fixes #10943) (#10944)
+b3473437 | 2026-11-02 | st-release | chore(gui, man, authors): update docs, translations, and contributors
+ed2e0fd4 | 2026-11-09 | st-release | chore(gui, man, authors): update docs, translations, and contributors
+b0df1033 | 2026-11-16 | st-release | chore(gui, man, authors): update docs, translations, and contributors
+f2ed5234 | 2026-11-19 | calmh | refactor(discover): simplify cache handling by moving to the cachedFinder (#10956)
+0f77b915 | 2026-11-21 | acolomb | chore(gui): remove empty "az" and "ckb" translation files (#10959)
+992ae894 | 2026-11-23 | st-release | chore(gui, man, authors): update docs, translations, and contributors
+85c92411 | 2026-11-25 | calmh | build: add hash references to actions where it was missing (#10962)
+07cb5be5 | 2026-11-25 | calmh | build: skip branch builds for dependabot
+bf6e59f2 | 2026-11-25 | dependabot[bot] | build(deps): bump the dependencies group with 11 updates (#10963)
+82e1f610 | 2026-11-25 | dependabot[bot] | build(deps): bump the actions group across 1 directory with 15 updates (#10964)
+134b625b | 2026-11-25 | calmh | build: follow rename of azure/artifact-signing-action
+1107b3cd | 2026-11-25 | calmh | feat: add max size config to trashcan and simple versioner (fixes #9581) (#10930)
+ce84f4f3 | 2026-11-29 | calmh | chore: update to aws-sdk-v2
+150bf1b2 | 2026-11-29 | calmh | build: print version summary up front
+76540b6d | 2026-11-30 | st-release | chore(gui, man, authors): update docs, translations, and contributors
+604b5e16 | 2026-12-03 | calmh | fix(protocol): properly clear and truncate request buffers
+072e0ea9 | 2026-12-07 | st-release | chore(gui, man, authors): update docs, translations, and contributors
+58d855a7 | 2026-12-08 | dependabot[bot] | build(deps): bump the dependencies group with 2 updates (#10973)
+510e2b7f | 2026-12-08 | dependabot[bot] | build(deps): bump actions/setup-go from 7.0.0 to 7.1.0 in the actions group (#10974)
+4c765892 | 2026-12-08 | calmh | doc: add release note for v2.2.0

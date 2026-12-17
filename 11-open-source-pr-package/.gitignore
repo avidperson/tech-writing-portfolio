@@ -1,0 +1,12 @@
+# Local cloned upstream repositories (each maintains its own .git and feature branch;
+# tracked portably in this repository via patches/pr-*.patch and patches/repos-manifest.json)
+pr-1/
+pr-2/
+pr-3/
+
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db

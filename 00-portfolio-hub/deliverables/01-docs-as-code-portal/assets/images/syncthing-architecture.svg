@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Syncthing Decentralized Peer-to-Peer System Architecture</title>
+  <desc id="arch-desc">Architecture diagram showing two peer Syncthing nodes authenticating directly via TLS 1.3 Device IDs over the Block Exchange Protocol on port 22000, supported by Local UDP 21027 and Global HTTPS discovery for IP lookup and optional end-to-end encrypted Relay v1 fallback on port 22067.</desc>
+
+  <defs>
+    <marker id="arrow-teal-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-teal-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 10 1.5 L 1 5 L 10 8.5 z" fill="#0f766e"/>
+    </marker>
+    <marker id="arrow-indigo" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#4338ca"/>
+    </marker>
+    <marker id="arrow-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#b45309"/>
+    </marker>
+    <marker id="arrow-amber-start" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 10 1.5 L 1 5 L 10 8.5 z" fill="#b45309"/>
+    </marker>
+  </defs>
+
+  <!-- Outer Canvas -->
+  <rect x="2" y="2" width="956" height="556" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- Top Header Banner -->
+  <rect x="2" y="2" width="956" height="50" rx="10" fill="#08689b"/>
+  <rect x="2" y="38" width="956" height="14" fill="#08689b"/>
+  <text x="28" y="33" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="17" font-weight="700" fill="#ffffff">Syncthing Decentralized Peer-to-Peer Topology &amp; Network Planes</text>
+  <text x="932" y="33" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="12" fill="#e0f2fe">BEP v1 / TLS 1.3</text>
+
+  <!-- Control Plane Box 1: Discovery Services -->
+  <rect x="76" y="72" width="368" height="110" rx="8" fill="#eef2ff" stroke="#4338ca" stroke-width="1.75"/>
+  <rect x="76" y="72" width="368" height="28" rx="8" fill="#4338ca"/>
+  <rect x="76" y="88" width="368" height="12" fill="#4338ca"/>
+  <text x="92" y="91" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Discovery Plane (Address Lookup Only)</text>
+  <text x="92" y="120" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1b4b">• Local LAN Broadcast/Multicast: 21027/UDP</text>
+  <text x="92" y="141" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="600" fill="#1e1b4b">• Global Discovery Pool: HTTPS (443/TCP)</text>
+  <text x="92" y="164" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#334155">Maps Device ID → IP:Port. Receives zero file names or blocks.</text>
+
+  <!-- Fallback Plane Box 2: Relay Pool -->
+  <rect x="516" y="72" width="368" height="110" rx="8" fill="#fef3c7" stroke="#b45309" stroke-width="1.75"/>
+  <rect x="516" y="72" width="368" height="28" rx="8" fill="#b45309"/>
+  <rect x="516" y="88" width="368" height="12" fill="#b45309"/>
+  <text x="532" y="91" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Relay Fallback Plane (NAT Traversal Backup)</text>
+  <text x="532" y="120" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="600" fill="#451a03">• Public or Private Relay Pool: 22067/TCP</text>
+  <text x="532" y="141" font-family="JetBrains Mono, Consolas, monospace" font-size="11.5" font-weight="600" fill="#451a03">• Protocol: Relay v1 (Session Byte Proxy)</text>
+  <text x="532" y="164" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" fill="#334155">Forwards opaque BEP TLS ciphertext; cannot decrypt data.</text>
+
+  <!-- Connector Lines: Peers to Discovery -->
+  <path d="M 155 244 L 155 198 L 215 198 L 215 186" fill="none" stroke="#4338ca" stroke-width="1.75" stroke-dasharray="5,4" marker-end="url(#arrow-indigo)"/>
+  <path d="M 730 244 L 730 206 L 340 206 L 340 186" fill="none" stroke="#4338ca" stroke-width="1.75" stroke-dasharray="5,4" marker-end="url(#arrow-indigo)"/>
+
+  <!-- Connector Lines: Peers via Relay Fallback -->
+  <path d="M 255 244 L 255 220 L 625 220 L 625 186" fill="none" stroke="#b45309" stroke-width="1.75" stroke-dasharray="7,4" marker-start="url(#arrow-amber-start)" marker-end="url(#arrow-amber)"/>
+  <path d="M 805 244 L 805 186" fill="none" stroke="#b45309" stroke-width="1.75" stroke-dasharray="7,4" marker-start="url(#arrow-amber-start)" marker-end="url(#arrow-amber)"/>
+
+  <!-- Peer A Card -->
+  <rect x="44" y="246" width="292" height="240" rx="8" fill="#ffffff" stroke="#08689b" stroke-width="2"/>
+  <rect x="44" y="246" width="292" height="36" rx="8" fill="#08689b"/>
+  <rect x="44" y="268" width="292" height="14" fill="#08689b"/>
+  <text x="60" y="269" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Peer A — Workstation Node</text>
+  <text x="322" y="269" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#e0f2fe">cert.pem → ID-A</text>
+
+  <!-- Peer A Internal Layers -->
+  <rect x="60" y="294" width="260" height="46" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.25"/>
+  <text x="72" y="313" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Web GUI &amp; Local REST API</text>
+  <text x="72" y="330" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#0369a1">127.0.0.1:8384 (HTTPS / API Key)</text>
+
+  <rect x="60" y="350" width="260" height="54" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.25"/>
+  <text x="72" y="370" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Core Sync Engine &amp; Index DB</text>
+  <text x="72" y="387" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#334155">config.xml | SHA-256 block table</text>
+
+  <rect x="60" y="414" width="260" height="58" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.25"/>
+  <text x="72" y="434" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Synced Folder (Folder ID: docs-prod)</text>
+  <text x="72" y="451" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#334155">~/Sync/.stfolder | .stignore (local)</text>
+
+  <!-- Peer B Card -->
+  <rect x="624" y="246" width="292" height="240" rx="8" fill="#ffffff" stroke="#08689b" stroke-width="2"/>
+  <rect x="624" y="246" width="292" height="36" rx="8" fill="#08689b"/>
+  <rect x="624" y="268" width="292" height="14" fill="#08689b"/>
+  <text x="640" y="269" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Peer B — Headless Linux Server</text>
+  <text x="902" y="269" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#e0f2fe">cert.pem → ID-B</text>
+
+  <!-- Peer B Internal Layers -->
+  <rect x="640" y="294" width="260" height="46" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.25"/>
+  <text x="652" y="313" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Web GUI (Loopback + SSH Tunnel)</text>
+  <text x="652" y="330" font-family="JetBrains Mono, Consolas, monospace" font-size="11" fill="#0369a1">ssh -L 9384:127.0.0.1:8384</text>
+
+  <rect x="640" y="350" width="260" height="54" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.25"/>
+  <text x="652" y="370" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Core Sync Engine &amp; Index DB</text>
+  <text x="652" y="387" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#334155">config.xml | inotify fsWatcher</text>
+
+  <rect x="640" y="414" width="260" height="58" rx="5" fill="#f1f5f9" stroke="#64748b" stroke-width="1.25"/>
+  <text x="652" y="434" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Synced Folder (Folder ID: docs-prod)</text>
+  <text x="652" y="451" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" fill="#334155">/srv/sync/.stfolder | .stversions/</text>
+
+  <!-- Direct BEP Data Plane Tunnel (Center) -->
+  <line x1="340" y1="377" x2="620" y2="377" stroke="#0f766e" stroke-width="3.2" marker-start="url(#arrow-teal-start)" marker-end="url(#arrow-teal-end)"/>
+
+  <rect x="374" y="294" width="212" height="68" rx="7" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.75"/>
+  <text x="480" y="315" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#134e4a">Direct BEP Data Plane</text>
+  <text x="480" y="333" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="600" fill="#0f766e">22000/TCP &amp; 22000/UDP (QUIC)</text>
+  <text x="480" y="350" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#115e59">Mutual TLS Device ID Verification</text>
+
+  <rect x="384" y="394" width="192" height="44" rx="6" fill="#ffffff" stroke="#0f766e" stroke-width="1.25"/>
+  <text x="480" y="413" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" font-weight="600" fill="#0f172a">Exchanges Delta Indexes</text>
+  <text x="480" y="429" text-anchor="middle" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11" fill="#334155">&amp; Changed SHA-256 Blocks</text>
+
+  <!-- Bottom Legend Bar -->
+  <rect x="44" y="504" width="872" height="38" rx="6" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25"/>
+  <line x1="64" y1="523" x2="100" y2="523" stroke="#0f766e" stroke-width="3"/>
+  <text x="108" y="527" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Direct BEP Sync Stream (TLS 1.3)</text>
+
+  <line x1="348" y1="523" x2="384" y2="523" stroke="#4338ca" stroke-width="2" stroke-dasharray="5,4"/>
+  <text x="392" y="527" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Discovery Lookup (IP:Port Metadata)</text>
+
+  <line x1="644" y1="523" x2="680" y2="523" stroke="#b45309" stroke-width="2" stroke-dasharray="7,4"/>
+  <text x="688" y="527" font-family="Inter, Segoe UI, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Relay Fallback (Encrypted Ciphertext)</text>
+</svg>

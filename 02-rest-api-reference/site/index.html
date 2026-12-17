@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Developer Quickstart, live-tested curl and Python requests examples, sample JSON payloads, and HTTP error-handling reference for the Open-Meteo Weather API.">
+  <title>Developer Quickstart | Open-Meteo Weather REST API</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230369a1'/%3E%3Ccircle cx='13' cy='13' r='5' fill='%23fde047'/%3E%3Cpath d='M11 23h12a4 4 0 0 0 0-8 5.5 5.5 0 0 0-10.6-1.5A3.5 3.5 0 0 0 11 23z' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="portal-topbar">
+    <div class="container topbar-inner">
+      <a class="brand-title" href="./index.html">
+        <span>Open-Meteo Weather API</span>
+        <span class="spec-badge">OpenAPI 3.0.3</span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul role="list">
+          <li><a href="./index.html" aria-current="page">Developer Quickstart</a></li>
+          <li><a href="./api-reference.html">Interactive API Reference</a></li>
+          <li><a href="./openapi.yaml">openapi.yaml</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container">
+      <p class="eyebrow">REST API Developer Documentation</p>
+      <h1 id="hero-heading">Open-Meteo Weather Forecast API — Quickstart</h1>
+      <p class="hero-lead">
+        Query current observations, hourly numerical weather prediction time series, and daily aggregations over stateless HTTPS GET requests. Every code snippet, JSON response, and HTTP error message below was executed and verified against <code>https://api.open-meteo.com</code>.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="./api-reference.html">Open Interactive Redoc Reference</a>
+        <a class="btn btn-outline" href="./openapi.yaml">Download OpenAPI 3.0.3 Spec</a>
+      </div>
+    </div>
+  </section>
+
+  <main id="main-content" class="container" tabindex="-1">
+    <section class="doc-section" aria-labelledby="sec-access">
+      <h2 id="sec-access">1. Access Tiers, Base URLs &amp; Rate Limits</h2>
+      <p>
+        Open-Meteo blends national high-resolution models (1–2 km in Europe and North America) with global models (<strong>ECMWF IFS/AIFS</strong> and <strong>NOAA GFS</strong>) without requiring an API key for non-commercial workloads.
+      </p>
+
+      <div tabindex="0" role="region" aria-labelledby="cap-access" class="table-wrapper">
+        <table>
+          <caption id="cap-access">Open-Meteo environment endpoints, authentication rules, and request quotas</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tier</th>
+              <th scope="col">Base URL</th>
+              <th scope="col">Authentication</th>
+              <th scope="col">Weighted Rate Limits</th>
+              <th scope="col">License &amp; Permitted Scope</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Free Non-Commercial</th>
+              <td><code>https://api.open-meteo.com</code></td>
+              <td>None (omit <code>apikey</code>)</td>
+              <td><code>600</code>/min · <code>5,000</code>/hr · <code>10,000</code>/day</td>
+              <td>Non-commercial apps &amp; research with CC BY 4.0 attribution</td>
+            </tr>
+            <tr>
+              <th scope="row">Commercial Plan</th>
+              <td><code>https://customer-api.open-meteo.com</code></td>
+              <td><code>?apikey=&lt;YOUR_KEY&gt;</code></td>
+              <td>Contracted plan quota</td>
+              <td>Commercial SaaS, ad-supported products, and business workloads</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <ul>
+        <li><strong><code>GET /v1/forecast</code></strong> — Best-match regional + global model blend for any WGS84 coordinate pair.</li>
+        <li><strong><code>GET /v1/ecmwf</code></strong> — Direct ECMWF IFS (0.25°) and AIFS global open-data model forecasts.</li>
+        <li><strong><code>GET /v1/gfs</code></strong> — Direct U.S. NOAA GFS global model seamlessly paired with 3 km continental HRRR updates.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section" aria-labelledby="sec-examples">
+      <h2 id="sec-examples">2. Tested <code>curl</code> &amp; Python (<code>requests</code>) Examples</h2>
+      <p>
+        Pass <code>latitude</code> (<code>-90</code> to <code>90</code>), <code>longitude</code> (<code>-180</code> to <code>180</code>), and comma-separated variable names under <code>current</code>, <code>hourly</code>, or <code>daily</code>.
+      </p>
+
+      <div class="callout">
+        <strong>Windows PowerShell Tip:</strong> PowerShell 5.1 aliases <code>curl</code> to <code>Invoke-WebRequest</code>. Run <code>curl.exe</code> explicitly on Windows, or run <code>curl</code> directly in Bash/Zsh on Linux and macOS.
+      </div>
+
+      <h3>Single-Location Forecast (<code>curl</code>)</h3>
+      <div class="code-panel">
+        <div class="code-panel-header">
+          <span>Bash / Terminal — GET /v1/forecast (Berlin, 1 day)</span>
+          <button type="button" class="copy-btn" data-copy-target="code-curl-single">Copy</button>
+        </div>
+        <pre><code id="code-curl-single">curl -sS "https://api.open-meteo.com/v1/forecast?latitude=52.52&amp;longitude=13.41&amp;current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m,wind_direction_10m&amp;hourly=temperature_2m,precipitation_probability,precipitation,wind_speed_10m&amp;daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&amp;timezone=Europe%2FBerlin&amp;forecast_days=1"</code></pre>
+      </div>
+
+      <h3>Multi-Coordinate Batch Query (<code>curl</code>)</h3>
+      <p>
+        Supply equal-length comma-separated coordinate lists to fetch multiple cities in one round trip (returns a JSON array):
+      </p>
+      <div class="code-panel">
+        <div class="code-panel-header">
+          <span>Bash / Terminal — Multi-location batch (Berlin &amp; Paris)</span>
+          <button type="button" class="copy-btn" data-copy-target="code-curl-batch">Copy</button>
+        </div>
+        <pre><code id="code-curl-batch">curl -sS "https://api.open-meteo.com/v1/forecast?latitude=52.52,48.85&amp;longitude=13.41,2.35&amp;current=temperature_2m,wind_speed_10m,weather_code&amp;timezone=auto"</code></pre>
+      </div>
+
+      <h3>Production-Ready Python Client (<code>requests</code>)</h3>
+      <div class="code-panel">
+        <div class="code-panel-header">
+          <span>Python 3 — examples/quickstart_forecast.py</span>
+          <button type="button" class="copy-btn" data-copy-target="code-python">Copy</button>
+        </div>
+        <pre><code id="code-python">from typing import Any
+import requests
+
+BASE_URL = "https://api.open-meteo.com/v1/forecast"
+
+
+class OpenMeteoAPIError(RuntimeError):
+    def __init__(self, status_code: int, reason: str) -> None:
+        super().__init__(f"Open-Meteo HTTP {status_code}: {reason}")
+        self.status_code = status_code
+        self.reason = reason
+
+
+def fetch_forecast(params: dict[str, Any], timeout: float = 15.0) -> Any:
+    response = requests.get(
+        BASE_URL,
+        params=params,
+        headers={"Accept": "application/json"},
+        timeout=timeout,
+    )
+    payload = (
+        response.json()
+        if "application/json" in response.headers.get("Content-Type", "")
+        else None
+    )
+    if not response.ok:
+        reason = (
+            payload.get("reason")
+            if isinstance(payload, dict) and payload.get("error")
+            else response.reason
+        )
+        raise OpenMeteoAPIError(response.status_code, str(reason))
+    return payload
+
+
+data = fetch_forecast(
+    {
+        "latitude": 52.52,
+        "longitude": 13.41,
+        "current": "temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m",
+        "hourly": "temperature_2m,precipitation_probability,wind_speed_10m",
+        "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum",
+        "timezone": "Europe/Berlin",
+        "forecast_days": 1,
+    }
+)
+
+print(f"Berlin now: {data['current']['temperature_2m']} {data['current_units']['temperature_2m']}")
+for ts, temp, pop in list(
+    zip(
+        data["hourly"]["time"],
+        data["hourly"]["temperature_2m"],
+        data["hourly"]["precipitation_probability"],
+    )
+)[:3]:
+    print(f"  {ts} -&gt; {temp} °C (precip probability: {pop}%)")</code></pre>
+      </div>
+    </section>
+
+    <section class="doc-section" aria-labelledby="sec-json">
+      <h2 id="sec-json">3. Verified Sample JSON Payload</h2>
+      <p>
+        Live <code>200 OK</code> response captured from <code>GET /v1/forecast</code> for Berlin (hourly arrays trimmed to the first 3 timestamps for display):
+      </p>
+
+      <div class="code-panel">
+        <div class="code-panel-header">
+          <span>HTTP 200 OK — application/json; charset=utf-8</span>
+          <button type="button" class="copy-btn" data-copy-target="code-json-sample">Copy</button>
+        </div>
+        <pre><code id="code-json-sample">{
+  "latitude": 52.512604,
+  "longitude": 13.419517,
+  "generationtime_ms": 0.3838539123535156,
+  "utc_offset_seconds": 3600,
+  "timezone": "Europe/Berlin",
+  "timezone_abbreviation": "GMT+1",
+  "elevation": 38.0,
+  "current_units": {
+    "time": "iso8601",
+    "interval": "seconds",
+    "temperature_2m": "°C",
+    "relative_humidity_2m": "%",
+    "apparent_temperature": "°C",
+    "precipitation": "mm",
+    "weather_code": "wmo code",
+    "wind_speed_10m": "km/h",
+    "wind_direction_10m": "°"
+  },
+  "current": {
+    "time": "2026-12-12T06:30",
+    "interval": 900,
+    "temperature_2m": 0.8,
+    "relative_humidity_2m": 83,
+    "apparent_temperature": -3.9,
+    "precipitation": 0.0,
+    "weather_code": 3,
+    "wind_speed_10m": 15.8,
+    "wind_direction_10m": 291
+  },
+  "hourly_units": {
+    "time": "iso8601",
+    "temperature_2m": "°C",
+    "precipitation_probability": "%",
+    "precipitation": "mm",
+    "wind_speed_10m": "km/h"
+  },
+  "hourly": {
+    "time": ["2026-12-12T00:00", "2026-12-12T01:00", "2026-12-12T02:00"],
+    "temperature_2m": [2.1, 1.8, 1.2],
+    "precipitation_probability": [0, 0, 0],
+    "precipitation": [0.0, 0.0, 0.0],
+    "wind_speed_10m": [15.9, 15.3, 15.0]
+  },
+  "daily_units": {
+    "time": "iso8601",
+    "weather_code": "wmo code",
+    "temperature_2m_max": "°C",
+    "temperature_2m_min": "°C",
+    "precipitation_sum": "mm"
+  },
+  "daily": {
+    "time": ["2026-12-12"],
+    "weather_code": [71],
+    "temperature_2m_max": [2.9],
+    "temperature_2m_min": [-0.1],
+    "precipitation_sum": [2.0]
+  }
+}</code></pre>
+      </div>
+
+      <ul>
+        <li><strong>Grid-Cell Coordinate Snapping:</strong> Input <code>52.52, 13.41</code> returns <code>52.512604, 13.419517</code> (the center of the matched NWP grid cell). Never test exact equality between input and output coordinates.</li>
+        <li><strong>Unit Labels in <code>*_units</code>:</strong> Read units dynamically from <code>current_units</code>, <code>hourly_units</code>, and <code>daily_units</code>. Requesting <code>wind_speed_unit=mph</code> returns <code>"mp/h"</code> in unit maps.</li>
+        <li><strong>Parallel Array Indexing:</strong> Every requested array inside <code>hourly</code> or <code>daily</code> aligns 1-to-1 by array index with <code>hourly.time</code> or <code>daily.time</code>.</li>
+      </ul>
+    </section>
+
+    <section class="doc-section" aria-labelledby="sec-errors">
+      <h2 id="sec-errors">4. HTTP Error-Handling Reference</h2>
+      <p>
+        Failed requests return <code>application/json; charset=utf-8</code> with <code>{"error": true, "reason": "..."}</code>:
+      </p>
+
+      <div class="code-panel">
+        <div class="code-panel-header">
+          <span>HTTP 400 Bad Request — Verified Error Envelope</span>
+        </div>
+        <pre><code>{
+  "error": true,
+  "reason": "Latitude must be in range of -90 to 90°. Given: 120.0."
+}</code></pre>
+      </div>
+
+      <div tabindex="0" role="region" aria-labelledby="cap-errors" class="table-wrapper">
+        <table>
+          <caption id="cap-errors">HTTP error status codes, verified Open-Meteo reason strings, and client recovery strategies</caption>
+          <thead>
+            <tr>
+              <th scope="col">Status</th>
+              <th scope="col">Trigger Condition</th>
+              <th scope="col">Verified Live <code>reason</code> String</th>
+              <th scope="col">Recommended Client Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="status-code">400</span></th>
+              <td>Out-of-range WGS84 coordinates</td>
+              <td><code>"Latitude must be in range of -90 to 90°. Given: 120.0."</code></td>
+              <td>Clamp or validate <code>latitude</code> (<code>-90..90</code>) and <code>longitude</code> (<code>-180..180</code>) before sending; do not retry.</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="status-code">400</span></th>
+              <td>Unknown weather variable name</td>
+              <td><code>"Invalid value: Cannot initialize ... from invalid String value invalid_variable_name"</code></td>
+              <td>Check variable identifiers against the enums in <a href="./api-reference.html">Interactive API Reference</a>; fail fast.</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="status-code">400</span></th>
+              <td>Mismatched batch coordinate counts</td>
+              <td><code>"Parameter 'latitude' and 'longitude' must have the same number of elements"</code></td>
+              <td>Serialize coordinate tuples together so <code>latitude</code> and <code>longitude</code> lists always match in length.</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="status-code">400</span></th>
+              <td>Inverted date range (<code>end_date &lt; start_date</code>)</td>
+              <td><code>"End-date must be larger or equals than start-date"</code></td>
+              <td>Validate <code>start_date &lt;= end_date</code> in <code>YYYY-MM-DD</code> format and omit <code>past_days</code> when explicit dates are set.</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="status-code">404</span></th>
+              <td>Unrecognized endpoint route</td>
+              <td><code>"Not Found"</code> (with <code>"error": true</code>)</td>
+              <td>Confirm path matches <code>/v1/forecast</code>, <code>/v1/ecmwf</code>, or <code>/v1/gfs</code>.</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="status-code">429</span></th>
+              <td>Free-tier quota exceeded</td>
+              <td><code>"Minutely API request limit exceeded. Please try again in one minute."</code></td>
+              <td>Cache forecast responses for 15–60 minutes, batch coordinates, and back off for at least 60 seconds.</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="status-code">502 / 503 / 504</span></th>
+              <td>Transient upstream gateway timeout</td>
+              <td>Gateway status text or JSON error envelope</td>
+              <td>Retry idempotent <code>GET</code> calls up to 3 times using jittered exponential backoff (<code>1s</code>, <code>2s</code>, <code>4s</code>).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      Open-Meteo Weather REST API Reference &amp; Quickstart Package — Verified against live API responses and validated with Redocly CLI (OpenAPI 3.0.3). Forecast data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0).
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("click", async (event) => {
+      const btn = event.target instanceof Element ? event.target.closest("[data-copy-target]") : null;
+      if (!btn) return;
+      const codeEl = document.getElementById(btn.getAttribute("data-copy-target"));
+      if (!codeEl || !navigator.clipboard) return;
+      try {
+        await navigator.clipboard.writeText(codeEl.textContent || "");
+        const prev = btn.textContent;
+        btn.textContent = "Copied";
+        setTimeout(() => { btn.textContent = prev; }, 1600);
+      } catch (_) {}
+    });
+  </script>
+</body>
+</html>

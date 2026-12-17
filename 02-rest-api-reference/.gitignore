@@ -1,0 +1,6 @@
+# Isolated environments & dependency caches
+.venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.npm/

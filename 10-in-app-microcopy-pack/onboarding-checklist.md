@@ -1,0 +1,11 @@
+# Syncthing First-Run Onboarding Checklist (5 Steps)
+
+Complete these five steps in the Syncthing Web GUI (`http://127.0.0.1:8384`) on your first launch to secure the admin interface, pair a peer device, and verify encrypted folder synchronization.
+
+| Step | Action in Syncthing Web GUI | Done Criteria / Verification |
+| :---: | :--- | :--- |
+| **1** | **Secure the Web GUI:** Open **Actions** > **Settings** > **GUI**, confirm **GUI Listen Address** stays bound to `127.0.0.1:8384`, enter a **GUI Authentication User** and strong **GUI Authentication Password**, and click **Save**. *(Optional: use `syncthing browse` on `v2.2.0+` for one-click local magic-token login.)* | Reloading `http://127.0.0.1:8384` prompts for credentials and clears any unauthenticated GUI warning banner. |
+| **2** | **Copy Your Device ID:** On your second device, open **Actions** > **Show ID** and copy the 56-character Device ID (or run `syncthing device-id` on a headless server). | You have the complete 56-character Device ID ready on your clipboard without truncated groups. |
+| **3** | **Pair Your First Remote Peer:** On Device A, click **Add Remote Device**, paste Device B's ID into **Device ID**, enter a recognizable **Device Name**, and click **Save**. Accept the incoming device request banner on Device B. | Both devices list each other under **Remote Devices** with status **Connected** (direct LAN/WAN or Relay). |
+| **4** | **Create & Share a Folder:** Click **Add Folder**, set a clear **Folder Label** and local **Folder Path**, switch to the **Sharing** tab, check your paired remote device, and click **Save**. Accept the shared folder prompt on the remote peer. | The folder card displays **Up to Date** on both peers and creates the `.stfolder` safety marker inside the folder root. |
+| **5** | **Enable Safety Guardrails (Versioning & Ignores):** Open **Edit Folder** > **File Versioning** on your backup/NAS peer and choose **Trash Can** (with cleanout days + optional `maxSize`) or **Staggered**. Open **Ignore Patterns** on any peer that needs local exclusions (for example, `node_modules/`, `*.tmp`) using `//` comments. | Creating a test file on Device A syncs to Device B within seconds; modifying or deleting it from Device A archives the prior version under `.stversions/` on Device B. |
