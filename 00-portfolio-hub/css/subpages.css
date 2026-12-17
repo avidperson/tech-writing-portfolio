@@ -621,35 +621,35 @@ body.is-rail-dragging .v-progress-tip {
   opacity: 0;
 }
 
-/* Generous, balanced breathing room between left rail and page content */
+/* Symmetric left/right content spacing with the left rail centered in the left gutter */
 @media (max-width: 1319px) {
   .subpage-body[data-page="samples"] .vertical-progress-rail {
-    inset-inline-start: 0.65rem;
+    inset-inline-start: 0.75rem;
   }
 
   .subpage-body[data-page="samples"].has-progress-rail .subpage-main {
-    padding-inline-start: 1.65rem;
+    padding-inline: 1.55rem;
   }
 }
 
 @media (max-width: 979px) {
   .subpage-body[data-page="experience"] .vertical-progress-rail {
-    inset-inline-start: 0.65rem;
+    inset-inline-start: 0.75rem;
   }
 
   .subpage-body[data-page="experience"].has-progress-rail .subpage-main {
-    padding-inline-start: 1.65rem;
+    padding-inline: 1.55rem;
   }
 }
 
 @media (max-width: 600px) {
   .subpage-body[data-page="samples"] .vertical-progress-rail,
   .subpage-body[data-page="experience"] .vertical-progress-rail {
-    inset-inline-start: 0.5rem;
+    inset-inline-start: 0.425rem;
   }
 
   .subpage-body.has-progress-rail .subpage-main {
-    padding-inline-start: 1.4rem;
+    padding-inline: 1.25rem;
   }
 }
 
@@ -657,7 +657,7 @@ body.is-rail-dragging .v-progress-tip {
   .vertical-progress-rail,
   .subpage-body[data-page="samples"] .vertical-progress-rail,
   .subpage-body[data-page="experience"] .vertical-progress-rail {
-    inset-inline-start: 0.35rem;
+    inset-inline-start: 0.525rem;
     gap: 0.32rem;
   }
 
@@ -670,7 +670,7 @@ body.is-rail-dragging .v-progress-tip {
   }
 
   .subpage-body.has-progress-rail .subpage-main {
-    padding-inline-start: 1.15rem;
+    padding-inline: 0.95rem;
   }
 }
 
@@ -678,7 +678,7 @@ body.is-rail-dragging .v-progress-tip {
   .vertical-progress-rail,
   .subpage-body[data-page="samples"] .vertical-progress-rail,
   .subpage-body[data-page="experience"] .vertical-progress-rail {
-    inset-inline-start: calc(0.45rem + env(safe-area-inset-left, 0px));
+    inset-inline-start: calc(0.78rem + env(safe-area-inset-left, 0px));
     gap: 0.3rem;
   }
 
@@ -691,7 +691,8 @@ body.is-rail-dragging .v-progress-tip {
   }
 
   .subpage-body.has-progress-rail .subpage-main {
-    padding-inline-start: calc(1.35rem + env(safe-area-inset-left, 0px));
+    padding-inline-start: calc(1.15rem + env(safe-area-inset-left, 0px));
+    padding-inline-end: calc(1.15rem + env(safe-area-inset-right, 0px));
   }
 }
 
