@@ -479,6 +479,7 @@
 
   function updatePageScrollFades() {
     if (!document.body) return;
+    if (document.body.classList.contains("is-modal-open")) return;
 
     // On About Me, add bottom clearance for Back-to-Top only when content naturally overflows the viewport
     if (dom.pageType === "about" && dom.splitFolio) {
@@ -487,6 +488,13 @@
       const naturalHeight = dom.splitFolio.offsetHeight + topPad * 2;
       const aboutScrollable = naturalHeight - window.innerHeight > 24;
       document.body.classList.toggle("is-about-scrollable", aboutScrollable);
+    }
+
+    // Update header progress rail visibility first so fade math uses final layout scrollHeight
+    if (dom.pageType === "samples") {
+      updateSectionProgressRail();
+    } else if (dom.pageType === "experience") {
+      updateExperienceProgressRail();
     }
 
     const docEl = document.documentElement;
@@ -498,12 +506,6 @@
     const isScrollable = maxScroll > 60;
     const threshold = Math.max(36, Math.min(100, maxScroll * 0.22));
     setBackToTopVisible(dom.pageBackToTop, isScrollable && scrollTop >= threshold);
-
-    if (dom.pageType === "samples") {
-      updateSectionProgressRail();
-    } else if (dom.pageType === "experience") {
-      updateExperienceProgressRail();
-    }
   }
 
   function updateExperienceProgressRail() {
@@ -513,9 +515,7 @@
 
     const docEl = document.documentElement;
     const scrollTop = window.scrollY || docEl.scrollTop || 0;
-    const viewportH = window.innerHeight;
-    const scrollH = Math.max(viewportH, docEl.scrollHeight);
-    const maxScroll = Math.max(0, scrollH - viewportH);
+    const maxScroll = Math.max(0, docEl.scrollHeight - window.innerHeight);
     const wasHidden = dom.pageProgressRail.hidden;
     const shouldShow = wasHidden ? maxScroll > 28 : maxScroll > 8;
 
@@ -527,7 +527,8 @@
       dom.pageProgressRail.hidden = false;
     }
 
-    const ratio = Math.min(1, Math.max(0, (scrollTop + viewportH) / scrollH));
+    const updatedMaxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
+    const ratio = Math.min(1, Math.max(0, scrollTop / updatedMaxScroll));
     fill.style.transform = `scaleX(${ratio.toFixed(4)})`;
     dom.pageProgressRail.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
   }
@@ -591,7 +592,7 @@
         const headerH = dom.stickyHeader ? dom.stickyHeader.getBoundingClientRect().height : 0;
         const rect = section.getBoundingClientRect();
         const absTop = rect.top + (window.scrollY || docEl.scrollTop || 0);
-        const targetTop = Math.min(maxScroll, Math.max(0, Math.round(absTop - headerH - 16)));
+        const targetTop = Math.min(maxScroll, Math.max(0, Math.round(absTop - headerH - 28)));
         window.scrollTo({ top: targetTop, behavior: "smooth" });
       });
 
@@ -643,7 +644,7 @@
       const visStart = Math.max(rect.top, viewTop);
       const visEnd = Math.min(rect.bottom, viewBottom);
       const visiblePx = Math.max(0, visEnd - visStart);
-      const hasMeaningfulOverlap = visiblePx > 12;
+      const hasMeaningfulOverlap = visiblePx > 24;
 
       if (visiblePx > bestVisible) {
         bestVisible = visiblePx;
@@ -651,7 +652,7 @@
       }
 
       let seenRatio = Math.min(1, Math.max(0, (viewBottom - rect.top) / rectH));
-      if (!hasMeaningfulOverlap && rect.top >= viewBottom - 12) {
+      if (!hasMeaningfulOverlap && rect.top >= viewBottom - 24) {
         seenRatio = 0;
       }
       trail.style.transform = `scaleX(${seenRatio.toFixed(4)})`;

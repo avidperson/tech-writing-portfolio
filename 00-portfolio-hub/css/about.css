@@ -28,10 +28,9 @@
   background-clip: padding-box;
   border: 1px solid var(--border-solid);
   border-radius: 1.4rem;
-  box-shadow: light-dark(
-    0 6px 18px rgb(15 23 42 / 0.07), 0 24px 52px -14px rgb(15 23 42 / 0.16),
-    0 14px 36px rgb(0 0 0 / 0.54), 0 36px 80px -14px rgb(0 0 0 / 0.82)
-  );
+  box-shadow:
+    0 8px 24px light-dark(rgb(15 23 42 / 0.07), rgb(0 0 0 / 0.54)),
+    0 28px 64px -14px light-dark(rgb(15 23 42 / 0.16), rgb(0 0 0 / 0.82));
   overflow: hidden;
   display: grid;
   grid-template-columns: clamp(19.5rem, 32%, 21.5rem) minmax(0, 1fr);

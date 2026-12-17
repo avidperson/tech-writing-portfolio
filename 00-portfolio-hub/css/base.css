@@ -22,10 +22,7 @@
   --bg-subtle: light-dark(#eef0f4, #22252e);
   --bg-stage: light-dark(#f3f5f8, #14161b);
   --bg-header: light-dark(#cdd2dc, #1d2027);
-  --shadow-header: light-dark(
-    0 4px 18px -5px rgb(17 19 24 / 0.16),
-    0 6px 22px -4px rgb(0 0 0 / 0.58)
-  );
+  --shadow-header: 0 5px 20px -4px light-dark(rgb(17 19 24 / 0.16), rgb(0 0 0 / 0.58));
 
   --text-primary: light-dark(#111318, #f4f4f5);
   --text-secondary: light-dark(#3e4452, #c2c4cc);
@@ -41,18 +38,13 @@
   --accent-contrast: light-dark(#ffffff, #0c111d);
   --accent-soft: light-dark(rgb(37 99 235 / 0.10), rgb(122 162 247 / 0.14));
 
-  --shadow-card: light-dark(
-    0 1px 2px rgb(17 19 24 / 0.05), 0 10px 24px -12px rgb(17 19 24 / 0.12),
-    0 1px 2px rgb(0 0 0 / 0.36), 0 14px 32px -12px rgb(0 0 0 / 0.62)
-  );
-  --shadow-card-hover: light-dark(
-    0 4px 12px rgb(17 19 24 / 0.08), 0 18px 34px -14px rgb(37 99 235 / 0.16),
-    0 6px 18px rgb(0 0 0 / 0.48), 0 22px 42px -14px rgb(0 0 0 / 0.76)
-  );
-  --shadow-frame: light-dark(
-    0 4px 14px rgb(17 19 24 / 0.11),
-    0 6px 18px rgb(0 0 0 / 0.55)
-  );
+  --shadow-card:
+    0 1px 2px light-dark(rgb(17 19 24 / 0.05), rgb(0 0 0 / 0.36)),
+    0 12px 28px -12px light-dark(rgb(17 19 24 / 0.12), rgb(0 0 0 / 0.62));
+  --shadow-card-hover:
+    0 5px 15px light-dark(rgb(17 19 24 / 0.08), rgb(0 0 0 / 0.48)),
+    0 20px 38px -14px light-dark(rgb(37 99 235 / 0.16), rgb(0 0 0 / 0.76));
+  --shadow-frame: 0 5px 16px light-dark(rgb(17 19 24 / 0.11), rgb(0 0 0 / 0.55));
   --backdrop: light-dark(rgb(17 19 24 / 0.46), rgb(4 5 8 / 0.78));
 
   --status-live-bg: light-dark(#dcfce7, #052e16);
@@ -483,10 +475,7 @@ body.has-fade-bottom .edge-fade-bottom {
   font-size: 1.15rem;
   font-weight: 600;
   line-height: 1;
-  box-shadow: light-dark(
-    0 4px 14px rgb(15 23 42 / 0.07),
-    0 6px 18px rgb(0 0 0 / 0.26)
-  );
+  box-shadow: 0 5px 16px light-dark(rgb(15 23 42 / 0.08), rgb(0 0 0 / 0.28));
   cursor: pointer;
   z-index: 43;
   opacity: 0;
