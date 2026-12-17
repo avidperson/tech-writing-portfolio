@@ -14,6 +14,7 @@ Builds BOTH outputs from scripts/handbook_data.py:
 from __future__ import annotations
 
 import html
+import io
 import shutil
 import subprocess
 import sys
@@ -165,6 +166,151 @@ def add_callout_box(doc: Document, kind: str, title: str, body: str) -> None:
     spacer = doc.add_paragraph()
     spacer.paragraph_format.space_before = Pt(0)
     spacer.paragraph_format.space_after = Pt(4)
+
+
+def render_pinout_svg() -> str:
+    """Return a clean engineering-grade SVG diagram of all 3 DS18B20 packages
+    verified verbatim against Maxim Rev. 042208 Page 1 Pin Configurations.
+    """
+    return """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 168" width="660" height="168" role="img" aria-label="DS18B20 Package Pin Configurations for TO-92 Bottom View, 8-Pin SO Top View, and 8-Pin uSOP Top View">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1; }
+      .panel { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .body { fill: #0c4a6e; stroke: #082f49; stroke-width: 1.2; }
+      .lead { fill: #cbd5e1; stroke: #64748b; stroke-width: 0.9; }
+      .lead-vdd { fill: #fecaca; stroke: #b91c1c; stroke-width: 0.9; }
+      .lead-dq { fill: #bae6fd; stroke: #0284c7; stroke-width: 0.9; }
+      .lead-gnd { fill: #cbd5e1; stroke: #334155; stroke-width: 0.9; }
+      .title { font: 700 10px "Segoe UI", system-ui, sans-serif; fill: #0c4a6e; text-anchor: middle; }
+      .sub { font: 600 8.5px "Segoe UI", system-ui, sans-serif; fill: #64748b; text-anchor: middle; }
+      .chip { font: 700 8.5px "Segoe UI", system-ui, sans-serif; fill: #e0f2fe; text-anchor: middle; }
+      .pin-num { font: 700 8px "Segoe UI", system-ui, sans-serif; fill: #f8fafc; }
+      .lbl-nc { font: 600 8.5px "Segoe UI", system-ui, sans-serif; fill: #94a3b8; }
+      .lbl-vdd { font: 800 9px "Segoe UI", system-ui, sans-serif; fill: #b91c1c; }
+      .lbl-dq { font: 800 9px "Segoe UI", system-ui, sans-serif; fill: #0284c7; }
+      .lbl-gnd { font: 800 9px "Segoe UI", system-ui, sans-serif; fill: #0f172a; }
+      .hint { font: 700 7px "Segoe UI", system-ui, sans-serif; fill: #64748b; text-anchor: middle; letter-spacing: 0.5px; }
+    </style>
+  </defs>
+  <rect class="bg" x="1" y="1" width="658" height="166" rx="6"/>
+
+  <!-- Panel 1: TO-92 Bottom View -->
+  <rect class="panel" x="12" y="10" width="204" height="148" rx="5"/>
+  <text class="title" x="114" y="25">3-Pin TO-92 (DS18B20)</text>
+  <text class="hint" x="114" y="38">FLAT FACE</text>
+  <line x1="80" y1="42" x2="148" y2="42" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+  <!-- TO-92 D-shaped body (flat top, curved bottom) -->
+  <path class="body" d="M 74 47 L 154 47 L 154 62 A 40 36 0 0 1 74 62 Z"/>
+  <!-- Pads inside TO-92 bottom view -->
+  <rect x="86" y="57" width="12" height="5" rx="1" fill="#e2e8f0"/>
+  <rect x="108" y="57" width="12" height="5" rx="1" fill="#7dd3fc"/>
+  <rect x="130" y="57" width="12" height="5" rx="1" fill="#fca5a5"/>
+  <text class="pin-num" x="92" y="75" text-anchor="middle">1</text>
+  <text class="pin-num" x="114" y="75" text-anchor="middle">2</text>
+  <text class="pin-num" x="136" y="75" text-anchor="middle">3</text>
+  <!-- Callout lines to pin labels -->
+  <line x1="92" y1="86" x2="72" y2="114" stroke="#334155" stroke-width="1"/>
+  <line x1="114" y1="98" x2="114" y2="114" stroke="#0284c7" stroke-width="1"/>
+  <line x1="136" y1="86" x2="156" y2="114" stroke="#b91c1c" stroke-width="1"/>
+  <text class="lbl-gnd" x="72" y="126" text-anchor="middle">1: GND</text>
+  <text class="lbl-dq" x="114" y="126" text-anchor="middle">2: DQ</text>
+  <text class="lbl-vdd" x="156" y="126" text-anchor="middle">3: VDD</text>
+  <text class="sub" x="114" y="148">BOTTOM VIEW (leads facing viewer)</text>
+
+  <!-- Panel 2: 8-Pin SO (150 mils) Top View -->
+  <rect class="panel" x="228" y="10" width="204" height="148" rx="5"/>
+  <text class="title" x="330" y="25">8-Pin SO, 150 mils (DS18B20Z)</text>
+  <rect class="body" x="294" y="38" width="72" height="86" rx="4"/>
+  <circle cx="310" cy="49" r="2.8" fill="#bae6fd"/>
+  <text class="chip" x="330" y="79">DS18B20Z</text>
+  <text class="chip" x="330" y="91" style="font-size:7.5px;fill:#93c5fd;">SO-8</text>
+  <!-- Left leads (1..4) -->
+  <rect class="lead" x="278" y="45" width="16" height="8" rx="1"/>
+  <rect class="lead" x="278" y="65" width="16" height="8" rx="1"/>
+  <rect class="lead-vdd" x="278" y="85" width="16" height="8" rx="1"/>
+  <rect class="lead-dq" x="278" y="105" width="16" height="8" rx="1"/>
+  <text class="pin-num" x="298" y="52">1</text>
+  <text class="pin-num" x="298" y="72">2</text>
+  <text class="pin-num" x="298" y="92">3</text>
+  <text class="pin-num" x="298" y="112">4</text>
+  <text class="lbl-nc" x="273" y="52" text-anchor="end">N.C.</text>
+  <text class="lbl-nc" x="273" y="72" text-anchor="end">N.C.</text>
+  <text class="lbl-vdd" x="273" y="92" text-anchor="end">VDD</text>
+  <text class="lbl-dq" x="273" y="112" text-anchor="end">DQ</text>
+  <!-- Right leads (8..5) -->
+  <rect class="lead" x="366" y="45" width="16" height="8" rx="1"/>
+  <rect class="lead" x="366" y="65" width="16" height="8" rx="1"/>
+  <rect class="lead" x="366" y="85" width="16" height="8" rx="1"/>
+  <rect class="lead-gnd" x="366" y="105" width="16" height="8" rx="1"/>
+  <text class="pin-num" x="361" y="52" text-anchor="end">8</text>
+  <text class="pin-num" x="361" y="72" text-anchor="end">7</text>
+  <text class="pin-num" x="361" y="92" text-anchor="end">6</text>
+  <text class="pin-num" x="361" y="112" text-anchor="end">5</text>
+  <text class="lbl-nc" x="387" y="52">N.C.</text>
+  <text class="lbl-nc" x="387" y="72">N.C.</text>
+  <text class="lbl-nc" x="387" y="92">N.C.</text>
+  <text class="lbl-gnd" x="387" y="112">GND</text>
+  <text class="sub" x="330" y="148">TOP VIEW (Pin 1 dot top-left)</text>
+
+  <!-- Panel 3: 8-Pin uSOP Top View -->
+  <rect class="panel" x="444" y="10" width="204" height="148" rx="5"/>
+  <text class="title" x="546" y="25">8-Pin µSOP (DS18B20U)</text>
+  <rect class="body" x="510" y="38" width="72" height="86" rx="4"/>
+  <circle cx="526" cy="49" r="2.8" fill="#bae6fd"/>
+  <text class="chip" x="546" y="79">DS18B20U</text>
+  <text class="chip" x="546" y="91" style="font-size:7.5px;fill:#93c5fd;">µSOP-8</text>
+  <!-- Left leads (1..4) -->
+  <rect class="lead-dq" x="494" y="45" width="16" height="8" rx="1"/>
+  <rect class="lead" x="494" y="65" width="16" height="8" rx="1"/>
+  <rect class="lead" x="494" y="85" width="16" height="8" rx="1"/>
+  <rect class="lead-gnd" x="494" y="105" width="16" height="8" rx="1"/>
+  <text class="pin-num" x="514" y="52">1</text>
+  <text class="pin-num" x="514" y="72">2</text>
+  <text class="pin-num" x="514" y="92">3</text>
+  <text class="pin-num" x="514" y="112">4</text>
+  <text class="lbl-dq" x="489" y="52" text-anchor="end">DQ</text>
+  <text class="lbl-nc" x="489" y="72" text-anchor="end">N.C.</text>
+  <text class="lbl-nc" x="489" y="92" text-anchor="end">N.C.</text>
+  <text class="lbl-gnd" x="489" y="112" text-anchor="end">GND</text>
+  <!-- Right leads (8..5) -->
+  <rect class="lead-vdd" x="582" y="45" width="16" height="8" rx="1"/>
+  <rect class="lead" x="582" y="65" width="16" height="8" rx="1"/>
+  <rect class="lead" x="582" y="85" width="16" height="8" rx="1"/>
+  <rect class="lead" x="582" y="105" width="16" height="8" rx="1"/>
+  <text class="pin-num" x="577" y="52" text-anchor="end">8</text>
+  <text class="pin-num" x="577" y="72" text-anchor="end">7</text>
+  <text class="pin-num" x="577" y="92" text-anchor="end">6</text>
+  <text class="pin-num" x="577" y="112" text-anchor="end">5</text>
+  <text class="lbl-vdd" x="603" y="52">VDD</text>
+  <text class="lbl-nc" x="603" y="72">N.C.</text>
+  <text class="lbl-nc" x="603" y="92">N.C.</text>
+  <text class="lbl-nc" x="603" y="112">N.C.</text>
+  <text class="sub" x="546" y="148">TOP VIEW (Pin 1 dot top-left)</text>
+</svg>"""
+
+
+def add_figure_to_docx(doc: Document, fig: dict) -> None:
+    svg_bytes = render_pinout_svg().encode("utf-8")
+    svg_doc = pymupdf.open(stream=svg_bytes, filetype="svg")
+    pix = svg_doc[0].get_pixmap(matrix=pymupdf.Matrix(3, 3), alpha=False)
+    png_bytes = pix.tobytes("png")
+    svg_doc.close()
+
+    cap = doc.add_paragraph()
+    cap.paragraph_format.space_before = Pt(6)
+    cap.paragraph_format.space_after = Pt(3)
+    cap.paragraph_format.keep_with_next = True
+    r_cap = cap.add_run(fig["caption"])
+    r_cap.bold = True
+    r_cap.font.size = Pt(9.5)
+    r_cap.font.color.rgb = NAVY
+
+    p_img = doc.add_paragraph()
+    p_img.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    p_img.paragraph_format.space_before = Pt(0)
+    p_img.paragraph_format.space_after = Pt(6)
+    p_img.add_run().add_picture(io.BytesIO(png_bytes), width=Inches(6.4))
 
 
 def add_styled_table(doc: Document, spec: dict) -> None:
@@ -374,6 +520,8 @@ def build_docx() -> None:
                 pb = doc.add_paragraph(style="List Bullet")
                 pb.paragraph_format.space_after = Pt(3)
                 pb.add_run(bullet)
+            if "figure" in section:
+                add_figure_to_docx(doc, section["figure"])
             if "table" in section:
                 add_styled_table(doc, section["table"])
             for callout in section.get("callouts", []):
@@ -584,6 +732,18 @@ li {
   margin: 0.1in 0 0.14in;
 }
 
+.figure-wrap {
+  margin: 0.08in 0 0.12in;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+.figure-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .table-caption {
   font-size: 8.8pt;
   font-weight: 700;
@@ -721,6 +881,13 @@ tbody td:first-child {
             if sec.get("bullets"):
                 lis = "".join(f"<li>{esc(b)}</li>" for b in sec["bullets"])
                 parts.append(f"<ul>{lis}</ul>")
+            if "figure" in sec:
+                parts.append(
+                    f'<figure class="figure-wrap">'
+                    f'<figcaption class="table-caption">{esc(sec["figure"]["caption"])}</figcaption>'
+                    f'{render_pinout_svg()}'
+                    f'</figure>'
+                )
             if "table" in sec:
                 parts.append(render_table(sec["table"]))
             for c in sec.get("callouts", []):

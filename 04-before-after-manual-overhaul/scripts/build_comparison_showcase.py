@@ -66,10 +66,79 @@ html, body {
   line-height: 1.38;
 }
 
+.doc-toolbar {
+  width: min(8.5in, calc(100% - 24px));
+  margin: 18px auto 0;
+  padding: 12px 16px;
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgb(15 23 42 / 0.16);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.doc-toolbar-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.doc-toolbar-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.doc-toolbar-sub {
+  font-size: 11.5px;
+  color: #94a3b8;
+}
+
+.doc-toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #f1f5f9;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.toolbar-btn:hover {
+  background: #334155;
+  border-color: #64748b;
+}
+
+.toolbar-btn-primary {
+  background: #0284c7;
+  border-color: #0284c7;
+  color: #ffffff;
+}
+
+.toolbar-btn-primary:hover {
+  background: #0369a1;
+  border-color: #0369a1;
+}
+
 .sheet {
-  width: 8.5in;
+  width: min(8.5in, calc(100% - 24px));
   min-height: 11in;
-  margin: 0.3in auto;
+  margin: 0.24in auto 0.3in;
   padding: 0.28in 0.34in;
   background: var(--surface);
   box-shadow: 0 8px 24px rgb(15 23 42 / 0.14);
@@ -193,6 +262,12 @@ html, body {
   color: var(--ink);
 }
 
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
 table.scorecard {
   width: 100%;
   border-collapse: collapse;
@@ -227,12 +302,94 @@ table.scorecard tbody tr:nth-child(even) {
   padding-top: 4pt;
 }
 
+@media screen and (max-width: 780px) {
+  .doc-toolbar {
+    margin: 12px auto 0;
+    padding: 12px;
+  }
+  .doc-toolbar-actions {
+    width: 100%;
+  }
+  .toolbar-btn {
+    flex: 1 1 auto;
+    font-size: 11.5px;
+    padding: 8px 10px;
+  }
+  .sheet {
+    min-height: auto;
+    margin: 12px auto 18px;
+    padding: 14px;
+    gap: 12px;
+  }
+  .banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 10px 12px;
+  }
+  .banner h1 {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .banner .tag {
+    white-space: normal;
+    font-size: 10.5px;
+  }
+  .pair-card {
+    padding: 10px;
+    gap: 10px;
+  }
+  .pair-title {
+    font-size: 13px;
+  }
+  .spread-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .shot-head {
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    font-size: 11px;
+  }
+  .shot-box img,
+  .page2 .shot-box img {
+    max-height: none;
+  }
+  .annotations {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    font-size: 12px;
+  }
+  .note-item {
+    padding: 8px 10px;
+  }
+  table.scorecard {
+    min-width: 520px;
+    font-size: 11.5px;
+  }
+  table.scorecard th,
+  table.scorecard td {
+    padding: 6px 8px;
+  }
+  .sheet-footer {
+    flex-direction: column;
+    gap: 4px;
+    font-size: 10.5px;
+  }
+}
+
 @media print {
   @page { size: letter; margin: 0; }
   html, body {
     background: #ffffff;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
+  }
+  .doc-toolbar {
+    display: none !important;
+  }
+  .table-scroll {
+    overflow: visible;
   }
   .sheet {
     width: 8.5in;
@@ -262,6 +419,19 @@ table.scorecard tbody tr:nth-child(even) {
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+  <nav class="doc-toolbar" aria-label="Project Deliverables">
+    <div class="doc-toolbar-meta">
+      <span class="doc-toolbar-title">DS18B20 Hardware Datasheet Overhaul — Full Deliverables</span>
+      <span class="doc-toolbar-sub">Open or download the rebuilt 16-page handbook, editable Word source, or original 22-page legacy datasheet</span>
+    </div>
+    <div class="doc-toolbar-actions">
+      <a class="toolbar-btn toolbar-btn-primary" href="../after-deliverables/DS18B20-engineering-handbook.pdf" target="_blank" rel="noopener noreferrer">Open 16-pp. Rebuilt PDF</a>
+      <a class="toolbar-btn" href="../after-deliverables/DS18B20-engineering-handbook.docx" download>Download .docx</a>
+      <a class="toolbar-btn" href="./before-after-comparison.pdf" target="_blank" rel="noopener noreferrer">2-pp. Comparison PDF</a>
+      <a class="toolbar-btn" href="../source-before/DS18B20-datasheet-before.pdf" target="_blank" rel="noopener noreferrer">Legacy PDF (22 pp.)</a>
+    </div>
+  </nav>
+
   <!-- ==================== PAGE 1: SPREADS 1 & 2 ==================== -->
   <section class="sheet page1" aria-label="Page 1: Overview, Hierarchy, and Command Reference Comparison">
     <header class="banner">
@@ -283,7 +453,7 @@ table.scorecard tbody tr:nth-child(even) {
       </div>
       <div class="annotations">
         <div class="note-item"><strong>[1] Hierarchy &amp; Navigation:</strong> Replaced flat ALL-CAPS headings and zero bookmarks with an 8-chapter numbered hierarchy, clickable TOC, and 29 nested PDF outline bookmarks.</div>
-        <div class="note-item"><strong>[2] Unified Pinout Table:</strong> Consolidated TO-92, 8-SO, and 8-µSOP pins into a single shaded, bordered table with repeating headers and zero split rows.</div>
+        <div class="note-item"><strong>[2] Pinout Diagram &amp; Table:</strong> Added a clean 3-package vector pinout diagram (TO-92 bottom view, 8-SO, 8-µSOP) paired with a unified shaded table and repeating headers.</div>
         <div class="note-item"><strong>[3] Surfaced Safety Guardrail:</strong> Elevated the buried "VDD must be grounded in parasite mode" rule into a high-contrast crimson <strong>WARNING</strong> box right beneath the pin table.</div>
       </div>
     </div>
@@ -308,7 +478,7 @@ table.scorecard tbody tr:nth-child(even) {
     </div>
 
     <footer class="sheet-footer">
-      <span>Project 04: Legacy Manual Overhaul (04-before-after-manual-overhaul/)</span>
+      <span>DS18B20 Hardware Datasheet Overhaul · Technical Writing Portfolio</span>
       <span>Source: Maxim DS18B20 Datasheet Rev. 042208 (22 pages)</span>
     </footer>
   </section>
@@ -341,6 +511,7 @@ table.scorecard tbody tr:nth-child(even) {
 
     <div class="pair-card">
       <h2 class="pair-title">Quantified Overhaul Scorecard — Legacy PDF vs. Rebuilt Handbook</h2>
+      <div class="table-scroll">
       <table class="scorecard">
         <thead>
           <tr>
@@ -377,6 +548,7 @@ table.scorecard tbody tr:nth-child(even) {
           </tr>
         </tbody>
       </table>
+      </div>
     </div>
 
     <footer class="sheet-footer">

@@ -1,4 +1,4 @@
-# Open-Meteo Weather REST API Reference & Quickstart (`02-rest-api-reference/`)
+# Open-Meteo Weather REST API Reference & Quickstart
 
 ## Case Study
 

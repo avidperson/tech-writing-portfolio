@@ -8,6 +8,7 @@ against the official OASIS DITA 1.3 DTDs bundled with DITA-OT, and compiles:
 
 from __future__ import annotations
 
+import re
 import shutil
 import subprocess
 import sys
@@ -50,6 +51,50 @@ def run_dita(dita_bin: Path, args: list[str], label: str) -> None:
     print(f"PASS: DITA-OT {label} build completed with exit code 0.")
 
 
+def enhance_html5_outputs(html5_dir: Path) -> None:
+    """Inject mobile viewport meta, depth-aware portal topbar, and author footer
+    across all DITA-OT generated HTML5 pages without altering semantic topic markup.
+    """
+    viewport_tag = '<meta name="viewport" content="width=device-width, initial-scale=1">'
+    count = 0
+    for html_file in sorted(html5_dir.rglob("*.html")):
+        rel_parts = html_file.relative_to(html5_dir).parts
+        depth = len(rel_parts) - 1
+        prefix = "../" * depth
+        index_href = f"{prefix}index.html" if depth else "./index.html"
+        pdf_href = f"{'../' * (depth + 1)}pdf/manual.pdf"
+
+        topbar = (
+            f'\n<header class="dita-topbar">'
+            f'<a class="dita-topbar-brand" href="{index_href}">'
+            f'<span>Raspberry Pi Headless Server Manual</span>'
+            f'<span class="dita-topbar-badge">OASIS DITA 1.3</span>'
+            f'</a>'
+            f'<div class="dita-topbar-actions">'
+            f'<a class="dita-topbar-btn" href="{index_href}">Contents</a>'
+            f'<a class="dita-topbar-btn dita-topbar-btn-primary" href="{pdf_href}" target="_blank" rel="noopener noreferrer">Open Bookmarked PDF</a>'
+            f'</div>'
+            f'</header>\n'
+        )
+        footer = (
+            '\n<footer class="dita-footer">'
+            '<span>Authored by Armen Vardanyan · Single-Sourced OASIS DITA 1.3 Manual</span>'
+            '<span>Compiled with DITA-OT 4.4.2 (strict DTD validation)</span>'
+            '</footer>\n'
+        )
+
+        text = html_file.read_text(encoding="utf-8")
+        if 'name="viewport"' not in text:
+            text = text.replace('<meta charset="UTF-8">', f'<meta charset="UTF-8">{viewport_tag}', 1)
+        if 'class="dita-topbar"' not in text:
+            text = re.sub(r"(<body\b[^>]*>)", r"\1" + topbar, text, count=1)
+        if 'class="dita-footer"' not in text:
+            text = text.replace("</body>", f"{footer}</body>", 1)
+        html_file.write_text(text, encoding="utf-8")
+        count += 1
+    print(f"PASS: Enhanced {count} compiled HTML5 pages with viewport meta, topbar, and PDF links.")
+
+
 def main() -> int:
     dita_bin = find_dita_bin()
     print(f"Using DITA-OT executable: {dita_bin}")
@@ -72,10 +117,11 @@ def main() -> int:
                 "--processing-mode=strict",
                 f"--args.css={CSS_FILE}",
                 "--args.copycss=yes",
-                "--nav-toc=partial",
+                "--nav-toc=full",
             ],
             label="HTML5 (strict OASIS DITA 1.3 validation)",
         )
+        enhance_html5_outputs(OUT_HTML5)
 
         # 2. Strict DTD validation + bookmarked Apache FOP PDF build
         run_dita(

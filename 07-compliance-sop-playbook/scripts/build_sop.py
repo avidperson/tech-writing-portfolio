@@ -545,7 +545,7 @@ def build_html_css() -> None:
     margin-bottom: 8pt;
   }}
   @bottom-left {{
-    content: "Controlled Document — Effective 2026-12-13 · Verify Current Version Before Use";
+    content: "Controlled Document — Effective {SD.DOC_META['effective_date']} · Verify Current Version Before Use";
     font-family: "Segoe UI", Arial, sans-serif;
     font-size: 7.3pt;
     color: #64748b;
@@ -833,10 +833,81 @@ td.raci-I {{ background: #f1f5f9 !important; color: #475569; font-weight: 700; }
   object-fit: contain;
 }}
 
+.doc-toolbar {{
+  display: none;
+}}
+
+.table-scroll {{
+  width: 100%;
+}}
+
 @media screen {{
   body {{
     background: #e2e8f0;
-    padding: 24px;
+    padding: 18px 16px 32px;
+  }}
+  .doc-toolbar {{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px 14px;
+    max-width: 8.5in;
+    margin: 0 auto 14px;
+    padding: 12px 16px;
+    background: #0f172a;
+    color: #f8fafc;
+    border-radius: 8px;
+    box-shadow: 0 6px 18px rgb(15 23 42 / 0.16);
+  }}
+  .doc-toolbar-meta {{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }}
+  .doc-toolbar-title {{
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+  }}
+  .doc-toolbar-sub {{
+    font-size: 11.5px;
+    color: #94a3b8;
+  }}
+  .doc-toolbar-actions {{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }}
+  .toolbar-btn {{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #f1f5f9;
+  }}
+  .toolbar-btn:hover {{
+    background: #334155;
+    border-color: #64748b;
+  }}
+  .toolbar-btn-primary {{
+    background: #0284c7;
+    border-color: #0284c7;
+    color: #ffffff;
+  }}
+  .toolbar-btn-primary:hover {{
+    background: #0369a1;
+    border-color: #0369a1;
+  }}
+  .table-scroll {{
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
   }}
   main.document {{
     max-width: 8.5in;
@@ -844,6 +915,56 @@ td.raci-I {{ background: #f1f5f9 !important; color: #475569; font-weight: 700; }
     background: #ffffff;
     padding: 0.72in;
     box-shadow: 0 8px 28px rgb(15 23 42 / 0.14);
+  }}
+}}
+
+@media screen and (max-width: 780px) {{
+  body {{
+    padding: 10px 8px 20px;
+    font-size: 13px;
+  }}
+  .doc-toolbar {{
+    padding: 12px;
+  }}
+  .doc-toolbar-actions {{
+    width: 100%;
+  }}
+  .toolbar-btn {{
+    flex: 1 1 auto;
+    font-size: 11.5px;
+    padding: 8px 10px;
+  }}
+  main.document {{
+    padding: 16px 14px;
+  }}
+  .cover-banner {{
+    padding: 14px 16px;
+  }}
+  .cover-banner h1 {{
+    font-size: 19px;
+  }}
+  .toc-list {{
+    columns: 1;
+    font-size: 12.5px;
+  }}
+  table {{
+    min-width: 520px;
+    font-size: 11.5px;
+  }}
+  table.doc-control {{
+    min-width: 460px;
+  }}
+  .flowchart-frame img {{
+    max-height: none;
+  }}
+}}
+
+@media print {{
+  .doc-toolbar {{
+    display: none !important;
+  }}
+  .table-scroll {{
+    overflow: visible;
   }}
 }}
 """
@@ -860,6 +981,18 @@ td.raci-I {{ background: #f1f5f9 !important; color: #475569; font-weight: 700; }
   <link rel="stylesheet" href="./sop.css">
 </head>
 <body>
+<nav class="doc-toolbar" aria-label="SOP Playbook Deliverables">
+  <div class="doc-toolbar-meta">
+    <span class="doc-toolbar-title">SOP-DOC-001 Compliance Playbook — Full Deliverables</span>
+    <span class="doc-toolbar-sub">Open or download the 10-page bookmarked PDF, editable Word SOP, lifecycle flowchart, or 1-page QA checklist</span>
+  </div>
+  <div class="doc-toolbar-actions">
+    <a class="toolbar-btn toolbar-btn-primary" href="./SOP-DOC-001-review-approval-release.pdf" target="_blank" rel="noopener noreferrer">Open 10-pp. PDF</a>
+    <a class="toolbar-btn" href="./SOP-DOC-001-review-approval-release.docx" download>Download .docx</a>
+    <a class="toolbar-btn" href="../diagrams/doc-release-lifecycle-flowchart.svg" target="_blank" rel="noopener noreferrer">Flowchart SVG</a>
+    <a class="toolbar-btn" href="../checklist/pre-release-qa-checklist.pdf" target="_blank" rel="noopener noreferrer">QA Checklist PDF</a>
+  </div>
+</nav>
 <main class="document">
   <header class="cover-banner" id="top">
     <div class="cover-kicker">Standard Operating Procedure · Enterprise Quality &amp; Documentation Governance</div>
@@ -868,6 +1001,7 @@ td.raci-I {{ background: #f1f5f9 !important; color: #475569; font-weight: 700; }
   </header>
 
   <div class="section-label">Document Control Block</div>
+  <div class="table-scroll">
   <table class="doc-control">
     <tbody>"""
     )
@@ -883,6 +1017,7 @@ td.raci-I {{ background: #f1f5f9 !important; color: #475569; font-weight: 700; }
     parts.append(
         """    </tbody>
   </table>
+  </div>
 
   <div class="callout callout-audit">
     <div class="callout-title">CONTROLLED DOCUMENT NOTICE</div>
@@ -938,7 +1073,7 @@ td.raci-I {{ background: #f1f5f9 !important; color: #475569; font-weight: 700; }
                     )
                 elif bt == "table":
                     parts.append(f'    <div class="table-caption">{html.escape(blk["caption"])}</div>')
-                    parts.append("    <table>\n      <thead><tr>")
+                    parts.append('    <div class="table-scroll">\n    <table>\n      <thead><tr>')
                     for h in blk["headers"]:
                         parts.append(f"        <th>{html.escape(h)}</th>")
                     parts.append("      </tr></thead>\n      <tbody>")
@@ -952,10 +1087,10 @@ td.raci-I {{ background: #f1f5f9 !important; color: #475569; font-weight: 700; }
                             else:
                                 parts.append(f"          <td{nw}>{html.escape(cell_val)}</td>")
                         parts.append("        </tr>")
-                    parts.append("      </tbody>\n    </table>")
+                    parts.append("      </tbody>\n    </table>\n    </div>")
                 elif bt == "raci":
                     parts.append(f'    <div class="table-caption">{html.escape(blk["caption"])}</div>')
-                    parts.append('    <table class="raci">\n      <thead><tr>')
+                    parts.append('    <div class="table-scroll">\n    <table class="raci">\n      <thead><tr>')
                     for h in blk["headers"]:
                         parts.append(f"        <th>{html.escape(h)}</th>")
                     parts.append("      </tr></thead>\n      <tbody>")
@@ -967,7 +1102,7 @@ td.raci-I {{ background: #f1f5f9 !important; color: #475569; font-weight: 700; }
                             else:
                                 parts.append(f'          <td class="raci-{cell_val}">{html.escape(cell_val)}</td>')
                         parts.append("        </tr>")
-                    parts.append("      </tbody>\n    </table>")
+                    parts.append("      </tbody>\n    </table>\n    </div>")
         parts.append("  </section>")
 
     # Appendix A: Full-Page Embedded Vector SVG Flowchart

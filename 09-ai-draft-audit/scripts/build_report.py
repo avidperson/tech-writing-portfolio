@@ -40,20 +40,32 @@ def main() -> int:
         return 1
 
     browser = find_browser()
-    file_url = HTML_REPORT.resolve().as_uri()
-    cmd = [
-        str(browser),
-        "--headless=new",
-        "--disable-gpu",
-        "--no-pdf-header-footer",
-        f"--print-to-pdf={PDF_REPORT.resolve()}",
-        file_url,
-    ]
-    print(f"Rendering PDF using {browser.name}...")
-    proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
-    if proc.returncode != 0:
-        print(proc.stderr, file=sys.stderr)
-        return proc.returncode
+    live_base = "https://avidperson.github.io/tech-writing-portfolio/deliverables/09-ai-draft-audit/"
+    src_html = HTML_REPORT.read_text(encoding="utf-8")
+    print_html = src_html.replace('href="../', f'href="{live_base}').replace(
+        'href="./audit-comparison.pdf"',
+        f'href="{live_base}report/audit-comparison.pdf"',
+    )
+    tmp_html = HTML_REPORT.with_name("_print_tmp.html")
+    tmp_html.write_text(print_html, encoding="utf-8")
+    try:
+        file_url = tmp_html.resolve().as_uri()
+        cmd = [
+            str(browser),
+            "--headless=new",
+            "--disable-gpu",
+            "--no-pdf-header-footer",
+            f"--print-to-pdf={PDF_REPORT.resolve()}",
+            file_url,
+        ]
+        print(f"Rendering PDF using {browser.name}...")
+        proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
+        if proc.returncode != 0:
+            print(proc.stderr, file=sys.stderr)
+            return proc.returncode
+    finally:
+        if tmp_html.exists():
+            tmp_html.unlink()
 
     if not PDF_REPORT.is_file() or PDF_REPORT.stat().st_size < 10_000:
         print(f"ERROR: PDF generation produced missing or unexpectedly small file: {PDF_REPORT}", file=sys.stderr)

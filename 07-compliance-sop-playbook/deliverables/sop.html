@@ -7,6 +7,18 @@
   <link rel="stylesheet" href="./sop.css">
 </head>
 <body>
+<nav class="doc-toolbar" aria-label="SOP Playbook Deliverables">
+  <div class="doc-toolbar-meta">
+    <span class="doc-toolbar-title">SOP-DOC-001 Compliance Playbook — Full Deliverables</span>
+    <span class="doc-toolbar-sub">Open or download the 10-page bookmarked PDF, editable Word SOP, lifecycle flowchart, or 1-page QA checklist</span>
+  </div>
+  <div class="doc-toolbar-actions">
+    <a class="toolbar-btn toolbar-btn-primary" href="./SOP-DOC-001-review-approval-release.pdf" target="_blank" rel="noopener noreferrer">Open 10-pp. PDF</a>
+    <a class="toolbar-btn" href="./SOP-DOC-001-review-approval-release.docx" download>Download .docx</a>
+    <a class="toolbar-btn" href="../diagrams/doc-release-lifecycle-flowchart.svg" target="_blank" rel="noopener noreferrer">Flowchart SVG</a>
+    <a class="toolbar-btn" href="../checklist/pre-release-qa-checklist.pdf" target="_blank" rel="noopener noreferrer">QA Checklist PDF</a>
+  </div>
+</nav>
 <main class="document">
   <header class="cover-banner" id="top">
     <div class="cover-kicker">Standard Operating Procedure · Enterprise Quality &amp; Documentation Governance</div>
@@ -15,15 +27,17 @@
   </header>
 
   <div class="section-label">Document Control Block</div>
+  <div class="table-scroll">
   <table class="doc-control">
     <tbody>
       <tr><td class="dc-key">Document ID</td><td class="dc-val">SOP-DOC-001</td><td class="dc-key">Version</td><td class="dc-val">2.0 (Effective)</td></tr>
       <tr><td class="dc-key">Document Owner</td><td class="dc-val">Head of Technical Documentation</td><td class="dc-key">Approval Authority</td><td class="dc-val">VP of Engineering; Director of Quality Compliance</td></tr>
-      <tr><td class="dc-key">Effective Date</td><td class="dc-val">2026-12-13</td><td class="dc-key">Review Cycle</td><td class="dc-val">Annual (Next Scheduled Review: 2027-12-13)</td></tr>
+      <tr><td class="dc-key">Effective Date</td><td class="dc-val">2026-01-15</td><td class="dc-key">Review Cycle</td><td class="dc-val">Annual (Next Scheduled Review: 2027-01-15)</td></tr>
       <tr><td class="dc-key">Classification</td><td class="dc-val">Internal — Controlled Document</td><td class="dc-key">Supersedes</td><td class="dc-val">SOP-DOC-001 v1.1 (Effective 2025-11-01)</td></tr>
       <tr><td class="dc-key">Normative Alignment</td><td class="dc-val">ISO 9001:2015 Clause 7.5; SOC 2 CC8.1</td><td class="dc-key">Companion Artifacts</td><td class="dc-val">FIG-DOC-001 Flowchart; CHK-DOC-001 QA Checklist</td></tr>
     </tbody>
   </table>
+  </div>
 
   <div class="callout callout-audit">
     <div class="callout-title">CONTROLLED DOCUMENT NOTICE</div>
@@ -75,6 +89,7 @@
     <h2 class="subsection-title" id="sec-1-2">1.2 Covered Documentation Classes &amp; Release Tiers</h2>
     <p>This SOP applies to all full-time writers, contract writers, engineering Subject Matter Experts (SMEs), QA reviewers, legal/compliance reviewers, and release approvers who author, review, or publish any documentation class listed in Table 1.</p>
     <div class="table-caption">Table 1: In-Scope Documentation Classes and Mandatory Gate Coverage</div>
+    <div class="table-scroll">
     <table>
       <thead><tr>
         <th>Documentation Class</th>
@@ -128,6 +143,7 @@
         </tr>
       </tbody>
     </table>
+    </div>
     <h2 class="subsection-title" id="sec-1-3">1.3 Exclusions (Out of Scope)</h2>
     <ul>
       <li>Informal engineering scratchpads, personal notes, sprint retrospectives, and internal RFC drafts marked non-production.</li>
@@ -141,6 +157,7 @@
     <h2 class="subsection-title" id="sec-2-1">2.1 Controlled Vocabulary</h2>
     <p>Table 2 defines authoritative governance terms used throughout this SOP and its companion Pre-Release QA Checklist (CHK-DOC-001).</p>
     <div class="table-caption">Table 2: Standard Definitions and Acronyms</div>
+    <div class="table-scroll">
     <table>
       <thead><tr>
         <th>Term / Acronym</th>
@@ -193,6 +210,7 @@
         </tr>
       </tbody>
     </table>
+    </div>
   </section>
   <section class="sop-section" id="sec-3">
     <h1 class="chapter-title">3. Roles, Responsibilities &amp; RACI Matrix</h1>
@@ -210,6 +228,7 @@
     <h2 class="subsection-title" id="sec-3-2">3.2 Lifecycle RACI Matrix</h2>
     <p>Table 3 assigns role accountability across all six quality gates and exception workflows. Exactly one role is Accountable (A) per activity to eliminate ambiguous ownership.</p>
     <div class="table-caption">Table 3: Documentation Lifecycle RACI Responsibility Matrix</div>
+    <div class="table-scroll">
     <table class="raci">
       <thead><tr>
         <th>Lifecycle Activity / Gate</th>
@@ -331,6 +350,7 @@
         </tr>
       </tbody>
     </table>
+    </div>
     <p>Legend: R = Responsible (executes the task); A = Accountable (holds final ownership and audit authority — strictly one per row); C = Consulted (provides mandatory two-way technical or policy input); I = Informed (receives status or release notice).</p>
   </section>
   <section class="sop-section" id="sec-4">
@@ -338,6 +358,7 @@
     <h2 class="subsection-title" id="sec-4-0">4.1 End-to-End Quality Gate Summary</h2>
     <p>Every standard documentation change progresses sequentially through Gates 0 to 5 (see Appendix A for the visual process flowchart). Work that fails any decision checkpoint returns to Gate 1 with a logged defect list before re-entering review.</p>
     <div class="table-caption">Table 4: Summary of Numbered Quality Gates, SLAs, and Exit Evidence</div>
+    <div class="table-scroll">
     <table>
       <thead><tr>
         <th>Gate</th>
@@ -391,6 +412,7 @@
         </tr>
       </tbody>
     </table>
+    </div>
     <h2 class="subsection-title" id="sec-4-1">4.2 Gate 0 — Intake &amp; Impact Classification</h2>
     <p>Entry Criteria: Product release ticket, engineering RFC, customer defect report, or scheduled annual review trigger.</p>
     <ol>
@@ -480,6 +502,7 @@
     </ol>
     <h2 class="subsection-title" id="sec-5-4">5.4 SLA Breach Escalation Matrix</h2>
     <div class="table-caption">Table 5: Review SLA Breach Escalation Path</div>
+    <div class="table-scroll">
     <table>
       <thead><tr>
         <th>Escalation Level</th>
@@ -508,11 +531,13 @@
         </tr>
       </tbody>
     </table>
+    </div>
   </section>
   <section class="sop-section" id="sec-6">
     <h1 class="chapter-title">6. Version Control, Archival &amp; Periodic Review</h1>
     <h2 class="subsection-title" id="sec-6-1">6.1 Controlled Versioning &amp; Lifecycle States</h2>
     <div class="table-caption">Table 6: Document Lifecycle States and Versioning Rules</div>
+    <div class="table-scroll">
     <table>
       <thead><tr>
         <th>Lifecycle State</th>
@@ -542,6 +567,7 @@
         </tr>
       </tbody>
     </table>
+    </div>
     <h2 class="subsection-title" id="sec-6-2">6.2 Audit Retention &amp; Annual Review Cycle</h2>
     <ul>
       <li><strong>Immutable Retention:</strong> Retain all Gate 5 Audit Packets, signed checklists, and superseded controlled PDFs in access-controlled archival storage for a minimum of three (3) years (or longer where customer contracts or regulatory frameworks mandate).</li>
@@ -554,6 +580,7 @@
     <h2 class="subsection-title" id="sec-7-1">7.1 Quarterly Quality &amp; Compliance KPIs</h2>
     <p>The Documentation Owner reports the five governance metrics in Table 7 during quarterly Quality Management Reviews to detect review bottlenecks and verify sustained audit readiness.</p>
     <div class="table-caption">Table 7: Quarterly Documentation Governance Metrics</div>
+    <div class="table-scroll">
     <table>
       <thead><tr>
         <th>Metric</th>
@@ -594,11 +621,13 @@
         </tr>
       </tbody>
     </table>
+    </div>
   </section>
   <section class="sop-section" id="sec-8">
     <h1 class="chapter-title">8. Revision History &amp; Approval Sign-Off</h1>
     <h2 class="subsection-title" id="sec-8-1">8.1 Revision History</h2>
     <div class="table-caption">Table 8: Controlled Document Revision History</div>
+    <div class="table-scroll">
     <table>
       <thead><tr>
         <th>Version</th>
@@ -638,15 +667,17 @@
         </tr>
         <tr>
           <td class="nowrap"><strong>2.0</strong></td>
-          <td class="nowrap">2026-12-13</td>
+          <td class="nowrap">2026-01-15</td>
           <td>A. Vardanyan</td>
           <td>VP of Engineering; Director of Quality Compliance</td>
           <td>Major revision: added Emergency Hotfix 48h retro-QA escalation, 2-hour rollback SLA, 1-page SVG lifecycle flowchart (FIG-DOC-001), and companion CHK-DOC-001 checklist.</td>
         </tr>
       </tbody>
     </table>
+    </div>
     <h2 class="subsection-title" id="sec-8-2">8.2 Controlled Approval Sign-Off</h2>
     <div class="table-caption">Table 9: SOP-DOC-001 v2.0 Formal Approval Record</div>
+    <div class="table-scroll">
     <table>
       <thead><tr>
         <th>Governance Role</th>
@@ -659,28 +690,29 @@
           <td><strong>Author &amp; Process Lead</strong></td>
           <td>Senior Technical Writer</td>
           <td>Procedure design, flowchart &amp; QA checklist</td>
-          <td class="nowrap">2026-12-13</td>
+          <td class="nowrap">2026-01-15</td>
         </tr>
         <tr>
           <td><strong>Document Owner</strong></td>
           <td>Head of Technical Documentation</td>
           <td>Operational accountability &amp; annual review ownership</td>
-          <td class="nowrap">2026-12-13</td>
+          <td class="nowrap">2026-01-15</td>
         </tr>
         <tr>
           <td><strong>Technical Approver</strong></td>
           <td>VP of Engineering</td>
           <td>SME SLA commitment &amp; CI/CD release gate enforcement</td>
-          <td class="nowrap">2026-12-13</td>
+          <td class="nowrap">2026-01-15</td>
         </tr>
         <tr>
           <td><strong>Compliance Approver</strong></td>
           <td>Director of Quality Compliance</td>
           <td>ISO 9001 Clause 7.5 &amp; SOC 2 CC8.1 audit alignment</td>
-          <td class="nowrap">2026-12-13</td>
+          <td class="nowrap">2026-01-15</td>
         </tr>
       </tbody>
     </table>
+    </div>
   </section>
   <section class="appendix-page" id="appendix-a">
     <h1 class="chapter-title">Appendix A: End-to-End Lifecycle Flowchart (FIG-DOC-001)</h1>

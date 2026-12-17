@@ -1,6 +1,6 @@
 /* ==========================================================================
    Open-Meteo REST API Quickstart & Portal Stylesheet
-   Modern Web Guidance compliant: light-dark(), responsive tables, dark pre
+   Light/dark color-scheme tokens, responsive tables, dark code panels
    ========================================================================== */
 
 :root {
@@ -210,7 +210,7 @@ body {
   background-color: var(--bg-subtle);
 }
 
-/* Non-color active page underline per Modern Web Guidance */
+/* Active page indicator with non-color underline */
 .primary-nav a[aria-current="page"] {
   color: var(--accent);
 }
@@ -348,7 +348,7 @@ code {
   color: var(--text-secondary);
 }
 
-/* Dark Code Blocks — Re-specifying inherited color & accent-color per Modern Web Guidance */
+/* Dark code blocks with explicit foreground & accent contrast */
 .code-panel {
   margin: 0.85rem 0 1.25rem;
   border-radius: var(--radius-md);
@@ -364,6 +364,8 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
   padding: 0.5rem 0.95rem;
   background-color: #1e293b;
   border-block-end: 1px solid #334155;
@@ -372,7 +374,16 @@ code {
   color: #cbd5e1;
 }
 
+.code-panel-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
 .copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   min-block-size: 1.85rem;
   padding: 0.2rem 0.65rem;
   background-color: #0f172a;
@@ -382,6 +393,7 @@ code {
   font-family: var(--font-sans);
   font-size: 0.78rem;
   font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
 }
 

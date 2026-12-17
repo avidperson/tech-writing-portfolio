@@ -1,6 +1,7 @@
 site_name: Syncthing Operations & Administration Portal
 site_description: Unofficial Docs-as-Code product documentation portal for Syncthing continuous file synchronization, structured with the Diátaxis framework.
 site_author: Armen Vardanyan
+copyright: "Authored by Armen Vardanyan · Technical Writing Portfolio"
 
 strict: true
 

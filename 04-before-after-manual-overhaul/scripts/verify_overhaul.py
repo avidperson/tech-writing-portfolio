@@ -1,4 +1,4 @@
-"""Automated QA verification suite for Project 04 (Before & After Legacy Manual Overhaul).
+"""Automated QA verification suite for the DS18B20 Before & After Legacy Manual Overhaul.
 
 Checks:
 1. Legacy source PDF existence, page count (22), and bookmark baseline (0).

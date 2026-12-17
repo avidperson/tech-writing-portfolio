@@ -16,7 +16,7 @@
     <div class="cover-meta">
       <p><strong>Edition:</strong> Rebuilt Edition 2.0 (Overhauled from Legacy Rev. 042208)</p>
       <p><strong>Source Baseline:</strong> Maxim Integrated Products — DS18B20 Datasheet (Rev. 042208, 22 pages)</p>
-      <p><strong>Author:</strong> Restructured by Armen Vardanyan (Technical Writing Portfolio — Project 04)</p>
+      <p><strong>Author:</strong> Restructured by Armen Vardanyan (Technical Writing Portfolio)</p>
     </div>
   </section>
 
@@ -29,7 +29,123 @@
 <p>The DS18B20 integrates a direct-to-digital temperature sensor, an 8-byte SRAM scratchpad with a 9th CRC byte, nonvolatile EEPROM storage for upper/lower alarm triggers (TH and TL) and conversion resolution, and internal parasite-power circuitry. Because the sensor uses open-drain 1-Wire signaling with a weak external pullup resistor (~4.7 kΩ to 5 kΩ), multiple sensors operate on a multidrop bus without external bus arbiters.</p>
 <ul><li>Direct-to-digital Celsius output calibrated from -55°C to +125°C (±0.5°C from -10°C to +85°C; ±2°C across full range).</li><li>User-selectable 9-bit (0.5°C), 10-bit (0.25°C), 11-bit (0.125°C), or 12-bit (0.0625°C) resolution.</li><li>Software compatible with the DS1822; unique 64-bit ROM code starts with 1-Wire family code 28h.</li><li>Flexible power architecture: standard external VDD supply (3.0 V–5.5 V) or two-wire parasite power stolen from DQ.</li><li>Nonvolatile TH and TL alarm trigger registers with multidrop Alarm Search [ECh] identification.</li></ul>
 </div><div class="section-block" id="sec-1-2"><h2 class="sec-title">1.2 Pin Configuration &amp; Package Mapping</h2>
-<p>The DS18B20 is offered in 3-pin TO-92, 8-pin SO (150 mils), and 8-pin µSOP packages. All unused pins on 8-pin surface-mount variants are electrically unconnected (N.C.). Verify pin orientation carefully—the TO-92 diagram in the legacy datasheet uses a bottom view.</p>
+<p>The DS18B20 is offered in 3-pin TO-92, 8-pin SO (150 mils), and 8-pin µSOP packages (Figure 1.1). All unused pins on 8-pin surface-mount variants are electrically unconnected (N.C.). Verify pin orientation carefully—the TO-92 outline below is shown from the bottom view with the flat face at the top.</p>
+<figure class="figure-wrap"><figcaption class="table-caption">Figure 1.1: DS18B20 Package Pin Configurations (TO-92 Bottom View; 8-Pin SO &amp; µSOP Top Views)</figcaption><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 168" width="660" height="168" role="img" aria-label="DS18B20 Package Pin Configurations for TO-92 Bottom View, 8-Pin SO Top View, and 8-Pin uSOP Top View">
+  <defs>
+    <style>
+      .bg { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1; }
+      .panel { fill: #ffffff; stroke: #e2e8f0; stroke-width: 1; }
+      .body { fill: #0c4a6e; stroke: #082f49; stroke-width: 1.2; }
+      .lead { fill: #cbd5e1; stroke: #64748b; stroke-width: 0.9; }
+      .lead-vdd { fill: #fecaca; stroke: #b91c1c; stroke-width: 0.9; }
+      .lead-dq { fill: #bae6fd; stroke: #0284c7; stroke-width: 0.9; }
+      .lead-gnd { fill: #cbd5e1; stroke: #334155; stroke-width: 0.9; }
+      .title { font: 700 10px "Segoe UI", system-ui, sans-serif; fill: #0c4a6e; text-anchor: middle; }
+      .sub { font: 600 8.5px "Segoe UI", system-ui, sans-serif; fill: #64748b; text-anchor: middle; }
+      .chip { font: 700 8.5px "Segoe UI", system-ui, sans-serif; fill: #e0f2fe; text-anchor: middle; }
+      .pin-num { font: 700 8px "Segoe UI", system-ui, sans-serif; fill: #f8fafc; }
+      .lbl-nc { font: 600 8.5px "Segoe UI", system-ui, sans-serif; fill: #94a3b8; }
+      .lbl-vdd { font: 800 9px "Segoe UI", system-ui, sans-serif; fill: #b91c1c; }
+      .lbl-dq { font: 800 9px "Segoe UI", system-ui, sans-serif; fill: #0284c7; }
+      .lbl-gnd { font: 800 9px "Segoe UI", system-ui, sans-serif; fill: #0f172a; }
+      .hint { font: 700 7px "Segoe UI", system-ui, sans-serif; fill: #64748b; text-anchor: middle; letter-spacing: 0.5px; }
+    </style>
+  </defs>
+  <rect class="bg" x="1" y="1" width="658" height="166" rx="6"/>
+
+  <!-- Panel 1: TO-92 Bottom View -->
+  <rect class="panel" x="12" y="10" width="204" height="148" rx="5"/>
+  <text class="title" x="114" y="25">3-Pin TO-92 (DS18B20)</text>
+  <text class="hint" x="114" y="38">FLAT FACE</text>
+  <line x1="80" y1="42" x2="148" y2="42" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,2"/>
+  <!-- TO-92 D-shaped body (flat top, curved bottom) -->
+  <path class="body" d="M 74 47 L 154 47 L 154 62 A 40 36 0 0 1 74 62 Z"/>
+  <!-- Pads inside TO-92 bottom view -->
+  <rect x="86" y="57" width="12" height="5" rx="1" fill="#e2e8f0"/>
+  <rect x="108" y="57" width="12" height="5" rx="1" fill="#7dd3fc"/>
+  <rect x="130" y="57" width="12" height="5" rx="1" fill="#fca5a5"/>
+  <text class="pin-num" x="92" y="75" text-anchor="middle">1</text>
+  <text class="pin-num" x="114" y="75" text-anchor="middle">2</text>
+  <text class="pin-num" x="136" y="75" text-anchor="middle">3</text>
+  <!-- Callout lines to pin labels -->
+  <line x1="92" y1="86" x2="72" y2="114" stroke="#334155" stroke-width="1"/>
+  <line x1="114" y1="98" x2="114" y2="114" stroke="#0284c7" stroke-width="1"/>
+  <line x1="136" y1="86" x2="156" y2="114" stroke="#b91c1c" stroke-width="1"/>
+  <text class="lbl-gnd" x="72" y="126" text-anchor="middle">1: GND</text>
+  <text class="lbl-dq" x="114" y="126" text-anchor="middle">2: DQ</text>
+  <text class="lbl-vdd" x="156" y="126" text-anchor="middle">3: VDD</text>
+  <text class="sub" x="114" y="148">BOTTOM VIEW (leads facing viewer)</text>
+
+  <!-- Panel 2: 8-Pin SO (150 mils) Top View -->
+  <rect class="panel" x="228" y="10" width="204" height="148" rx="5"/>
+  <text class="title" x="330" y="25">8-Pin SO, 150 mils (DS18B20Z)</text>
+  <rect class="body" x="294" y="38" width="72" height="86" rx="4"/>
+  <circle cx="310" cy="49" r="2.8" fill="#bae6fd"/>
+  <text class="chip" x="330" y="79">DS18B20Z</text>
+  <text class="chip" x="330" y="91" style="font-size:7.5px;fill:#93c5fd;">SO-8</text>
+  <!-- Left leads (1..4) -->
+  <rect class="lead" x="278" y="45" width="16" height="8" rx="1"/>
+  <rect class="lead" x="278" y="65" width="16" height="8" rx="1"/>
+  <rect class="lead-vdd" x="278" y="85" width="16" height="8" rx="1"/>
+  <rect class="lead-dq" x="278" y="105" width="16" height="8" rx="1"/>
+  <text class="pin-num" x="298" y="52">1</text>
+  <text class="pin-num" x="298" y="72">2</text>
+  <text class="pin-num" x="298" y="92">3</text>
+  <text class="pin-num" x="298" y="112">4</text>
+  <text class="lbl-nc" x="273" y="52" text-anchor="end">N.C.</text>
+  <text class="lbl-nc" x="273" y="72" text-anchor="end">N.C.</text>
+  <text class="lbl-vdd" x="273" y="92" text-anchor="end">VDD</text>
+  <text class="lbl-dq" x="273" y="112" text-anchor="end">DQ</text>
+  <!-- Right leads (8..5) -->
+  <rect class="lead" x="366" y="45" width="16" height="8" rx="1"/>
+  <rect class="lead" x="366" y="65" width="16" height="8" rx="1"/>
+  <rect class="lead" x="366" y="85" width="16" height="8" rx="1"/>
+  <rect class="lead-gnd" x="366" y="105" width="16" height="8" rx="1"/>
+  <text class="pin-num" x="361" y="52" text-anchor="end">8</text>
+  <text class="pin-num" x="361" y="72" text-anchor="end">7</text>
+  <text class="pin-num" x="361" y="92" text-anchor="end">6</text>
+  <text class="pin-num" x="361" y="112" text-anchor="end">5</text>
+  <text class="lbl-nc" x="387" y="52">N.C.</text>
+  <text class="lbl-nc" x="387" y="72">N.C.</text>
+  <text class="lbl-nc" x="387" y="92">N.C.</text>
+  <text class="lbl-gnd" x="387" y="112">GND</text>
+  <text class="sub" x="330" y="148">TOP VIEW (Pin 1 dot top-left)</text>
+
+  <!-- Panel 3: 8-Pin uSOP Top View -->
+  <rect class="panel" x="444" y="10" width="204" height="148" rx="5"/>
+  <text class="title" x="546" y="25">8-Pin µSOP (DS18B20U)</text>
+  <rect class="body" x="510" y="38" width="72" height="86" rx="4"/>
+  <circle cx="526" cy="49" r="2.8" fill="#bae6fd"/>
+  <text class="chip" x="546" y="79">DS18B20U</text>
+  <text class="chip" x="546" y="91" style="font-size:7.5px;fill:#93c5fd;">µSOP-8</text>
+  <!-- Left leads (1..4) -->
+  <rect class="lead-dq" x="494" y="45" width="16" height="8" rx="1"/>
+  <rect class="lead" x="494" y="65" width="16" height="8" rx="1"/>
+  <rect class="lead" x="494" y="85" width="16" height="8" rx="1"/>
+  <rect class="lead-gnd" x="494" y="105" width="16" height="8" rx="1"/>
+  <text class="pin-num" x="514" y="52">1</text>
+  <text class="pin-num" x="514" y="72">2</text>
+  <text class="pin-num" x="514" y="92">3</text>
+  <text class="pin-num" x="514" y="112">4</text>
+  <text class="lbl-dq" x="489" y="52" text-anchor="end">DQ</text>
+  <text class="lbl-nc" x="489" y="72" text-anchor="end">N.C.</text>
+  <text class="lbl-nc" x="489" y="92" text-anchor="end">N.C.</text>
+  <text class="lbl-gnd" x="489" y="112" text-anchor="end">GND</text>
+  <!-- Right leads (8..5) -->
+  <rect class="lead-vdd" x="582" y="45" width="16" height="8" rx="1"/>
+  <rect class="lead" x="582" y="65" width="16" height="8" rx="1"/>
+  <rect class="lead" x="582" y="85" width="16" height="8" rx="1"/>
+  <rect class="lead" x="582" y="105" width="16" height="8" rx="1"/>
+  <text class="pin-num" x="577" y="52" text-anchor="end">8</text>
+  <text class="pin-num" x="577" y="72" text-anchor="end">7</text>
+  <text class="pin-num" x="577" y="92" text-anchor="end">6</text>
+  <text class="pin-num" x="577" y="112" text-anchor="end">5</text>
+  <text class="lbl-vdd" x="603" y="52">VDD</text>
+  <text class="lbl-nc" x="603" y="72">N.C.</text>
+  <text class="lbl-nc" x="603" y="92">N.C.</text>
+  <text class="lbl-nc" x="603" y="112">N.C.</text>
+  <text class="sub" x="546" y="148">TOP VIEW (Pin 1 dot top-left)</text>
+</svg></figure>
 <div class="table-wrap"><p class="table-caption">Table 1.1: DS18B20 Pin Assignments Across Packages</p><table><colgroup><col style="width:15.4%"><col style="width:13.1%"><col style="width:14.6%"><col style="width:14.6%"><col style="width:42.3%"></colgroup><thead><tr><th>Pin Name</th><th>TO-92 Pin</th><th>8-Pin SO</th><th>8-Pin µSOP</th><th>Electrical Function</th></tr></thead><tbody><tr><td>GND</td><td>1</td><td>5</td><td>4</td><td>Ground reference for both power and 1-Wire signaling.</td></tr><tr><td>DQ</td><td>2</td><td>4</td><td>1</td><td>Open-drain 1-Wire data I/O pin. Also delivers parasite power when VDD is grounded.</td></tr><tr><td>VDD</td><td>3</td><td>3</td><td>8</td><td>Optional external supply (3.0 V to 5.5 V). Must be tied to GND in parasite power mode.</td></tr><tr><td>N.C.</td><td>—</td><td>1, 2, 6, 7, 8</td><td>2, 3, 5, 6, 7</td><td>No internal connection; leave unconnected.</td></tr></tbody></table></div>
 <div class="callout callout-WARNING"><p class="callout-title">WARNING: Ground VDD in Parasite Power Mode</p><p>Never leave the VDD pin floating when operating in parasite power mode. Tie VDD directly to GND so internal power-supply sensing routes current cleanly from the DQ pullup path and internal storage capacitor (CPP).</p></div>
 </div><div class="section-block" id="sec-1-3"><h2 class="sec-title">1.3 Ordering Information &amp; Package Variants</h2>
@@ -80,7 +196,7 @@
 <div class="table-wrap"><p class="table-caption">Table 8.3: AC Timing &amp; EEPROM Characteristics (VDD = 3.0 V to 5.5 V)</p><table><colgroup><col style="width:27.7%"><col style="width:11.5%"><col style="width:23.8%"><col style="width:9.2%"><col style="width:8.5%"><col style="width:10.8%"><col style="width:8.5%"></colgroup><thead><tr><th>Parameter</th><th>Symbol</th><th>Conditions</th><th>Min</th><th>Typ</th><th>Max</th><th>Units</th></tr></thead><tbody><tr><td>NV Write Cycle Time</td><td>tWR</td><td>-55°C to +100°C</td><td>—</td><td>2</td><td>10</td><td>ms</td></tr><tr><td>EEPROM Write Endurance</td><td>NEEWR</td><td>-55°C to +55°C</td><td>50k</td><td>—</td><td>—</td><td>writes</td></tr><tr><td>EEPROM Data Retention</td><td>tEEDR</td><td>-55°C to +55°C</td><td>10</td><td>—</td><td>—</td><td>years</td></tr><tr><td>Conversion Time (9-bit)</td><td>tCONV</td><td>R1=0, R0=0</td><td>—</td><td>—</td><td>93.75</td><td>ms</td></tr><tr><td>Conversion Time (10-bit)</td><td>tCONV</td><td>R1=0, R0=1</td><td>—</td><td>—</td><td>187.5</td><td>ms</td></tr><tr><td>Conversion Time (11-bit)</td><td>tCONV</td><td>R1=1, R0=0</td><td>—</td><td>—</td><td>375</td><td>ms</td></tr><tr><td>Conversion Time (12-bit)</td><td>tCONV</td><td>R1=1, R0=1 (Default)</td><td>—</td><td>—</td><td>750</td><td>ms</td></tr><tr><td>Time to Strong Pullup On</td><td>tSPON</td><td>After Convert T / Copy</td><td>—</td><td>—</td><td>10</td><td>µs</td></tr><tr><td>Time Slot Duration</td><td>tSLOT</td><td>Read / Write slot</td><td>60</td><td>—</td><td>120</td><td>µs</td></tr><tr><td>Recovery Time</td><td>tREC</td><td>Between slots</td><td>1</td><td>—</td><td>—</td><td>µs</td></tr><tr><td>Write 0 Low Time</td><td>tLOW0</td><td>Master pulls DQ low</td><td>60</td><td>—</td><td>120</td><td>µs</td></tr><tr><td>Write 1 Low Time</td><td>tLOW1</td><td>Master pulls DQ low</td><td>1</td><td>—</td><td>15</td><td>µs</td></tr><tr><td>Read Data Valid</td><td>tRDV</td><td>From slot falling edge</td><td>—</td><td>—</td><td>15</td><td>µs</td></tr><tr><td>Reset Time High</td><td>tRSTH</td><td>Master RX window</td><td>480</td><td>—</td><td>—</td><td>µs</td></tr><tr><td>Reset Time Low</td><td>tRSTL</td><td>Parasite: &gt;960 µs risks POR</td><td>480</td><td>—</td><td>—</td><td>µs</td></tr><tr><td>Presence-Detect High</td><td>tPDHIGH</td><td>Sensor wait after edge</td><td>15</td><td>—</td><td>60</td><td>µs</td></tr><tr><td>Presence-Detect Low</td><td>tPDLOW</td><td>Sensor presence pulse</td><td>60</td><td>—</td><td>240</td><td>µs</td></tr><tr><td>Pin Capacitance</td><td>CIN/OUT</td><td>DQ pin</td><td>—</td><td>—</td><td>25</td><td>pF</td></tr></tbody></table></div>
 </div><div class="section-block" id="sec-8-4"><h2 class="sec-title">8.4 Source Revision History &amp; Related Application Notes</h2>
 <p>Related Maxim / Analog Devices application notes cited in the legacy source: AN27 (1-Wire CRCs), AN74 (iButtons via Serial Interfaces), AN122 (Li-Ion Battery Packs), AN126 (1-Wire Software Timing), AN162 (Microcontroller Interfacing), AN208 (Bandgap Error Curve Fitting), AN2420 (PICmicro 1-Wire), and AN3754 (Isolated Power and Data).</p>
-<div class="table-wrap"><p class="table-caption">Table 8.4: Source Datasheet &amp; Handbook Overhaul Revision History</p><table><colgroup><col style="width:16.9%"><col style="width:16.9%"><col style="width:66.2%"></colgroup><thead><tr><th>Revision</th><th>Date</th><th>Summary of Changes</th></tr></thead><tbody><tr><td>Rev. 030107</td><td>2007-03-01</td><td>Legacy source: removed +220°C reflow oven value; retained IPC/JEDEC J-STD-020 reference.</td></tr><tr><td>Rev. 101207</td><td>2007-10-12</td><td>Legacy source: clarified &#x27;or equal to&#x27; TH alarm trigger condition; corrected Memory and Config Register descriptions.</td></tr><tr><td>Rev. 042208</td><td>2008-04-22</td><td>Legacy source: added TO-92 straight-lead (&#x27;SL&#x27;) tape-and-reel ordering options.</td></tr><tr><td>Overhaul 2.0</td><td>2026-12-13</td><td>Complete editorial &amp; structural rebuild into 8 chapters, unified tables, safety callouts, Word styles/TOC, and bookmarked PDF; fixed legacy typos (&#x27;ACTIVITYAFTER&#x27;, &#x27;resister&#x27;, &#x27;desciption&#x27;, &#x27;byte 9&#x27;).</td></tr></tbody></table></div>
+<div class="table-wrap"><p class="table-caption">Table 8.4: Source Datasheet &amp; Handbook Overhaul Revision History</p><table><colgroup><col style="width:16.9%"><col style="width:16.9%"><col style="width:66.2%"></colgroup><thead><tr><th>Revision</th><th>Date</th><th>Summary of Changes</th></tr></thead><tbody><tr><td>Rev. 030107</td><td>2007-03-01</td><td>Legacy source: removed +220°C reflow oven value; retained IPC/JEDEC J-STD-020 reference.</td></tr><tr><td>Rev. 101207</td><td>2007-10-12</td><td>Legacy source: clarified &#x27;or equal to&#x27; TH alarm trigger condition; corrected Memory and Config Register descriptions.</td></tr><tr><td>Rev. 042208</td><td>2008-04-22</td><td>Legacy source: added TO-92 straight-lead (&#x27;SL&#x27;) tape-and-reel ordering options.</td></tr><tr><td>Overhaul 2.0</td><td>2026</td><td>Complete editorial &amp; structural rebuild into 8 chapters, unified tables, vector pinout diagram, safety callouts, Word styles/TOC, and bookmarked PDF; fixed legacy typos (&#x27;ACTIVITYAFTER&#x27;, &#x27;resister&#x27;, &#x27;desciption&#x27;, &#x27;byte 9&#x27;).</td></tr></tbody></table></div>
 </div></section>
 </body>
 </html>

@@ -1,4 +1,4 @@
-# AI Draft Audit & Retrieval-Ready Content Restructuring (`09-ai-draft-audit/`)
+# AI Draft Audit & Retrieval-Ready Content Restructuring
 
 ## Case Study
 

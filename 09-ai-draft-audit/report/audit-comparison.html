@@ -11,6 +11,19 @@
 </head>
 <body>
   <div class="container">
+    <nav class="doc-toolbar" aria-label="Audit Report Deliverables">
+      <div class="doc-toolbar-meta">
+        <span class="doc-toolbar-title">Technical Fact-Check &amp; RAG Audit — Companion Artifacts</span>
+        <span class="doc-toolbar-sub">Inspect the printable PDF report, unedited baseline AI draft, or production RAG-ready replacement guide</span>
+      </div>
+      <div class="doc-toolbar-actions">
+        <a class="toolbar-btn toolbar-btn-primary" href="./audit-comparison.pdf" target="_blank" rel="noopener noreferrer">Open Audit PDF</a>
+        <a class="toolbar-btn" href="../03-final-retrieval-ready-guide.md">Final RAG Guide (.md)</a>
+        <a class="toolbar-btn" href="../02-audit-comparison.md">Audit Ledger (.md)</a>
+        <a class="toolbar-btn" href="../01-raw-ai-draft.md">Raw AI Draft (.md)</a>
+      </div>
+    </nav>
+
     <header class="report-header">
       <p class="eyebrow">Technical Verification &amp; Editorial Audit Report</p>
       <h1>AI Draft vs. Verified Revision: Syncthing <code>.stignore</code> &amp; File Versioning</h1>
@@ -211,7 +224,7 @@
             </div>
             <div class="compare-col is-verified">
               <span class="col-label">Verified Revision (docs.syncthing.net)</span>
-              <p>Default archive directory is <code>.stversions/</code> inside the folder root. Simple and Staggered strategies insert <code>~YYYYMMDD-HHMMSS</code> before the extension (e.g., <code>report~20261212-093015.md</code>).</p>
+              <p>Default archive directory is <code>.stversions/</code> inside the folder root. Simple and Staggered strategies insert <code>~YYYYMMDD-HHMMSS</code> before the extension (e.g., <code>report~20260115-093015.md</code>).</p>
             </div>
           </div>
           <div class="impact-note"><strong>Operational Risk:</strong> Recovery scripts and operators searching for <code>.syncthing-versions/</code> or <code>*.bak</code> fail to find archived revisions during incidents.</div>
@@ -356,7 +369,7 @@ node_modules
     </main>
 
     <footer class="report-footer">
-      Audit conducted by Armen Vardanyan (<code>09-ai-draft-audit/</code>). Source verification baseline: official Syncthing documentation (<code>docs.syncthing.net</code>). See <code>03-final-retrieval-ready-guide.md</code> for the production RAG-ready replacement guide.
+      Audit conducted by Armen Vardanyan · Technical Writing Portfolio. Source verification baseline: official Syncthing documentation (<code>docs.syncthing.net</code>). See <a href="../03-final-retrieval-ready-guide.md"><code>03-final-retrieval-ready-guide.md</code></a> for the production RAG-ready replacement guide.
     </footer>
   </div>
 </body>

@@ -13,7 +13,7 @@ DOC_META = {
     "subtitle": "Rebuilt Engineering Reference & Hardware Integration Handbook",
     "edition": "Rebuilt Edition 2.0 (Overhauled from Legacy Rev. 042208)",
     "source_ref": "Maxim Integrated Products — DS18B20 Datasheet (Rev. 042208, 22 pages)",
-    "author": "Restructured by Armen Vardanyan (Technical Writing Portfolio — Project 04)",
+    "author": "Restructured by Armen Vardanyan (Technical Writing Portfolio)",
     "quick_specs": [
         ("Temperature Range", "-55°C to +125°C (-67°F to +257°F)"),
         ("Accuracy (-10°C to +85°C)", "±0.5°C (max)"),
@@ -63,10 +63,14 @@ CHAPTERS = [
                 "title": "1.2 Pin Configuration & Package Mapping",
                 "paragraphs": [
                     "The DS18B20 is offered in 3-pin TO-92, 8-pin SO (150 mils), and 8-pin µSOP "
-                    "packages. All unused pins on 8-pin surface-mount variants are electrically "
-                    "unconnected (N.C.). Verify pin orientation carefully—the TO-92 diagram in the "
-                    "legacy datasheet uses a bottom view.",
+                    "packages (Figure 1.1). All unused pins on 8-pin surface-mount variants are "
+                    "electrically unconnected (N.C.). Verify pin orientation carefully—the TO-92 "
+                    "outline below is shown from the bottom view with the flat face at the top.",
                 ],
+                "figure": {
+                    "id": "pinout-diagram",
+                    "caption": "Figure 1.1: DS18B20 Package Pin Configurations (TO-92 Bottom View; 8-Pin SO & µSOP Top Views)",
+                },
                 "table": {
                     "caption": "Table 1.1: DS18B20 Pin Assignments Across Packages",
                     "headers": ["Pin Name", "TO-92 Pin", "8-Pin SO", "8-Pin µSOP", "Electrical Function"],
@@ -591,7 +595,7 @@ CHAPTERS = [
                         ["Rev. 030107", "2007-03-01", "Legacy source: removed +220°C reflow oven value; retained IPC/JEDEC J-STD-020 reference."],
                         ["Rev. 101207", "2007-10-12", "Legacy source: clarified 'or equal to' TH alarm trigger condition; corrected Memory and Config Register descriptions."],
                         ["Rev. 042208", "2008-04-22", "Legacy source: added TO-92 straight-lead ('SL') tape-and-reel ordering options."],
-                        ["Overhaul 2.0", "2026-12-13", "Complete editorial & structural rebuild into 8 chapters, unified tables, safety callouts, Word styles/TOC, and bookmarked PDF; fixed legacy typos ('ACTIVITYAFTER', 'resister', 'desciption', 'byte 9')."],
+                        ["Overhaul 2.0", "2026", "Complete editorial & structural rebuild into 8 chapters, unified tables, vector pinout diagram, safety callouts, Word styles/TOC, and bookmarked PDF; fixed legacy typos ('ACTIVITYAFTER', 'resister', 'desciption', 'byte 9')."],
                     ],
                 },
             },

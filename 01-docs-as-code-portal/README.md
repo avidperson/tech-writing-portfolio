@@ -1,4 +1,4 @@
-# Syncthing Operations & Administration Portal (`01-docs-as-code-portal/`)
+# Syncthing Operations & Administration Portal
 
 ## Case Study
 

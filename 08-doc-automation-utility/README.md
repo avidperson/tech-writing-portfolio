@@ -1,4 +1,4 @@
-# `doccheck` — Documentation Link, Heading & Table CLI Utility (`08-doc-automation-utility/`)
+# `doccheck` — Documentation Link, Heading & Table CLI Utility
 
 ## Case Study
 
@@ -24,7 +24,7 @@ Scoped fenced and inline code spans out of Markdown scanning to prevent false li
 
 `doccheck` requires **Python 3.10+** and uses zero third-party runtime packages (`pytest` is optional for running the test suite).
 
-=== "Linux / macOS"
+### Linux / macOS
 
 ```bash
 cd 08-doc-automation-utility
@@ -34,7 +34,7 @@ python3 -m venv .venv
 ./.venv/bin/pytest
 ```
 
-=== "Windows (PowerShell)"
+### Windows (PowerShell)
 
 ```powershell
 cd 08-doc-automation-utility
@@ -148,7 +148,7 @@ Result: FAIL (7 issue(s) found)
     Result: PASS (0 issues found)
     ```
 
-2. Scanning the entire `../01-docs-as-code-portal` root directory uncovers a real CommonMark nested-fence edge case in `style-guide.md` (where a 3-backtick ` ```markdown ` template encloses an inner 3-backtick ` ```bash ` block, exposing placeholder link `../reference/<target>.md` on line 56), and excluding that template file restores a clean CI pass:
+2. Scanning the entire `../01-docs-as-code-portal` root directory uncovers a real CommonMark nested-fence edge case in `style-guide.md` (where a 3-backtick `markdown` fence encloses an inner 3-backtick `bash` fence, exposing placeholder link `../reference/<target>.md` on line 56), and excluding that template file restores a clean CI pass:
 
     ```bash
     doccheck scan ../01-docs-as-code-portal

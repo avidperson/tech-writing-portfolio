@@ -37,7 +37,7 @@
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="./api-reference.html">Open Interactive Redoc Reference</a>
-        <a class="btn btn-outline" href="./openapi.yaml">Download OpenAPI 3.0.3 Spec</a>
+        <a class="btn btn-outline" href="./openapi.yaml" download="open-meteo-openapi.yaml">Download OpenAPI 3.0.3 Spec</a>
       </div>
     </div>
   </section>
@@ -122,7 +122,10 @@
       <div class="code-panel">
         <div class="code-panel-header">
           <span>Python 3 — examples/quickstart_forecast.py</span>
-          <button type="button" class="copy-btn" data-copy-target="code-python">Copy</button>
+          <div class="code-panel-actions">
+            <a class="copy-btn" href="./quickstart_forecast.py" download="quickstart_forecast.py">Download .py</a>
+            <button type="button" class="copy-btn" data-copy-target="code-python">Copy</button>
+          </div>
         </div>
         <pre><code id="code-python">from typing import Any
 import requests
@@ -340,7 +343,7 @@ for ts, temp, pop in list(
 
   <footer class="site-footer">
     <div class="container">
-      Open-Meteo Weather REST API Reference &amp; Quickstart Package — Verified against live API responses and validated with Redocly CLI (OpenAPI 3.0.3). Forecast data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0).
+      Authored by Armen Vardanyan · Open-Meteo Weather REST API Reference &amp; Quickstart — Verified against live API responses and validated with Redocly CLI (OpenAPI 3.0.3). Forecast data by <a href="https://open-meteo.com/">Open-Meteo.com</a> (CC BY 4.0).
     </div>
   </footer>
 

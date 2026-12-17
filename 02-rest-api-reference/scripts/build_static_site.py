@@ -21,6 +21,7 @@ import yaml
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 SITE_DIR = PROJECT_ROOT / "site"
 SPEC_PATH = PROJECT_ROOT / "openapi.yaml"
+PY_EXAMPLE_SRC = PROJECT_ROOT / "examples" / "quickstart_forecast.py"
 REDOC_BUNDLE_SRC = PROJECT_ROOT / "node_modules" / "redoc" / "bundles" / "redoc.standalone.js"
 REDOC_BUNDLE_DST = SITE_DIR / "redoc.standalone.js"
 REF_HTML = SITE_DIR / "api-reference.html"
@@ -155,6 +156,8 @@ def main() -> int:
         return 1
 
     shutil.copy2(SPEC_PATH, SITE_DIR / "openapi.yaml")
+    if PY_EXAMPLE_SRC.is_file():
+        shutil.copy2(PY_EXAMPLE_SRC, SITE_DIR / "quickstart_forecast.py")
     shutil.copy2(REDOC_BUNDLE_SRC, REDOC_BUNDLE_DST)
 
     spec_obj = yaml.safe_load(SPEC_PATH.read_text(encoding="utf-8"))

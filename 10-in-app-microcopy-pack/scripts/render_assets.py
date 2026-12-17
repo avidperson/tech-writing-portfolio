@@ -62,18 +62,32 @@ img {{ display: block; width: {width}px; height: {height}px; }}
             raise RuntimeError(f"Failed rendering {png_path.name}: {res.stderr.strip()}")
 
 
+LIVE_BASE_URL = "https://avidperson.github.io/tech-writing-portfolio/deliverables/10-in-app-microcopy-pack/"
+
+
 def render_pdf(browser: str, html_path: Path, pdf_path: Path) -> None:
-    cmd = [
-        browser,
-        "--headless=new",
-        "--disable-gpu",
-        "--no-pdf-header-footer",
-        f"--print-to-pdf={pdf_path}",
-        html_path.as_uri(),
-    ]
-    res = subprocess.run(cmd, capture_output=True, text=True)
-    if res.returncode != 0 or not pdf_path.exists():
-        raise RuntimeError(f"Failed compiling {pdf_path.name}: {res.stderr.strip()}")
+    src_html = html_path.read_text(encoding="utf-8")
+    print_html = src_html.replace('href="../', f'href="{LIVE_BASE_URL}').replace(
+        'href="./in-app-microcopy-pack.pdf"',
+        f'href="{LIVE_BASE_URL}showcase/in-app-microcopy-pack.pdf"',
+    )
+    tmp_html = html_path.with_name("_print_tmp.html")
+    tmp_html.write_text(print_html, encoding="utf-8")
+    try:
+        cmd = [
+            browser,
+            "--headless=new",
+            "--disable-gpu",
+            "--no-pdf-header-footer",
+            f"--print-to-pdf={pdf_path}",
+            tmp_html.as_uri(),
+        ]
+        res = subprocess.run(cmd, capture_output=True, text=True)
+        if res.returncode != 0 or not pdf_path.exists():
+            raise RuntimeError(f"Failed compiling {pdf_path.name}: {res.stderr.strip()}")
+    finally:
+        if tmp_html.exists():
+            tmp_html.unlink()
 
 
 def main() -> int:

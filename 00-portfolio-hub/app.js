@@ -1,6 +1,6 @@
 /**
  * Armen Vardanyan — Frameless 3-Page Technical Writing Portfolio Application
- * Page 1: About Me (index.html) | Page 2: Writing Samples (samples.html) | Page 3: Work Experience (experience.html)
+ * Page 1: About Me (index.html) | Page 2: Projects (samples.html) | Page 3: Work Experience (experience.html)
  * Zero external dependencies. Vanilla ES2022+ JavaScript.
  */
 
@@ -11,7 +11,7 @@
 
   const TRACK_META = {
     all: {
-      pageTitle: "Writing Samples — Armen Vardanyan",
+      pageTitle: "Projects — Armen Vardanyan",
       shortLabel: "All"
     },
     software: {
@@ -303,7 +303,7 @@
       banner.href = project.liveUrl;
       banner.target = "_blank";
       banner.rel = "noopener noreferrer";
-      banner.setAttribute("aria-label", `Open writing sample: ${project.title}`);
+      banner.setAttribute("aria-label", `Open project: ${project.title}`);
     }
 
     const motifTop = document.createElement("div");
@@ -325,7 +325,7 @@
 
     const cat = document.createElement("span");
     cat.className = "card-category";
-    cat.textContent = CATEGORY_LABELS[project.id] || "Writing Sample";
+    cat.textContent = CATEGORY_LABELS[project.id] || "Project";
 
     motifTop.append(motifLeft, cat);
 
@@ -376,7 +376,7 @@
       sampleLink.target = "_blank";
       sampleLink.rel = "noopener noreferrer";
       sampleLink.append(
-        createButtonLabel("View Sample"),
+        createButtonLabel("View Project"),
         createVisuallyHidden(`: ${project.title}`)
       );
     } else {
@@ -590,7 +590,7 @@
     const project = state.projects.find((p) => String(p.id) === String(projectId));
     if (!project || !dom.modal) return;
 
-    dom.modalWave.textContent = CATEGORY_LABELS[project.id] || "Writing Sample";
+    dom.modalWave.textContent = CATEGORY_LABELS[project.id] || "Project";
 
     if (dom.modalStatus) {
       const ready = isDeliverableReady(project);
@@ -668,7 +668,7 @@
       openBtn.href = project.liveUrl;
       openBtn.target = "_blank";
       openBtn.rel = "noopener noreferrer";
-      openBtn.appendChild(createButtonLabel("View Sample"));
+      openBtn.appendChild(createButtonLabel("View Project"));
       dom.modalActions.appendChild(openBtn);
     }
 
@@ -972,7 +972,7 @@
       }
       if (dom.errorBanner) {
         dom.errorBanner.hidden = false;
-        dom.errorBanner.textContent = `Unable to load portfolio samples: ${err instanceof Error ? err.message : String(err)}`;
+        dom.errorBanner.textContent = `Unable to load portfolio projects: ${err instanceof Error ? err.message : String(err)}`;
       }
     }
   }

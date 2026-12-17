@@ -15,5 +15,5 @@ This repository hosts my technical writing portfolio. I am a Technical Writer wi
 
 - **About Me:** [avidperson.github.io/tech-writing-portfolio](https://avidperson.github.io/tech-writing-portfolio/)
 - **Work Experience:** [avidperson.github.io/tech-writing-portfolio/experience.html](https://avidperson.github.io/tech-writing-portfolio/experience.html)
-- **Writing Samples:** [avidperson.github.io/tech-writing-portfolio/samples.html](https://avidperson.github.io/tech-writing-portfolio/samples.html)
+- **Projects:** [avidperson.github.io/tech-writing-portfolio/samples.html](https://avidperson.github.io/tech-writing-portfolio/samples.html)
 - **Contact:** [LinkedIn](https://www.linkedin.com/in/iamarmen) · [Email](mailto:armenv.work@gmail.com)

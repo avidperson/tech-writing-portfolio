@@ -1,4 +1,4 @@
-"""Automated QA verification suite for Project 07 (07-compliance-sop-playbook/).
+"""Automated QA verification suite for the SOP-DOC-001 Enterprise Compliance SOP Playbook.
 
 Verifies:
 1. RACI Governance Invariant: every row in sop_data.RACI_ROWS has exactly one 'A'.

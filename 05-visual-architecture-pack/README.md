@@ -1,4 +1,4 @@
-# Visual Architecture & Quick-Start Reference Pack (`05-visual-architecture-pack/`)
+# Visual Architecture & Quick-Start Reference Pack
 
 ## Case Study
 

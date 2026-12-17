@@ -16,6 +16,7 @@ import html
 import json
 import re
 import shutil
+import textwrap
 from pathlib import Path
 
 HUB_DIR = Path(__file__).resolve().parent.parent
@@ -552,11 +553,13 @@ def render_inline_md_html(text: str) -> str:
         tokens.append((key, raw_html))
         return key
 
-    # Inline code first so brackets/asterisks inside code stay literal
+    # Double-backtick inline code first (handles literal backticks inside spans),
+    # then single-backtick inline code so brackets/asterisks stay literal
     def repl_code(m: re.Match[str]) -> str:
         return hold(f"<code>{html.escape(m.group(1))}</code>")
 
-    s = re.sub(r"`([^`]+)`", repl_code, text)
+    s = re.sub(r"``\s*(.+?)\s*``", repl_code, text)
+    s = re.sub(r"`([^`]+)`", repl_code, s)
 
     # Links [label](url)
     def repl_link(m: re.Match[str]) -> str:
@@ -592,7 +595,7 @@ def build_project08_html(src_dir: Path, dst_dir: Path) -> None:
             shutil.copytree(
                 src_sub,
                 dst_dir / folder,
-                ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".pytest_cache"),
+                ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".pytest_cache", "*.egg-info"),
             )
 
     md_lines = (src_dir / "README.md").read_text(encoding="utf-8").splitlines()
@@ -617,8 +620,9 @@ def build_project08_html(src_dir: Path, dst_dir: Path) -> None:
                 code_lines.append(md_lines[i])
                 i += 1
             i += 1  # skip closing fence
+            code_text = textwrap.dedent("\n".join(code_lines))
             html_blocks.append(
-                f'<pre class="code-block" data-lang="{html.escape(lang)}"><code>{html.escape(chr(10).join(code_lines))}</code></pre>'
+                f'<pre class="code-block" data-lang="{html.escape(lang)}"><code>{html.escape(code_text)}</code></pre>'
             )
             continue
 
@@ -640,11 +644,15 @@ def build_project08_html(src_dir: Path, dst_dir: Path) -> None:
 
         # Markdown Table
         if stripped.startswith("|") and i + 1 < n and re.match(r"^\|[\s:|-]+\|$", md_lines[i + 1].strip()):
-            hdr_cells = [c.strip() for c in stripped.strip("|").split("|")]
+            def split_cells(row_line: str) -> list[str]:
+                inner = row_line.strip().strip("|")
+                return [c.strip().replace(r"\|", "|") for c in re.split(r"(?<!\\)\|", inner)]
+
+            hdr_cells = split_cells(stripped)
             i += 2
             body_rows: list[list[str]] = []
             while i < n and md_lines[i].strip().startswith("|"):
-                body_rows.append([c.strip() for c in md_lines[i].strip().strip("|").split("|")])
+                body_rows.append(split_cells(md_lines[i]))
                 i += 1
             t_parts = ['<div class="table-wrap"><table><thead><tr>']
             for hc in hdr_cells:
@@ -669,7 +677,7 @@ def build_project08_html(src_dir: Path, dst_dir: Path) -> None:
         if re.match(r"^\d+\.\s+", stripped):
             items = []
             while i < n and re.match(r"^\d+\.\s+", md_lines[i].strip()):
-                items.append(f"<li>{render_inline_md_html(re.sub(r'^\\d+\\.\\s+', '', md_lines[i].strip()))}</li>")
+                items.append(f"<li>{render_inline_md_html(re.sub(r'^\d+\.\s+', '', md_lines[i].strip()))}</li>")
                 i += 1
             html_blocks.append("<ol>" + "".join(items) + "</ol>")
             continue
@@ -761,13 +769,17 @@ def build_project08_html(src_dir: Path, dst_dir: Path) -> None:
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <strong>08-doc-automation-utility · doccheck CLI Reference</strong>
-      <a href="../../index.html#software">&larr; Back to Portfolio Hub</a>
+      <strong>doccheck — Python Documentation Linter &amp; CLI Reference</strong>
+      <a href="../../samples.html">Back to Projects</a>
     </div>
   </header>
   <main>
     {chr(10).join(html_blocks)}
   </main>
+  <footer style="max-width:960px;margin:0 auto 32px;padding:0 16px;font-size:0.85rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+    <span>Authored by Armen Vardanyan · Technical Writing Portfolio</span>
+    <span>Zero-dependency Python 3.10+ CLI · 19 pytest tests</span>
+  </footer>
 </body>
 </html>
 """

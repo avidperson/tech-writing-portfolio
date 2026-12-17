@@ -7,6 +7,19 @@
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+  <nav class="doc-toolbar" aria-label="Project Deliverables">
+    <div class="doc-toolbar-meta">
+      <span class="doc-toolbar-title">DS18B20 Hardware Datasheet Overhaul — Full Deliverables</span>
+      <span class="doc-toolbar-sub">Open or download the rebuilt 16-page handbook, editable Word source, or original 22-page legacy datasheet</span>
+    </div>
+    <div class="doc-toolbar-actions">
+      <a class="toolbar-btn toolbar-btn-primary" href="../after-deliverables/DS18B20-engineering-handbook.pdf" target="_blank" rel="noopener noreferrer">Open 16-pp. Rebuilt PDF</a>
+      <a class="toolbar-btn" href="../after-deliverables/DS18B20-engineering-handbook.docx" download>Download .docx</a>
+      <a class="toolbar-btn" href="./before-after-comparison.pdf" target="_blank" rel="noopener noreferrer">2-pp. Comparison PDF</a>
+      <a class="toolbar-btn" href="../source-before/DS18B20-datasheet-before.pdf" target="_blank" rel="noopener noreferrer">Legacy PDF (22 pp.)</a>
+    </div>
+  </nav>
+
   <!-- ==================== PAGE 1: SPREADS 1 & 2 ==================== -->
   <section class="sheet page1" aria-label="Page 1: Overview, Hierarchy, and Command Reference Comparison">
     <header class="banner">
@@ -28,7 +41,7 @@
       </div>
       <div class="annotations">
         <div class="note-item"><strong>[1] Hierarchy &amp; Navigation:</strong> Replaced flat ALL-CAPS headings and zero bookmarks with an 8-chapter numbered hierarchy, clickable TOC, and 29 nested PDF outline bookmarks.</div>
-        <div class="note-item"><strong>[2] Unified Pinout Table:</strong> Consolidated TO-92, 8-SO, and 8-µSOP pins into a single shaded, bordered table with repeating headers and zero split rows.</div>
+        <div class="note-item"><strong>[2] Pinout Diagram &amp; Table:</strong> Added a clean 3-package vector pinout diagram (TO-92 bottom view, 8-SO, 8-µSOP) paired with a unified shaded table and repeating headers.</div>
         <div class="note-item"><strong>[3] Surfaced Safety Guardrail:</strong> Elevated the buried "VDD must be grounded in parasite mode" rule into a high-contrast crimson <strong>WARNING</strong> box right beneath the pin table.</div>
       </div>
     </div>
@@ -53,7 +66,7 @@
     </div>
 
     <footer class="sheet-footer">
-      <span>Project 04: Legacy Manual Overhaul (04-before-after-manual-overhaul/)</span>
+      <span>DS18B20 Hardware Datasheet Overhaul · Technical Writing Portfolio</span>
       <span>Source: Maxim DS18B20 Datasheet Rev. 042208 (22 pages)</span>
     </footer>
   </section>
@@ -86,6 +99,7 @@
 
     <div class="pair-card">
       <h2 class="pair-title">Quantified Overhaul Scorecard — Legacy PDF vs. Rebuilt Handbook</h2>
+      <div class="table-scroll">
       <table class="scorecard">
         <thead>
           <tr>
@@ -122,6 +136,7 @@
           </tr>
         </tbody>
       </table>
+      </div>
     </div>
 
     <footer class="sheet-footer">
