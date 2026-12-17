@@ -110,6 +110,7 @@
     githubLabel: document.getElementById("github-profile-label"),
     samplesPageHeading: document.getElementById("samples-page-heading"),
     stickyHeader: document.querySelector(".page-sticky-header"),
+    sectionProgressRail: document.getElementById("section-progress-rail"),
     filterBackdrop: document.getElementById("filter-backdrop"),
     filterPopoverWrap: document.getElementById("filter-popover-wrap"),
     filterPopoverBtn: document.getElementById("filter-popover-btn"),
@@ -496,6 +497,157 @@
     const isScrollable = maxScroll > 60;
     const threshold = Math.max(36, Math.min(100, maxScroll * 0.22));
     setBackToTopVisible(dom.pageBackToTop, isScrollable && scrollTop >= threshold);
+
+    if (dom.pageType === "samples") {
+      updateSectionProgressRail();
+    }
+  }
+
+  function buildSectionProgressRail() {
+    if (dom.pageType !== "samples" || !dom.sectionProgressRail || !dom.catalogGroups) return;
+
+    const sections = Array.from(dom.catalogGroups.querySelectorAll(".project-group"));
+    dom.sectionProgressRail.replaceChildren();
+
+    if (sections.length === 0) {
+      dom.sectionProgressRail.hidden = true;
+      return;
+    }
+
+    sections.forEach((section, idx) => {
+      const key = section.dataset.provenance || "core";
+      const title = section.dataset.groupTitle || "Projects";
+      const count = Math.max(1, Number(section.dataset.groupCount || 1));
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "progress-seg-btn";
+      btn.dataset.provenance = key;
+      btn.dataset.secIdx = String(idx);
+      btn.style.flex = `${count} 1 0%`;
+      btn.setAttribute(
+        "aria-label",
+        `Jump to ${title} (${count} ${count === 1 ? "project" : "projects"})`
+      );
+
+      const track = document.createElement("span");
+      track.className = "progress-seg-track";
+      track.setAttribute("aria-hidden", "true");
+
+      const trail = document.createElement("span");
+      trail.className = "progress-seg-trail";
+
+      const win = document.createElement("span");
+      win.className = "progress-seg-window";
+
+      track.append(trail, win);
+
+      const tip = document.createElement("span");
+      tip.className = "progress-seg-tip";
+      tip.setAttribute("aria-hidden", "true");
+      tip.textContent = title;
+
+      btn.append(track, tip);
+
+      btn.addEventListener("click", () => {
+        if (dom.filterPopoverMenu && !dom.filterPopoverMenu.hidden) {
+          setFilterPopoverOpen(false);
+        }
+        const docEl = document.documentElement;
+        const maxScroll = Math.max(0, docEl.scrollHeight - window.innerHeight);
+        if (idx === 0) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+        const headerH = dom.stickyHeader ? dom.stickyHeader.getBoundingClientRect().height : 0;
+        const rect = section.getBoundingClientRect();
+        const absTop = rect.top + (window.scrollY || docEl.scrollTop || 0);
+        const targetTop = Math.min(maxScroll, Math.max(0, Math.round(absTop - headerH - 16)));
+        window.scrollTo({ top: targetTop, behavior: "smooth" });
+      });
+
+      dom.sectionProgressRail.appendChild(btn);
+    });
+
+    updateSectionProgressRail();
+  }
+
+  function updateSectionProgressRail() {
+    if (!dom.sectionProgressRail || !dom.catalogGroups) return;
+    if (document.body && document.body.classList.contains("is-modal-open")) return;
+
+    const sections = Array.from(dom.catalogGroups.querySelectorAll(".project-group"));
+    const buttons = Array.from(dom.sectionProgressRail.querySelectorAll(".progress-seg-btn"));
+    if (sections.length === 0 || buttons.length !== sections.length) {
+      dom.sectionProgressRail.hidden = true;
+      return;
+    }
+
+    const docEl = document.documentElement;
+    const maxScroll = Math.max(0, docEl.scrollHeight - window.innerHeight);
+    const wasHidden = dom.sectionProgressRail.hidden;
+    const shouldShow = wasHidden ? maxScroll > 28 : maxScroll > 8;
+
+    if (!shouldShow) {
+      dom.sectionProgressRail.hidden = true;
+      return;
+    }
+    if (wasHidden) {
+      dom.sectionProgressRail.hidden = false;
+    }
+
+    const headerBottom = dom.stickyHeader ? dom.stickyHeader.getBoundingClientRect().bottom : 0;
+    const viewTop = headerBottom;
+    const viewBottom = window.innerHeight;
+
+    let bestIdx = -1;
+    let bestVisible = 0;
+
+    sections.forEach((section, idx) => {
+      const btn = buttons[idx];
+      const trail = btn.querySelector(".progress-seg-trail");
+      const win = btn.querySelector(".progress-seg-window");
+      if (!trail || !win) return;
+
+      const rect = section.getBoundingClientRect();
+      const rectH = Math.max(1, rect.height);
+      const visStart = Math.max(rect.top, viewTop);
+      const visEnd = Math.min(rect.bottom, viewBottom);
+      const visiblePx = Math.max(0, visEnd - visStart);
+      const hasMeaningfulOverlap = visiblePx > 12;
+
+      if (visiblePx > bestVisible) {
+        bestVisible = visiblePx;
+        bestIdx = idx;
+      }
+
+      let seenRatio = Math.min(1, Math.max(0, (viewBottom - rect.top) / rectH));
+      if (!hasMeaningfulOverlap && rect.top >= viewBottom - 12) {
+        seenRatio = 0;
+      }
+      trail.style.transform = `scaleX(${seenRatio.toFixed(4)})`;
+
+      if (hasMeaningfulOverlap) {
+        const rawLeft = ((visStart - rect.top) / rectH) * 100;
+        const rawRight = ((visEnd - rect.top) / rectH) * 100;
+        const widthPct = Math.min(100, Math.max(10, rawRight - rawLeft));
+        const leftPct = Math.min(100 - widthPct, Math.max(0, rawLeft));
+        win.style.left = `${leftPct.toFixed(2)}%`;
+        win.style.width = `${widthPct.toFixed(2)}%`;
+        win.style.opacity = "1";
+      } else {
+        win.style.width = "0%";
+        win.style.opacity = "0";
+      }
+    });
+
+    buttons.forEach((btn, idx) => {
+      if (idx === bestIdx) {
+        btn.setAttribute("aria-current", "true");
+      } else {
+        btn.removeAttribute("aria-current");
+      }
+    });
   }
 
   let viewportSyncRaf = 0;
@@ -584,6 +736,9 @@
 
       const section = document.createElement("section");
       section.className = "project-group";
+      section.dataset.provenance = group.key;
+      section.dataset.groupTitle = group.title;
+      section.dataset.groupCount = String(orderedGroup.length);
       const headingId = `group-heading-${group.key}`;
       section.setAttribute("aria-labelledby", headingId);
 
@@ -639,6 +794,7 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
+    buildSectionProgressRail();
     updatePageScrollFades();
     syncViewportState();
   }
@@ -1054,9 +1210,9 @@
       markScrollReady();
     } catch (err) {
       markScrollReady();
-      if (dom.catalogGrid) {
-        dom.catalogGrid.replaceChildren();
-        dom.catalogGrid.removeAttribute("aria-busy");
+      if (dom.catalogGroups) {
+        dom.catalogGroups.replaceChildren();
+        dom.catalogGroups.removeAttribute("aria-busy");
       }
       if (dom.errorBanner) {
         dom.errorBanner.hidden = false;

@@ -468,6 +468,156 @@ body.has-fade-top .page-sticky-header::after {
 }
 
 /* ==========================================================================
+   Option 2B: Inset Pill Viewport-Window Progress Rail (Projects Page Only)
+   Highlights the exact on-screen slice of each provenance group with a trail
+   ========================================================================== */
+.section-progress-rail {
+  display: flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding-block: 0 0.54rem;
+}
+
+.progress-seg-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 1.5rem;
+  height: 0.875rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+  font-family: inherit;
+  --seg-color: var(--accent);
+}
+
+.progress-seg-btn[data-provenance="build"] {
+  --seg-color: light-dark(#0f766e, #5eead4);
+}
+
+.progress-seg-btn[data-provenance="learning"] {
+  --seg-color: light-dark(#9a4408, #fcd34d);
+}
+
+.progress-seg-track {
+  position: relative;
+  width: 100%;
+  height: 0.3125rem;
+  border-radius: var(--radius-pill);
+  background-color: light-dark(rgb(17 19 24 / 0.13), rgb(244 244 245 / 0.13));
+  overflow: hidden;
+  transition: height 150ms ease;
+}
+
+.progress-seg-trail {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--seg-color);
+  opacity: light-dark(0.24, 0.28);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+.progress-seg-window {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background-color: var(--seg-color);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--seg-color) 42%, transparent);
+  opacity: 0;
+  will-change: left, width, opacity;
+}
+
+.progress-seg-tip {
+  position: absolute;
+  inset-block-start: calc(100% + 0.25rem);
+  inset-inline-start: 50%;
+  transform: translateX(-50%) translateY(-2px);
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--text-primary);
+  color: var(--bg-surface);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease, transform 140ms ease;
+  z-index: 50;
+}
+
+.progress-seg-btn:first-child:not(:last-child) .progress-seg-tip {
+  inset-inline-start: 0;
+  transform: translateY(-2px);
+}
+
+.progress-seg-btn:last-child:not(:first-child) .progress-seg-tip {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+  transform: translateY(-2px);
+}
+
+.progress-seg-btn:focus-visible {
+  outline: none;
+}
+
+.progress-seg-btn:focus-visible .progress-seg-track {
+  outline: 2px solid var(--seg-color);
+  outline-offset: 2px;
+}
+
+.progress-seg-btn:focus-visible .progress-seg-tip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.progress-seg-btn:first-child:not(:last-child):focus-visible .progress-seg-tip,
+.progress-seg-btn:last-child:not(:first-child):focus-visible .progress-seg-tip {
+  transform: translateY(0);
+}
+
+body.is-filter-open .progress-seg-tip {
+  opacity: 0;
+}
+
+@media (max-width: 559px) {
+  .section-progress-rail {
+    gap: 0.34rem;
+    padding-block: 0 0.44rem;
+  }
+
+  .progress-seg-btn {
+    height: 0.78rem;
+  }
+
+  .progress-seg-track {
+    height: 0.28rem;
+  }
+}
+
+@media (min-width: 560px) and (max-height: 435px) and (min-aspect-ratio: 16/10) {
+  .section-progress-rail {
+    gap: 0.32rem;
+    padding-block: 0 0.34rem;
+  }
+
+  .progress-seg-btn {
+    height: 0.72rem;
+  }
+
+  .progress-seg-track {
+    height: 0.26rem;
+  }
+}
+
+/* ==========================================================================
    Page 3: Work Experience — Option A Clean Two-Zone Role Cards (experience.html)
    Matches Writing Samples card surface, tinted header band, and footer strip 1:1
    ========================================================================== */
@@ -1176,6 +1326,7 @@ body.has-fade-top .page-sticky-header::after {
   }
 }
 
+.status-pill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -1705,8 +1856,22 @@ body.about-body.is-about-scrollable .split-canvas {
 
   a.card-motif-banner:hover {
       background:
-        radial-gradient(circle at 86% 18%, color-mix(in srgb, var(--accent) 20%, transparent), transparent 64%),
+        radial-gradient(circle at 86% 18%, color-mix(in srgb, var(--motif-accent) 20%, transparent), transparent 64%),
         var(--bg-stage);
+    }
+
+  .progress-seg-btn:hover .progress-seg-track {
+      height: 0.4375rem;
+    }
+
+  .progress-seg-btn:hover .progress-seg-tip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+  .progress-seg-btn:first-child:not(:last-child):hover .progress-seg-tip,
+  .progress-seg-btn:last-child:not(:first-child):hover .progress-seg-tip {
+      transform: translateY(0);
     }
 
   a.card-motif-banner:hover .card-motif-art > svg {
