@@ -32,9 +32,9 @@
     {
       key: "core",
       title: "Core Work",
-      badge: "NDA-Safe",
+      badge: "Production",
       pillClass: "is-core",
-      description: "Production documentation workflows I execute professionally, recreated on public specifications."
+      description: "Documentation workflows I execute professionally, built on public specifications."
     },
     {
       key: "build",
