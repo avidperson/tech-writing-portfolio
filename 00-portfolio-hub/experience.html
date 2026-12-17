@@ -72,22 +72,25 @@
         </svg>
       </button>
     </div>
+  </header>
 
-    <div
-      id="page-progress-rail"
-      class="container page-progress-rail"
-      role="progressbar"
-      aria-label="Reading progress"
-      aria-valuemin="0"
-      aria-valuemax="100"
-      aria-valuenow="0"
-      hidden
-    >
-      <span class="progress-seg-track">
-        <span class="page-progress-fill"></span>
+  <div
+    id="page-progress-rail"
+    class="vertical-progress-rail is-single"
+    role="progressbar"
+    aria-label="Reading progress"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    aria-valuenow="0"
+    hidden
+  >
+    <div class="v-progress-seg">
+      <span class="v-progress-track" aria-hidden="true">
+        <span class="v-progress-trail"></span>
+        <span class="v-progress-window"></span>
       </span>
     </div>
-  </header>
+  </div>
 
   <!-- Option A: Clean Two-Zone Role Cards Matching Writing Samples Surface -->
   <main id="main-content" class="subpage-main">

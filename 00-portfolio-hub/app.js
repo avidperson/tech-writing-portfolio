@@ -112,6 +112,7 @@
     stickyHeader: document.querySelector(".page-sticky-header"),
     sectionProgressRail: document.getElementById("section-progress-rail"),
     pageProgressRail: document.getElementById("page-progress-rail"),
+    expCardList: document.querySelector(".exp-card-list"),
     filterBackdrop: document.getElementById("filter-backdrop"),
     filterPopoverWrap: document.getElementById("filter-popover-wrap"),
     filterPopoverBtn: document.getElementById("filter-popover-btn"),
@@ -508,29 +509,88 @@
     setBackToTopVisible(dom.pageBackToTop, isScrollable && scrollTop >= threshold);
   }
 
+  let lastViewportHeight = 0;
+  let viewportResizeTimer = 0;
+
+  function getLiveViewportHeight() {
+    if (window.visualViewport && window.visualViewport.height > 0) {
+      return window.visualViewport.height;
+    }
+    return window.innerHeight;
+  }
+
+  function syncVerticalRailGeometry(railEl) {
+    if (!railEl) return { headerBottom: 0, viewportH: getLiveViewportHeight() };
+
+    const viewportH = getLiveViewportHeight();
+    const headerBottom = dom.stickyHeader ? dom.stickyHeader.getBoundingClientRect().bottom : 0;
+    const compact = window.innerWidth <= 559 || viewportH <= 435;
+    const gapTop = compact ? 10 : 16;
+    const gapBottom = compact ? 12 : 18;
+    const topPx = Math.round(headerBottom + gapTop);
+    const heightPx = Math.max(72, Math.round(viewportH - topPx - gapBottom));
+
+    if (lastViewportHeight > 0 && Math.abs(viewportH - lastViewportHeight) > 2) {
+      railEl.classList.add("is-viewport-resizing");
+      if (viewportResizeTimer) clearTimeout(viewportResizeTimer);
+      viewportResizeTimer = setTimeout(() => {
+        viewportResizeTimer = 0;
+        railEl.classList.remove("is-viewport-resizing");
+      }, 260);
+    }
+    lastViewportHeight = viewportH;
+
+    railEl.style.setProperty("--rail-top", `${topPx}px`);
+    railEl.style.setProperty("--rail-height", `${heightPx}px`);
+
+    return { headerBottom, viewportH };
+  }
+
   function updateExperienceProgressRail() {
     if (!dom.pageProgressRail) return;
-    const fill = dom.pageProgressRail.querySelector(".page-progress-fill");
-    if (!fill) return;
+    const trail = dom.pageProgressRail.querySelector(".v-progress-trail");
+    const win = dom.pageProgressRail.querySelector(".v-progress-window");
+    const target = dom.expCardList || document.getElementById("main-content");
+    if (!trail || !win || !target) return;
 
     const docEl = document.documentElement;
-    const scrollTop = window.scrollY || docEl.scrollTop || 0;
-    const maxScroll = Math.max(0, docEl.scrollHeight - window.innerHeight);
-    const wasHidden = dom.pageProgressRail.hidden;
-    const shouldShow = wasHidden ? maxScroll > 28 : maxScroll > 8;
+    const viewportH = getLiveViewportHeight();
+    const maxScroll = Math.max(0, docEl.scrollHeight - viewportH);
+    const shouldShow = maxScroll > 24;
 
-    if (!shouldShow) {
-      dom.pageProgressRail.hidden = true;
-      return;
+    dom.pageProgressRail.hidden = !shouldShow;
+    if (document.body) {
+      document.body.classList.toggle("has-progress-rail", shouldShow);
     }
-    if (wasHidden) {
-      dom.pageProgressRail.hidden = false;
-    }
+    if (!shouldShow) return;
 
-    const updatedMaxScroll = Math.max(1, docEl.scrollHeight - window.innerHeight);
-    const ratio = Math.min(1, Math.max(0, scrollTop / updatedMaxScroll));
-    fill.style.transform = `scaleX(${ratio.toFixed(4)})`;
-    dom.pageProgressRail.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
+    const { headerBottom } = syncVerticalRailGeometry(dom.pageProgressRail);
+    const viewTop = headerBottom;
+    const viewBottom = viewportH;
+
+    const rect = target.getBoundingClientRect();
+    const rectH = Math.max(1, rect.height);
+    const visStart = Math.max(rect.top, viewTop);
+    const visEnd = Math.min(rect.bottom, viewBottom);
+    const visiblePx = Math.max(0, visEnd - visStart);
+
+    const seenRatio = Math.min(1, Math.max(0, (viewBottom - rect.top) / rectH));
+    trail.style.transform = `scaleY(${seenRatio.toFixed(4)})`;
+
+    if (visiblePx > 0) {
+      const topPct = Math.min(100, Math.max(0, ((visStart - rect.top) / rectH) * 100));
+      const bottomPct = Math.min(100, Math.max(topPct, ((visEnd - rect.top) / rectH) * 100));
+      const heightPct = bottomPct - topPct;
+      win.style.top = `${topPct.toFixed(2)}%`;
+      win.style.height = `${heightPct.toFixed(2)}%`;
+      win.style.opacity = "1";
+      dom.pageProgressRail.setAttribute("aria-valuenow", String(Math.round(bottomPct)));
+    } else {
+      win.style.top = rect.bottom <= viewTop ? "100%" : "0%";
+      win.style.height = "0%";
+      win.style.opacity = "0";
+      dom.pageProgressRail.setAttribute("aria-valuenow", rect.bottom <= viewTop ? "100" : "0");
+    }
   }
 
   function buildSectionProgressRail() {
@@ -541,6 +601,7 @@
 
     if (sections.length === 0) {
       dom.sectionProgressRail.hidden = true;
+      if (document.body) document.body.classList.remove("has-progress-rail");
       return;
     }
 
@@ -551,7 +612,7 @@
 
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "progress-seg-btn";
+      btn.className = "v-progress-seg-btn";
       btn.dataset.provenance = key;
       btn.dataset.secIdx = String(idx);
       btn.style.flex = `${count} 1 0%`;
@@ -561,19 +622,19 @@
       );
 
       const track = document.createElement("span");
-      track.className = "progress-seg-track";
+      track.className = "v-progress-track";
       track.setAttribute("aria-hidden", "true");
 
       const trail = document.createElement("span");
-      trail.className = "progress-seg-trail";
+      trail.className = "v-progress-trail";
 
       const win = document.createElement("span");
-      win.className = "progress-seg-window";
+      win.className = "v-progress-window";
 
       track.append(trail, win);
 
       const tip = document.createElement("span");
-      tip.className = "progress-seg-tip";
+      tip.className = "v-progress-tip";
       tip.setAttribute("aria-hidden", "true");
       tip.textContent = title;
 
@@ -607,36 +668,35 @@
     if (document.body && document.body.classList.contains("is-modal-open")) return;
 
     const sections = Array.from(dom.catalogGroups.querySelectorAll(".project-group"));
-    const buttons = Array.from(dom.sectionProgressRail.querySelectorAll(".progress-seg-btn"));
+    const buttons = Array.from(dom.sectionProgressRail.querySelectorAll(".v-progress-seg-btn"));
     if (sections.length === 0 || buttons.length !== sections.length) {
       dom.sectionProgressRail.hidden = true;
+      if (document.body) document.body.classList.remove("has-progress-rail");
       return;
     }
 
     const docEl = document.documentElement;
-    const maxScroll = Math.max(0, docEl.scrollHeight - window.innerHeight);
-    const wasHidden = dom.sectionProgressRail.hidden;
-    const shouldShow = wasHidden ? maxScroll > 28 : maxScroll > 8;
+    const viewportH = getLiveViewportHeight();
+    const maxScroll = Math.max(0, docEl.scrollHeight - viewportH);
+    const shouldShow = maxScroll > 24;
 
-    if (!shouldShow) {
-      dom.sectionProgressRail.hidden = true;
-      return;
+    dom.sectionProgressRail.hidden = !shouldShow;
+    if (document.body) {
+      document.body.classList.toggle("has-progress-rail", shouldShow);
     }
-    if (wasHidden) {
-      dom.sectionProgressRail.hidden = false;
-    }
+    if (!shouldShow) return;
 
-    const headerBottom = dom.stickyHeader ? dom.stickyHeader.getBoundingClientRect().bottom : 0;
+    const { headerBottom } = syncVerticalRailGeometry(dom.sectionProgressRail);
     const viewTop = headerBottom;
-    const viewBottom = window.innerHeight;
+    const viewBottom = viewportH;
 
     let bestIdx = -1;
     let bestVisible = 0;
 
     sections.forEach((section, idx) => {
       const btn = buttons[idx];
-      const trail = btn.querySelector(".progress-seg-trail");
-      const win = btn.querySelector(".progress-seg-window");
+      const trail = btn.querySelector(".v-progress-trail");
+      const win = btn.querySelector(".v-progress-window");
       if (!trail || !win) return;
 
       const rect = section.getBoundingClientRect();
@@ -651,18 +711,18 @@
       }
 
       const seenRatio = Math.min(1, Math.max(0, (viewBottom - rect.top) / rectH));
-      trail.style.transform = `scaleX(${seenRatio.toFixed(4)})`;
+      trail.style.transform = `scaleY(${seenRatio.toFixed(4)})`;
 
       if (visiblePx > 0) {
-        const leftPct = Math.min(100, Math.max(0, ((visStart - rect.top) / rectH) * 100));
-        const rightPct = Math.min(100, Math.max(leftPct, ((visEnd - rect.top) / rectH) * 100));
-        const widthPct = rightPct - leftPct;
-        win.style.left = `${leftPct.toFixed(2)}%`;
-        win.style.width = `${widthPct.toFixed(2)}%`;
+        const topPct = Math.min(100, Math.max(0, ((visStart - rect.top) / rectH) * 100));
+        const bottomPct = Math.min(100, Math.max(topPct, ((visEnd - rect.top) / rectH) * 100));
+        const heightPct = bottomPct - topPct;
+        win.style.top = `${topPct.toFixed(2)}%`;
+        win.style.height = `${heightPct.toFixed(2)}%`;
         win.style.opacity = "1";
       } else {
-        win.style.left = rect.bottom <= viewTop ? "100%" : "0%";
-        win.style.width = "0%";
+        win.style.top = rect.bottom <= viewTop ? "100%" : "0%";
+        win.style.height = "0%";
         win.style.opacity = "0";
       }
     });
@@ -1003,6 +1063,7 @@
     }, { passive: true });
     if (window.visualViewport) {
       window.visualViewport.addEventListener("resize", syncViewportState, { passive: true });
+      window.visualViewport.addEventListener("scroll", syncViewportState, { passive: true });
     }
     window.addEventListener("load", syncViewportState);
     if (document.fonts && document.fonts.ready) {
