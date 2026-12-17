@@ -787,9 +787,119 @@ body.has-fade-top .page-sticky-header::after {
   font-weight: 600;
 }
 
-/* Wide Desktop Writing Samples: 3 balanced cards per row at >= 1180px so cards stay crisp and compact */
+/* Wide Desktop Projects: 3 balanced cards per row at >= 1180px so cards stay crisp and compact */
 .subpage-body[data-page="samples"] .container {
   width: min(100% - 2.25rem, 76rem);
+}
+
+/* Grouped Project Sections (Core Work / Hands-On Build / Active Learning) */
+.project-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 2.35rem;
+}
+
+.project-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+.project-group-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-bottom: 0.72rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.project-group-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.project-group-title {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  line-height: 1.25;
+}
+
+.project-group-count {
+  margin-inline-start: auto;
+  font-size: 0.76rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+  padding: 0.16rem 0.52rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+.project-group-desc {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.48;
+  color: var(--text-muted);
+}
+
+.provenance-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  padding: 0.3rem 0.6rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+
+.provenance-pill.is-core {
+  background-color: var(--accent-soft);
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+.provenance-pill.is-build {
+  background-color: light-dark(rgb(13 148 136 / 0.11), rgb(45 212 191 / 0.14));
+  color: light-dark(#0f766e, #5eead4);
+  border-color: light-dark(rgb(13 148 136 / 0.28), rgb(45 212 191 / 0.3));
+}
+
+.provenance-pill.is-learning {
+  background-color: light-dark(rgb(217 119 6 / 0.11), rgb(251 191 36 / 0.14));
+  color: light-dark(#b45309, #fcd34d);
+  border-color: light-dark(rgb(217 119 6 / 0.28), rgb(251 191 36 / 0.3));
+}
+
+@media (max-width: 559px) {
+  .project-groups {
+    gap: 1.75rem;
+  }
+
+  .project-group {
+    gap: 0.85rem;
+  }
+
+  .project-group-header {
+    padding-bottom: 0.58rem;
+  }
+
+  .project-group-title {
+    font-size: 0.98rem;
+  }
+
+  .project-group-desc {
+    font-size: 0.81rem;
+  }
 }
 
 .project-grid {

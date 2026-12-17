@@ -28,6 +28,32 @@
     }
   };
 
+  const PROVENANCE_GROUPS = [
+    {
+      key: "core",
+      title: "Core Work",
+      badge: "NDA-Safe",
+      pillClass: "is-core",
+      description: "Production documentation workflows I execute professionally, recreated on public specifications."
+    },
+    {
+      key: "build",
+      title: "Hands-On Build",
+      badge: "End-to-End",
+      pillClass: "is-build",
+      description: "Software and developer documentation built and verified end-to-end using my software engineering background."
+    },
+    {
+      key: "learning",
+      title: "Active Learning",
+      badge: "Skill Expansion",
+      pillClass: "is-learning",
+      description: "Newer documentation and product-UX areas I am actively developing through practical exercises."
+    }
+  ];
+
+  const PROVENANCE_MAP = Object.fromEntries(PROVENANCE_GROUPS.map((g) => [g.key, g]));
+
   const CATEGORY_LABELS = {
     1: "Docs-as-Code",
     2: "API Documentation",
@@ -94,10 +120,11 @@
     tabAll: document.getElementById("tab-all"),
     panel: document.getElementById("projects-panel"),
     errorBanner: document.getElementById("error-banner"),
-    catalogGrid: document.getElementById("catalog-grid"),
+    catalogGroups: document.getElementById("catalog-groups"),
     modal: document.getElementById("case-study-modal"),
     modalScroll: document.querySelector("#case-study-modal .modal-scroll"),
     modalWave: document.getElementById("modal-project-wave"),
+    modalProvenance: document.getElementById("modal-project-provenance"),
     modalStatus: document.getElementById("modal-project-status"),
     modalTitle: document.getElementById("modal-project-title"),
     modalMetric: document.getElementById("modal-project-metric"),
@@ -495,7 +522,7 @@
   }
 
   function renderSamplesView(track, { updateHash = false } = {}) {
-    if (!dom.catalogGrid) return;
+    if (!dom.catalogGroups) return;
 
     const resolvedTrack = VALID_TRACKS.has(track) ? track : "all";
     state.activeTrack = resolvedTrack;
@@ -534,29 +561,78 @@
 
     const visibleProjects = getVisibleProjects();
     updateFilterCounts(visibleProjects);
-    dom.catalogGrid.replaceChildren();
-    dom.catalogGrid.removeAttribute("aria-busy");
+    dom.catalogGroups.replaceChildren();
+    dom.catalogGroups.removeAttribute("aria-busy");
 
-    let ordered;
-    if (resolvedTrack === "all") {
-      const featuredProjects = visibleProjects.filter((p) => Boolean(p.featured));
-      const remainingProjects = visibleProjects.filter((p) => !p.featured);
-      ordered = [...featuredProjects, ...remainingProjects];
-    } else {
-      ordered = visibleProjects.filter(
-        (p) => Array.isArray(p.tracks) && p.tracks.includes(resolvedTrack)
-      );
+    const filtered =
+      resolvedTrack === "all"
+        ? visibleProjects
+        : visibleProjects.filter(
+            (p) => Array.isArray(p.tracks) && p.tracks.includes(resolvedTrack)
+          );
+
+    let cardIndex = 0;
+    for (const group of PROVENANCE_GROUPS) {
+      const groupProjects = filtered.filter((p) => (p.provenance || "core") === group.key);
+      if (groupProjects.length === 0) continue;
+
+      const orderedGroup = [
+        ...groupProjects.filter((p) => Boolean(p.featured)),
+        ...groupProjects.filter((p) => !p.featured)
+      ];
+
+      const section = document.createElement("section");
+      section.className = "project-group";
+      const headingId = `group-heading-${group.key}`;
+      section.setAttribute("aria-labelledby", headingId);
+
+      const header = document.createElement("header");
+      header.className = "project-group-header";
+
+      const titleRow = document.createElement("div");
+      titleRow.className = "project-group-title-row";
+
+      const h2 = document.createElement("h2");
+      h2.id = headingId;
+      h2.className = "project-group-title";
+      h2.textContent = group.title;
+
+      const badge = document.createElement("span");
+      badge.className = `provenance-pill ${group.pillClass}`;
+      badge.textContent = group.badge;
+
+      const count = document.createElement("span");
+      count.className = "project-group-count";
+      count.textContent = `${orderedGroup.length}`;
+      count.setAttribute("aria-label", `${orderedGroup.length} ${orderedGroup.length === 1 ? "project" : "projects"}`);
+
+      titleRow.append(h2, badge, count);
+
+      const desc = document.createElement("p");
+      desc.className = "project-group-desc";
+      desc.textContent = group.description;
+
+      header.append(titleRow, desc);
+
+      const grid = document.createElement("ul");
+      grid.className = "project-grid";
+      grid.setAttribute("role", "list");
+      grid.setAttribute("aria-labelledby", headingId);
+
+      orderedGroup.forEach((project) => {
+        grid.appendChild(
+          createProjectCard(project, {
+            isLcp: cardIndex === 0,
+            lazyThumb: cardIndex > 1,
+            showFeaturedBadge: resolvedTrack === "all"
+          })
+        );
+        cardIndex += 1;
+      });
+
+      section.append(header, grid);
+      dom.catalogGroups.appendChild(section);
     }
-
-    ordered.forEach((project, idx) => {
-      dom.catalogGrid.appendChild(
-        createProjectCard(project, {
-          isLcp: idx === 0,
-          lazyThumb: idx > 1,
-          showFeaturedBadge: resolvedTrack === "all"
-        })
-      );
-    });
 
     if (updateHash && window.scrollY > 24) {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -591,6 +667,17 @@
     if (!project || !dom.modal) return;
 
     dom.modalWave.textContent = CATEGORY_LABELS[project.id] || "Project";
+
+    if (dom.modalProvenance) {
+      const prov = PROVENANCE_MAP[project.provenance || "core"];
+      if (prov) {
+        dom.modalProvenance.className = `provenance-pill ${prov.pillClass}`;
+        dom.modalProvenance.textContent = prov.title;
+        dom.modalProvenance.hidden = false;
+      } else {
+        dom.modalProvenance.hidden = true;
+      }
+    }
 
     if (dom.modalStatus) {
       const ready = isDeliverableReady(project);

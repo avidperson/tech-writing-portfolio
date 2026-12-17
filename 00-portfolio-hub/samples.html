@@ -183,11 +183,13 @@
       <div id="error-banner" class="error-banner" role="alert" hidden></div>
 
       <div id="projects-panel" role="tabpanel" aria-labelledby="tab-all">
-        <ul id="catalog-grid" class="project-grid" role="list" aria-label="Projects gallery" aria-busy="true">
-          <li aria-hidden="true"><div class="skeleton-card"><div class="skeleton-banner"></div><div class="skeleton-body"><div class="skeleton-line is-title"></div><div class="skeleton-line"></div><div class="skeleton-line is-short"></div></div></div></li>
-          <li aria-hidden="true"><div class="skeleton-card"><div class="skeleton-banner"></div><div class="skeleton-body"><div class="skeleton-line is-title"></div><div class="skeleton-line"></div><div class="skeleton-line is-short"></div></div></div></li>
-          <li aria-hidden="true"><div class="skeleton-card"><div class="skeleton-banner"></div><div class="skeleton-body"><div class="skeleton-line is-title"></div><div class="skeleton-line"></div><div class="skeleton-line is-short"></div></div></div></li>
-        </ul>
+        <div id="catalog-groups" class="project-groups" aria-label="Projects grouped by experience type" aria-busy="true">
+          <ul class="project-grid" role="list" aria-hidden="true">
+            <li><div class="skeleton-card"><div class="skeleton-banner"></div><div class="skeleton-body"><div class="skeleton-line is-title"></div><div class="skeleton-line"></div><div class="skeleton-line is-short"></div></div></div></li>
+            <li><div class="skeleton-card"><div class="skeleton-banner"></div><div class="skeleton-body"><div class="skeleton-line is-title"></div><div class="skeleton-line"></div><div class="skeleton-line is-short"></div></div></div></li>
+            <li><div class="skeleton-card"><div class="skeleton-banner"></div><div class="skeleton-body"><div class="skeleton-line is-title"></div><div class="skeleton-line"></div><div class="skeleton-line is-short"></div></div></div></li>
+          </ul>
+        </div>
       </div>
 
       <noscript>
@@ -216,6 +218,7 @@
       <div class="modal-topbar">
         <div class="modal-meta-pills">
           <span id="modal-project-wave" class="meta-chip"></span>
+          <span id="modal-project-provenance" class="provenance-pill" hidden></span>
           <span id="modal-project-status" class="status-pill" hidden></span>
         </div>
         <form method="dialog">

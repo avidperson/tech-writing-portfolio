@@ -33,6 +33,7 @@ PROJECT_SPECS = [
         "folder": "04-before-after-manual-overhaul",
         "title": "Hardware Datasheet Overhaul (DS18B20 Before & After)",
         "wave": 1,
+        "provenance": "core",
         "tracks": [
             "enterprise",
             "freelance"
@@ -85,6 +86,7 @@ PROJECT_SPECS = [
         "folder": "02-rest-api-reference",
         "title": "REST API Reference & Developer Quickstart (Open-Meteo)",
         "wave": 1,
+        "provenance": "build",
         "tracks": [
             "software"
         ],
@@ -128,6 +130,7 @@ PROJECT_SPECS = [
         "folder": "03-dita-xml-manual",
         "title": "Single-Sourced DITA 1.3 XML Manual (Raspberry Pi Server)",
         "wave": 1,
+        "provenance": "core",
         "tracks": [
             "enterprise"
         ],
@@ -167,6 +170,7 @@ PROJECT_SPECS = [
         "folder": "08-doc-automation-utility",
         "title": "doccheck — Python Documentation Linter & CLI Guide",
         "wave": 2,
+        "provenance": "build",
         "tracks": [
             "software"
         ],
@@ -209,6 +213,7 @@ PROJECT_SPECS = [
         "folder": "01-docs-as-code-portal",
         "title": "Docs-as-Code Product Portal (MkDocs Material)",
         "wave": 2,
+        "provenance": "build",
         "tracks": [
             "software",
             "enterprise",
@@ -254,6 +259,7 @@ PROJECT_SPECS = [
         "folder": "05-visual-architecture-pack",
         "title": "System Architecture Diagrams & Quick-Start Card",
         "wave": 2,
+        "provenance": "core",
         "tracks": [
             "enterprise",
             "freelance"
@@ -305,6 +311,7 @@ PROJECT_SPECS = [
         "folder": "06-release-notes-series",
         "title": "Release Notes Series & Commit-to-Copy Audit",
         "wave": 3,
+        "provenance": "core",
         "tracks": [
             "software"
         ],
@@ -347,6 +354,7 @@ PROJECT_SPECS = [
         "folder": "07-compliance-sop-playbook",
         "title": "Documentation Review, Approval & Release SOP (ISO 9001 / SOC 2)",
         "wave": 3,
+        "provenance": "core",
         "tracks": [
             "enterprise",
             "freelance"
@@ -401,6 +409,7 @@ PROJECT_SPECS = [
         "folder": "09-ai-draft-audit",
         "title": "Technical Fact-Check & RAG-Ready Rewrite",
         "wave": 3,
+        "provenance": "learning",
         "tracks": [
             "software",
             "enterprise"
@@ -445,6 +454,7 @@ PROJECT_SPECS = [
         "folder": "10-in-app-microcopy-pack",
         "title": "In-App Error Recovery & UX Microcopy Pack",
         "wave": 3,
+        "provenance": "learning",
         "tracks": [
             "freelance"
         ],
@@ -868,6 +878,7 @@ def main() -> int:
             "folder": folder,
             "title": spec["title"],
             "wave": spec["wave"],
+            "provenance": spec["provenance"],
             "tracks": spec["tracks"],
             "featured": spec["featured"],
             "status": status,
