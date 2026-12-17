@@ -1,6 +1,6 @@
 /* ==========================================================================
    Armen Vardanyan — Shared Base Tokens, Typography & Global Primitives
-   Nordic Blueprint Light & Dark Themes | Self-Hosted Inter Variable | WCAG AA+
+   Neutral Zinc Bright & Editorial Charcoal Dark Themes | Inter Variable | WCAG AA+
    ========================================================================== */
 
 @font-face {
@@ -17,43 +17,43 @@
 :root {
   color-scheme: light dark;
 
-  --bg-canvas: light-dark(#edf2f8, #090f1b);
-  --bg-surface: light-dark(#ffffff, #131d31);
-  --bg-subtle: light-dark(#eef3f9, #1b2842);
-  --bg-stage: light-dark(#e3ebf5, #0e1626);
-  --bg-header: light-dark(#d5e1f0, #162238);
+  --bg-canvas: light-dark(#e4e6eb, #101114);
+  --bg-surface: light-dark(#ffffff, #181a1f);
+  --bg-subtle: light-dark(#eef0f4, #22252e);
+  --bg-stage: light-dark(#f3f5f8, #14161b);
+  --bg-header: light-dark(#cdd2dc, #1d2027);
   --shadow-header: light-dark(
-    0 4px 16px -6px rgb(15 23 42 / 0.14),
+    0 4px 18px -5px rgb(17 19 24 / 0.16),
     0 6px 22px -4px rgb(0 0 0 / 0.58)
   );
 
-  --text-primary: light-dark(#0f172a, #f1f5f9);
-  --text-secondary: light-dark(#42526b, #b8c5db);
-  --text-muted: light-dark(#64748b, #8295b2);
+  --text-primary: light-dark(#111318, #f4f4f5);
+  --text-secondary: light-dark(#3e4452, #c2c4cc);
+  --text-muted: light-dark(#4d5566, #8f93a0);
 
-  --border-hairline: light-dark(#dce4f0, #1a253b);
-  --border-medium: light-dark(#cbd6e6, #22304b);
-  --border-solid-hairline: light-dark(#dce4f0, #1a253b);
-  --border-solid: light-dark(#cbd6e6, #22304b);
+  --border-hairline: light-dark(#d8dce5, #242730);
+  --border-medium: light-dark(#c5cbd7, #2c303a);
+  --border-solid-hairline: light-dark(#d8dce5, #242730);
+  --border-solid: light-dark(#c5cbd7, #2c303a);
 
-  --accent: light-dark(#2563eb, #60a5fa);
-  --accent-hover: light-dark(#1d4ed8, #93c5fd);
-  --accent-contrast: light-dark(#ffffff, #07101f);
-  --accent-soft: light-dark(rgb(37 99 235 / 0.10), rgb(96 165 250 / 0.14));
+  --accent: light-dark(#2563eb, #7aa2f7);
+  --accent-hover: light-dark(#1d4ed8, #9bb8fa);
+  --accent-contrast: light-dark(#ffffff, #0c111d);
+  --accent-soft: light-dark(rgb(37 99 235 / 0.10), rgb(122 162 247 / 0.14));
 
   --shadow-card: light-dark(
-    0 1px 2px rgb(15 23 42 / 0.04), 0 10px 26px -14px rgb(15 23 42 / 0.11),
+    0 1px 2px rgb(17 19 24 / 0.05), 0 10px 24px -12px rgb(17 19 24 / 0.12),
     0 1px 2px rgb(0 0 0 / 0.36), 0 14px 32px -12px rgb(0 0 0 / 0.62)
   );
   --shadow-card-hover: light-dark(
-    0 4px 12px rgb(15 23 42 / 0.07), 0 18px 34px -14px rgb(37 99 235 / 0.16),
+    0 4px 12px rgb(17 19 24 / 0.08), 0 18px 34px -14px rgb(37 99 235 / 0.16),
     0 6px 18px rgb(0 0 0 / 0.48), 0 22px 42px -14px rgb(0 0 0 / 0.76)
   );
   --shadow-frame: light-dark(
-    0 4px 14px rgb(15 23 42 / 0.10),
+    0 4px 14px rgb(17 19 24 / 0.11),
     0 6px 18px rgb(0 0 0 / 0.55)
   );
-  --backdrop: light-dark(rgb(15 23 42 / 0.46), rgb(2 6 23 / 0.76));
+  --backdrop: light-dark(rgb(17 19 24 / 0.46), rgb(4 5 8 / 0.78));
 
   --status-live-bg: light-dark(#dcfce7, #052e16);
   --status-live-text: light-dark(#166534, #bbf7d0);

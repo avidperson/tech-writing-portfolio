@@ -322,6 +322,7 @@
     const article = document.createElement("article");
     article.className = project.featured ? "project-card is-featured" : "project-card";
     article.dataset.projectId = String(project.id);
+    article.dataset.provenance = project.provenance || "core";
 
     // Option 3: 76px Vector Motif Banner (theme-aware bespoke SVG across all screen sizes)
     const banner = document.createElement(ready ? "a" : "div");

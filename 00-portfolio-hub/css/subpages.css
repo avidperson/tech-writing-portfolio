@@ -51,8 +51,8 @@
 .page-sticky-header .theme-toggle,
 .page-sticky-header .filter-popover-btn:not(.is-filtered),
 .page-sticky-header .filter-tab:not([aria-selected="true"]) {
-  background-color: light-dark(#ffffff, #0d1524);
-  border-color: light-dark(#bfcde0, #283a59);
+  background-color: light-dark(#ffffff, #12141a);
+  border-color: light-dark(#b7bfcf, #303543);
 }
 
 /* Downward fade starts flush at the bottom of the borderless opaque header */
@@ -875,9 +875,9 @@ body.has-fade-top .page-sticky-header::after {
 }
 
 .provenance-pill.is-learning {
-  background-color: light-dark(rgb(217 119 6 / 0.11), rgb(251 191 36 / 0.14));
-  color: light-dark(#b45309, #fcd34d);
-  border-color: light-dark(rgb(217 119 6 / 0.28), rgb(251 191 36 / 0.3));
+  background-color: light-dark(rgb(180 83 9 / 0.10), rgb(251 191 36 / 0.14));
+  color: light-dark(#9a4408, #fcd34d);
+  border-color: light-dark(rgb(180 83 9 / 0.28), rgb(251 191 36 / 0.30));
 }
 
 @media (max-width: 559px) {
@@ -941,14 +941,26 @@ body.has-fade-top .page-sticky-header::after {
   transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
 }
 
-/* Option 3: Theme-aware 76px Vector Motif Banner (unified sibling to .exp-card-header) */
+/* Option 3: Theme-aware 76px Vector Motif Banner (harmonized per provenance group) */
+.project-card {
+  --motif-accent: var(--accent);
+}
+
+.project-card[data-provenance="build"] {
+  --motif-accent: light-dark(#0f766e, #5eead4);
+}
+
+.project-card[data-provenance="learning"] {
+  --motif-accent: light-dark(#9a4408, #fcd34d);
+}
+
 .card-motif-banner {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
   padding: 0.72rem 1.05rem 0.55rem;
   background:
-    radial-gradient(circle at 86% 18%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 62%),
+    radial-gradient(circle at 86% 18%, color-mix(in srgb, var(--motif-accent) 12%, transparent), transparent 62%),
     var(--bg-stage);
   border-block-end: 1px solid var(--border-hairline);
   color: inherit;
@@ -974,7 +986,7 @@ body.has-fade-top .page-sticky-header::after {
 .card-motif-art {
   height: 4.75rem; /* 76px vector motif strip on desktop & tablet */
   width: 100%;
-  color: var(--accent);
+  color: var(--motif-accent);
   display: flex;
   align-items: center;
   justify-content: center;
