@@ -94,6 +94,8 @@
       defaultBranch: "main"
     },
     projects: [],
+    visibleProjectIds: [],
+    activeModalProjectId: null,
     activeTrack: "all",
     lockedScrollY: 0
   };
@@ -180,22 +182,18 @@
   }
 
   function toggleTheme() {
+    const metaVal = dom.metaColorScheme ? dom.metaColorScheme.content.trim().toLowerCase() : "";
+    const stored = getStoredTheme();
     const systemDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-    const systemScheme = systemDark ? "dark" : "light";
-    const current = getStoredTheme() || systemScheme;
-    const target = current === "dark" ? "light" : "dark";
+    const isCurrentlyDark =
+      metaVal === "dark" ||
+      (metaVal !== "light" && (stored === "dark" || (stored === null && systemDark)));
+    const target = isCurrentlyDark ? "light" : "dark";
 
     try {
-      if (target === systemScheme) {
-        localStorage.removeItem("color-scheme");
-        applyTheme(null, { instant: true });
-      } else {
-        localStorage.setItem("color-scheme", target);
-        applyTheme(target, { instant: true });
-      }
-    } catch (_) {
-      applyTheme(target, { instant: true });
-    }
+      localStorage.setItem("color-scheme", target);
+    } catch (_) {}
+    applyTheme(target, { instant: true });
   }
 
   function isPreviewAllEnabled() {
@@ -945,6 +943,7 @@
 
     const catalogFrag = document.createDocumentFragment();
     let cardIndex = 0;
+    state.visibleProjectIds = [];
     for (const group of PROVENANCE_GROUPS) {
       const groupProjects = filtered.filter((p) => (p.provenance || "core") === group.key);
       if (groupProjects.length === 0) continue;
@@ -953,6 +952,7 @@
         ...groupProjects.filter((p) => Boolean(p.featured)),
         ...groupProjects.filter((p) => !p.featured)
       ];
+      orderedGroup.forEach((p) => state.visibleProjectIds.push(String(p.id)));
 
       const section = document.createElement("section");
       section.className = "project-group";
@@ -979,8 +979,7 @@
 
       const count = document.createElement("span");
       count.className = "project-group-count";
-      count.textContent = `${orderedGroup.length}`;
-      count.setAttribute("aria-label", `${orderedGroup.length} ${orderedGroup.length === 1 ? "project" : "projects"}`);
+      count.textContent = `${orderedGroup.length} ${orderedGroup.length === 1 ? "project" : "projects"}`;
 
       titleRow.append(h2, badge, count);
 
@@ -1061,6 +1060,7 @@
     const project = state.projects.find((p) => String(p.id) === String(projectId));
     if (!project || !dom.modal) return;
 
+    state.activeModalProjectId = String(project.id);
     dom.modal.dataset.provenance = project.provenance || "core";
     dom.modalWave.textContent = CATEGORY_LABELS[project.id] || "Project";
 
@@ -1257,6 +1257,7 @@
       if (document.body) ro.observe(document.body);
     }
     updatePageScrollFades();
+    bindKeyboardShortcuts();
 
     if (dom.pageType !== "samples") return;
 
@@ -1357,6 +1358,7 @@
 
       dom.modal.addEventListener("close", () => {
         dom.modal.returnValue = "";
+        state.activeModalProjectId = null;
         setBackToTopVisible(dom.modalBackToTop, false);
         unlockBackgroundScroll();
       });
@@ -1402,6 +1404,236 @@
         }, { passive: true });
       }
     }
+  }
+
+  let shortcutsDialog = null;
+
+  function ensureShortcutsDialog() {
+    if (shortcutsDialog) return shortcutsDialog;
+
+    const dialog = document.createElement("dialog");
+    dialog.id = "shortcuts-modal";
+    dialog.className = "shortcuts-modal";
+    dialog.setAttribute("aria-labelledby", "shortcuts-modal-title");
+
+    const groups = [
+      {
+        heading: "Navigation",
+        rows: [
+          ["About Me", ["A"]],
+          ["Projects", ["P"]],
+          ["Work Experience", ["E"]]
+        ]
+      },
+      {
+        heading: "Projects Page",
+        rows: [
+          ["Filter: All / APIs / DITA / Visual", ["1", "2", "3", "4"]],
+          ["Toggle filter menu (compact view)", ["F"]],
+          ["Previous / Next Case Study", ["←", "→"]]
+        ]
+      },
+      {
+        heading: "General",
+        rows: [
+          ["Toggle Light / Dark theme", ["T"]],
+          ["Show or hide shortcuts", ["?"]],
+          ["Close open dialog or menu", ["Esc"]]
+        ]
+      }
+    ];
+
+    const topbar = document.createElement("div");
+    topbar.className = "shortcuts-topbar";
+
+    const title = document.createElement("h2");
+    title.id = "shortcuts-modal-title";
+    title.className = "shortcuts-title";
+    title.textContent = "Keyboard Shortcuts";
+
+    const closeBtn = document.createElement("button");
+    closeBtn.type = "button";
+    closeBtn.className = "shortcuts-close-btn";
+    closeBtn.setAttribute("aria-label", "Close keyboard shortcuts");
+    closeBtn.title = "Close (Esc)";
+    closeBtn.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>';
+    closeBtn.addEventListener("click", () => dialog.close());
+
+    topbar.append(title, closeBtn);
+
+    const body = document.createElement("div");
+    body.className = "shortcuts-body";
+
+    for (const group of groups) {
+      const section = document.createElement("section");
+      section.className = "shortcuts-group";
+
+      const h3 = document.createElement("h3");
+      h3.textContent = group.heading;
+      section.appendChild(h3);
+
+      for (const [label, keys] of group.rows) {
+        const row = document.createElement("div");
+        row.className = "shortcuts-row";
+
+        const desc = document.createElement("span");
+        desc.textContent = label;
+
+        const keyWrap = document.createElement("span");
+        keyWrap.className = "shortcuts-keys";
+        for (const k of keys) {
+          const kbd = document.createElement("kbd");
+          kbd.className = "kbd-key";
+          kbd.textContent = k;
+          keyWrap.appendChild(kbd);
+        }
+
+        row.append(desc, keyWrap);
+        section.appendChild(row);
+      }
+      body.appendChild(section);
+    }
+
+    dialog.append(topbar, body);
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+
+    document.body.appendChild(dialog);
+    shortcutsDialog = dialog;
+    return dialog;
+  }
+
+  function toggleShortcutsDialog() {
+    const dialog = ensureShortcutsDialog();
+    if (dialog.open) {
+      dialog.close();
+    } else {
+      dialog.showModal();
+    }
+  }
+
+  function isEditableTarget(target) {
+    if (!(target instanceof Element)) return false;
+    const tag = target.tagName;
+    return (
+      tag === "INPUT" ||
+      tag === "TEXTAREA" ||
+      tag === "SELECT" ||
+      Boolean(target.closest('[contenteditable="true"], [contenteditable=""]'))
+    );
+  }
+
+  function navigateToPage(targetPage, href) {
+    if (dom.pageType === targetPage) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    window.location.href = href;
+  }
+
+  function stepCaseStudyModal(delta) {
+    if (!dom.modal || !dom.modal.open || state.visibleProjectIds.length < 2) return;
+    const idx = state.visibleProjectIds.indexOf(String(state.activeModalProjectId));
+    if (idx === -1) return;
+    const nextIdx = (idx + delta + state.visibleProjectIds.length) % state.visibleProjectIds.length;
+    openCaseStudyModal(state.visibleProjectIds[nextIdx]);
+  }
+
+  function bindKeyboardShortcuts() {
+    if (dom.themeToggle) {
+      dom.themeToggle.title = "Toggle light and dark theme (T)";
+    }
+    if (dom.modal) {
+      const closeBtn = dom.modal.querySelector(".modal-close-btn");
+      if (closeBtn) closeBtn.title = "Close case study (Esc)";
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (isEditableTarget(event.target)) return;
+
+      const key = event.key;
+      const lower = key.toLowerCase();
+
+      // 1. Toggle keyboard shortcuts dialog with ?
+      if (key === "?" || (key === "/" && event.shiftKey)) {
+        event.preventDefault();
+        toggleShortcutsDialog();
+        return;
+      }
+
+      // 2. While shortcuts dialog is open, only Escape closes it
+      if (shortcutsDialog && shortcutsDialog.open) {
+        if (key === "Escape") {
+          event.preventDefault();
+          shortcutsDialog.close();
+        }
+        return;
+      }
+
+      // 3. While Case Study modal is open: Esc closes, Left/Right cycles projects, T toggles theme
+      if (dom.modal && dom.modal.open) {
+        if (key === "Escape") {
+          event.preventDefault();
+          dom.modal.close();
+        } else if (key === "ArrowLeft") {
+          event.preventDefault();
+          stepCaseStudyModal(-1);
+        } else if (key === "ArrowRight") {
+          event.preventDefault();
+          stepCaseStudyModal(1);
+        } else if (lower === "t") {
+          event.preventDefault();
+          toggleTheme();
+        }
+        return;
+      }
+
+      // 4. Global shortcuts
+      if (lower === "t") {
+        event.preventDefault();
+        toggleTheme();
+        return;
+      }
+      if (lower === "a") {
+        event.preventDefault();
+        navigateToPage("about", "./index.html");
+        return;
+      }
+      if (lower === "p") {
+        event.preventDefault();
+        navigateToPage("samples", "./samples.html");
+        return;
+      }
+      if (lower === "e") {
+        event.preventDefault();
+        navigateToPage("experience", "./experience.html");
+        return;
+      }
+
+      // 5. Projects page shortcuts (1-4 track filters, F compact filter menu)
+      if (dom.pageType === "samples") {
+        const trackMap = { "1": "all", "2": "software", "3": "enterprise", "4": "freelance" };
+        if (Object.prototype.hasOwnProperty.call(trackMap, key)) {
+          event.preventDefault();
+          if (dom.filterPopoverMenu && !dom.filterPopoverMenu.hidden) {
+            setFilterPopoverOpen(false);
+          }
+          renderSamplesView(trackMap[key], { updateHash: true });
+          return;
+        }
+        if (lower === "f" && dom.filterPopoverWrap && dom.filterPopoverBtn) {
+          if (getComputedStyle(dom.filterPopoverWrap).display !== "none") {
+            event.preventDefault();
+            const isOpen = dom.filterPopoverBtn.getAttribute("aria-expanded") === "true";
+            setFilterPopoverOpen(!isOpen);
+          }
+        }
+      }
+    });
   }
 
   async function fetchJsonWithRetry(url, attempts = 2) {

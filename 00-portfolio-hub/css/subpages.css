@@ -1024,15 +1024,12 @@ body.is-rail-dragging .v-progress-tip {
 
 .project-group-count {
   margin-inline-start: auto;
-  font-size: 0.76rem;
-  font-weight: 650;
+  font-size: 0.8rem;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
   color: var(--text-muted);
-  padding: 0.18rem 0.54rem;
-  border-radius: var(--radius-pill);
-  background: linear-gradient(180deg, var(--chip-top) 0%, var(--chip-bot) 100%);
-  border: 1px solid var(--border-hairline);
-  box-shadow: var(--chip-rim);
+  white-space: nowrap;
 }
 
 .project-group-desc {
