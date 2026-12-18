@@ -22,9 +22,7 @@
   --bg-subtle: light-dark(#f2f4f7, #22252e);
   --bg-stage: light-dark(#f8f9fb, #14161b);
   --bg-header: light-dark(#ffffff, #1d2027);
-  --shadow-header:
-    inset 0 -1px 0 light-dark(rgb(17 19 24 / 0.08), transparent),
-    0 3px 12px -4px light-dark(rgb(17 19 24 / 0.06), rgb(0 0 0 / 0.54));
+  --shadow-header: inset 0 -1px 0 light-dark(rgb(17 19 24 / 0.08), rgb(255 255 255 / 0.06));
 
   --text-primary: light-dark(#111318, #f4f4f5);
   --text-secondary: light-dark(#454c59, #c2c4cc);
