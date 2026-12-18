@@ -267,6 +267,13 @@ body.is-filter-open .page-sticky-header::after {
   display: block;
 }
 
+/* Lock background scrolling whenever the filter submenu is open (on html only so sticky header stays pinned) */
+html.is-filter-open {
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
 /* Blurred backdrop strictly below the opaque sticky header when filter submenu is open */
 .filter-backdrop {
   position: fixed;
@@ -277,6 +284,8 @@ body.is-filter-open .page-sticky-header::after {
   background-color: light-dark(rgb(15 23 42 / 0.2), rgb(2 6 23 / 0.52));
   backdrop-filter: blur(7px);
   -webkit-backdrop-filter: blur(7px);
+  touch-action: none;
+  overscroll-behavior: none;
 }
 
 /* Filter submenu: always strictly below header (never overlapping), 100% solid opaque border */
@@ -285,17 +294,20 @@ body.is-filter-open .page-sticky-header::after {
   inset-block-start: calc(var(--header-bottom, 56px) + 10px);
   inset-inline-end: var(--filter-right, 1rem);
   min-inline-size: 14.5rem;
-  padding: 0.4rem;
-  border-radius: 0.95rem;
+  padding: 0.45rem;
+  border-radius: 1.25rem;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-solid);
   box-shadow:
+    var(--card-rim),
     0 14px 36px light-dark(rgb(15 23 42 / 0.16), rgb(0 0 0 / 0.72)),
     0 2px 7px light-dark(rgb(15 23 42 / 0.08), rgb(0 0 0 / 0.45));
   display: flex;
   flex-direction: column;
-  gap: 0.16rem;
+  gap: 0.26rem;
   z-index: 60;
+  touch-action: none;
+  overscroll-behavior: none;
 }
 
 /* Mobile (< 560px & narrow landscape): horizontally centered below the sticky header */
@@ -313,10 +325,10 @@ body.is-filter-open .page-sticky-header::after {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.52rem 0.68rem;
-  border: 0;
-  border-radius: 0.6rem;
+  gap: 0.55rem;
+  padding: 0.52rem 0.85rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
   background: transparent;
   color: var(--text-secondary);
   font-family: inherit;
@@ -324,7 +336,7 @@ body.is-filter-open .page-sticky-header::after {
   font-weight: 550;
   text-align: left;
   cursor: pointer;
-  transition: background-color 120ms ease, color 120ms ease;
+  transition: background-color 120ms ease, color 120ms ease, border-color 120ms ease;
 }
 
 .filter-menu-item:active {
@@ -333,21 +345,26 @@ body.is-filter-open .page-sticky-header::after {
 
 .filter-menu-item[aria-checked="true"] {
   background: linear-gradient(180deg, var(--btn-pri-top) 0%, var(--btn-pri-bot) 100%);
+  border-color: var(--btn-pri-bd);
   color: var(--btn-pri-fg);
   box-shadow: inset 0 1px 0 var(--btn-pri-rim), 0 1px 3px var(--btn-pri-drop);
   font-weight: 650;
 }
 
 .filter-menu-check {
-  width: 0.9rem;
-  text-align: center;
-  color: currentColor;
-  font-weight: 700;
+  flex: none;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background-color: currentColor;
   opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 140ms ease, transform 160ms ease;
 }
 
 .filter-menu-item[aria-checked="true"] .filter-menu-check {
   opacity: 1;
+  transform: scale(1);
 }
 
 .filter-menu-text {

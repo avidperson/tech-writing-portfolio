@@ -436,6 +436,18 @@
     rootStyle.setProperty("--filter-right", `${Math.max(16, Math.round(window.innerWidth - btnRect.right))}px`);
   }
 
+  function preventFilterBackgroundScroll(event) {
+    if (!dom.filterPopoverMenu || dom.filterPopoverMenu.hidden) return;
+    event.preventDefault();
+  }
+
+  function preventFilterScrollKeys(event) {
+    if (!dom.filterPopoverMenu || dom.filterPopoverMenu.hidden) return;
+    if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) {
+      event.preventDefault();
+    }
+  }
+
   function setFilterPopoverOpen(open) {
     if (!dom.filterPopoverBtn || !dom.filterPopoverMenu) return;
     if (open) {
@@ -446,8 +458,18 @@
     if (dom.filterBackdrop) {
       dom.filterBackdrop.hidden = !open;
     }
+    document.documentElement.classList.toggle("is-filter-open", open);
     if (document.body) {
       document.body.classList.toggle("is-filter-open", open);
+    }
+    if (open) {
+      window.addEventListener("wheel", preventFilterBackgroundScroll, { passive: false });
+      window.addEventListener("touchmove", preventFilterBackgroundScroll, { passive: false });
+      window.addEventListener("keydown", preventFilterScrollKeys, { passive: false });
+    } else {
+      window.removeEventListener("wheel", preventFilterBackgroundScroll);
+      window.removeEventListener("touchmove", preventFilterBackgroundScroll);
+      window.removeEventListener("keydown", preventFilterScrollKeys);
     }
   }
 
