@@ -132,6 +132,7 @@
     modalTitle: document.getElementById("modal-project-title"),
     modalMetric: document.getElementById("modal-project-metric"),
     modalThumbFrame: document.getElementById("modal-thumb-frame"),
+    modalDocFilename: document.getElementById("modal-doc-filename"),
     modalThumb: document.getElementById("modal-project-thumb"),
     modalTools: document.getElementById("modal-project-tools"),
     modalActions: document.getElementById("modal-action-links"),
@@ -569,17 +570,6 @@
     if (!railEl || !winEl || winEl.dataset.dragBound === "true") return;
     winEl.dataset.dragBound = "true";
 
-    if (railEl.dataset.hoverBound !== "true") {
-      railEl.dataset.hoverBound = "true";
-      railEl.addEventListener("pointerenter", (event) => {
-        if (event.pointerType === "touch") return;
-        railEl.classList.add("is-hovered");
-      });
-      railEl.addEventListener("pointerleave", () => {
-        railEl.classList.remove("is-hovered");
-      });
-    }
-
     winEl.addEventListener("pointerdown", (event) => {
       if (event.pointerType === "touch" || event.button !== 0) return;
       if (!isDesktopPointer() || !winEl.classList.contains("is-draggable")) return;
@@ -878,13 +868,19 @@
     if (!dom.modalScroll) return;
     const el = dom.modalScroll;
     const wrap = el.parentElement;
-    const maxScroll = Math.max(0, el.scrollHeight - el.clientHeight);
     const cs = getComputedStyle(el);
     const padTop = parseFloat(cs.paddingTop) || 0;
     const padBottom = parseFloat(cs.paddingBottom) || 0;
 
+    if (wrap) {
+      const naturalOverflow = Math.max(0, el.scrollHeight - padBottom - el.clientHeight);
+      wrap.classList.toggle("is-modal-scrollable", naturalOverflow > 50);
+    }
+
+    const updatedPadBottom = parseFloat(getComputedStyle(el).paddingBottom) || 0;
+    const maxScroll = Math.max(0, el.scrollHeight - el.clientHeight);
     const topThreshold = Math.max(4, padTop - 8);
-    const bottomThreshold = Math.max(4, padBottom - 16);
+    const bottomThreshold = Math.max(4, updatedPadBottom - 16);
     const hasTopFade = el.scrollTop > topThreshold;
     const hasBottomFade = maxScroll - el.scrollTop > bottomThreshold;
 
@@ -1046,6 +1042,21 @@
     syncViewportState();
   }
 
+  function formatModalDocFilename(project) {
+    const raw = (project.liveUrl || "").trim();
+    if (!raw) return project.folder || "preview.html";
+    const parts = raw.split("/").filter(Boolean);
+    const file = parts[parts.length - 1] || "index.html";
+    if (file.toLowerCase() !== "index.html") {
+      return file;
+    }
+    const parent = parts[parts.length - 2] || "";
+    const slug = (project.folder || parent).replace(/^\d+-/, "");
+    return parent && parent !== project.folder && parent !== "deliverables"
+      ? `${slug}/${parent}/${file}`
+      : `${slug}/${file}`;
+  }
+
   function openCaseStudyModal(projectId) {
     const project = state.projects.find((p) => String(p.id) === String(projectId));
     if (!project || !dom.modal) return;
@@ -1077,13 +1088,29 @@
     }
 
     dom.modalTitle.textContent = project.title;
-    if (dom.modalMetric) dom.modalMetric.textContent = project.metric || "";
+    if (dom.modalMetric) {
+      dom.modalMetric.replaceChildren();
+      const parts = String(project.metric || "")
+        .split("·")
+        .map((part) => part.trim())
+        .filter(Boolean);
+      for (const part of parts) {
+        const li = document.createElement("li");
+        li.className = "modal-stat-pill";
+        li.textContent = part;
+        dom.modalMetric.appendChild(li);
+      }
+      dom.modalMetric.hidden = parts.length === 0;
+    }
 
     if (dom.modalThumbFrame && dom.modalThumb) {
       if (project.thumbnail) {
         dom.modalThumb.removeAttribute("src");
         dom.modalThumb.src = project.thumbnail;
         dom.modalThumb.alt = project.thumbnailAlt || `Visual preview of ${project.title}`;
+        if (dom.modalDocFilename) {
+          dom.modalDocFilename.textContent = formatModalDocFilename(project);
+        }
         dom.modalThumbFrame.hidden = false;
       } else {
         dom.modalThumbFrame.hidden = true;

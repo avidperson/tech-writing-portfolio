@@ -240,13 +240,22 @@
         <div class="modal-hero">
           <div class="modal-hero-copy">
             <h2 id="modal-project-title" class="modal-title"></h2>
-            <p id="modal-project-metric" class="modal-metric"></p>
+            <ul id="modal-project-metric" class="modal-stat-row" role="list" aria-label="Key project outcomes"></ul>
             <ul id="modal-project-tools" class="tool-list" role="list" aria-label="Tools and technologies used"></ul>
           </div>
           <div id="modal-thumb-frame" class="modal-thumb-frame">
+            <div class="modal-doc-chrome" aria-hidden="true">
+              <span class="modal-doc-dots"><span></span><span></span><span></span></span>
+              <span id="modal-doc-filename" class="modal-doc-filename"></span>
+            </div>
             <img id="modal-project-thumb" class="modal-thumb" src="" alt="" width="640" height="400">
           </div>
         </div>
+
+        <section id="cs-deliverables-section" class="case-study-deliverables">
+          <h2>Companion Files</h2>
+          <div id="cs-artifact-links" class="artifact-links"></div>
+        </section>
 
         <div class="modal-grid">
           <section class="case-study-card">
@@ -269,11 +278,6 @@
             <p id="cs-editorial-decisions"></p>
           </section>
         </div>
-
-        <section id="cs-deliverables-section" class="case-study-deliverables">
-          <h2>Companion Files &amp; Formats</h2>
-          <div id="cs-artifact-links" class="artifact-links"></div>
-        </section>
       </div>
         <button type="button" id="modal-back-to-top" class="back-to-top-btn modal-back-to-top" aria-label="Back to top" aria-hidden="true" tabindex="-1"><span>↑</span></button>
       </div>
