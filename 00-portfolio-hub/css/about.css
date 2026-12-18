@@ -955,8 +955,7 @@
     padding-block: clamp(0.26rem, 0.7dvh, 0.68rem);
   }
 
-  .split-cta .btn-exp-page,
-  .cred-tenure {
+  .split-cta .btn-exp-page {
     display: none;
   }
 

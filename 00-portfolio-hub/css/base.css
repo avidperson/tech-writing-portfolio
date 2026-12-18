@@ -151,89 +151,68 @@ html.is-theme-switching *::after {
 }
 
 html.is-theme-switching .theme-icon,
-html.is-theme-switching .theme-core,
-html.is-theme-switching .theme-cutout,
-html.is-theme-switching .theme-rays {
+html.is-theme-switching .theme-moon,
+html.is-theme-switching .theme-sun {
   transition:
     transform 420ms cubic-bezier(0.34, 1.45, 0.64, 1),
-    opacity 240ms ease !important;
+    opacity 220ms ease !important;
 }
 
-/* Morphing Celestial Sun <-> Crescent Moon Toggle Icon
+/* Zero-mask Celestial Sun <-> Crescent Moon Toggle Icon
    Default (Light theme): Crescent Moon (click to switch to Dark)
    Dark theme: Radiant Sun (click to switch to Light) */
 .theme-icon {
   display: block;
   overflow: visible;
-  transform: rotate(-18deg);
-  transition: transform 420ms cubic-bezier(0.34, 1.45, 0.64, 1);
 }
 
-.theme-core {
-  transform-box: fill-box;
-  transform-origin: center;
-  transform: scale(1.38);
-  transition: transform 420ms cubic-bezier(0.34, 1.45, 0.64, 1);
-}
-
-.theme-cutout {
-  transform: translate(-8.2px, 4.4px);
-  transition: transform 420ms cubic-bezier(0.34, 1.45, 0.64, 1);
-}
-
-.theme-rays {
-  transform-box: fill-box;
-  transform-origin: center;
-  opacity: 0;
-  transform: rotate(-60deg) scale(0.35);
+.theme-moon,
+.theme-sun {
+  transform-box: view-box;
+  transform-origin: 12px 12px;
   transition:
     transform 420ms cubic-bezier(0.34, 1.45, 0.64, 1),
     opacity 220ms ease;
 }
 
-/* Dark theme active -> morph cleanly into radiant Sun */
+.theme-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.theme-sun {
+  opacity: 0;
+  transform: rotate(-60deg) scale(0.4);
+}
+
+/* Dark theme active -> smoothly morph into radiant Sun */
 @media (prefers-color-scheme: dark) {
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-icon {
-    transform: rotate(0deg);
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-moon {
+    opacity: 0;
+    transform: rotate(60deg) scale(0.4);
   }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-core {
-    transform: scale(1);
-  }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-cutout {
-    transform: translate(0, 0);
-  }
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-rays {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-sun {
     opacity: 1;
     transform: rotate(0deg) scale(1);
   }
 }
 
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-icon {
-  transform: rotate(0deg);
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-moon {
+  opacity: 0;
+  transform: rotate(60deg) scale(0.4);
 }
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-core {
-  transform: scale(1);
-}
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-cutout {
-  transform: translate(0, 0);
-}
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-rays {
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-sun {
   opacity: 1;
   transform: rotate(0deg) scale(1);
 }
 
-:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-icon {
-  transform: rotate(-18deg);
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
 }
-:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-core {
-  transform: scale(1.38);
-}
-:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-cutout {
-  transform: translate(-8.2px, 4.4px);
-}
-:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-rays {
+:root:has(> head > meta[name="color-scheme"][content="light"]) .theme-sun {
   opacity: 0;
-  transform: rotate(-60deg) scale(0.35);
+  transform: rotate(-60deg) scale(0.4);
 }
 
 /* Base Reset */

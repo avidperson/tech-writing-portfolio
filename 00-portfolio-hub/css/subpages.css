@@ -286,6 +286,14 @@ html.is-filter-open {
   -webkit-backdrop-filter: blur(7px);
   touch-action: none;
   overscroll-behavior: none;
+  opacity: 1;
+  transition: opacity 170ms ease;
+}
+
+.filter-backdrop:not([hidden]) {
+  @starting-style {
+    opacity: 0;
+  }
 }
 
 /* Filter submenu: always strictly below header (never overlapping), 100% solid opaque border */
@@ -308,6 +316,17 @@ html.is-filter-open {
   z-index: 60;
   touch-action: none;
   overscroll-behavior: none;
+  opacity: 1;
+  scale: 1;
+  transform-origin: top center;
+  transition: opacity 160ms ease, scale 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.filter-popover-menu:not([hidden]) {
+  @starting-style {
+    opacity: 0;
+    scale: 0.97;
+  }
 }
 
 /* Mobile (< 560px & narrow landscape): horizontally centered below the sticky header */
@@ -1094,6 +1113,10 @@ body.is-rail-dragging .v-progress-tip {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.2rem;
   }
+
+  .project-grid:has(> :nth-child(2):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .project-grid > li {
@@ -1240,10 +1263,6 @@ body.is-rail-dragging .v-progress-tip {
   font-size: clamp(0.855rem, 1vw, 0.9rem);
   line-height: 1.52;
   color: var(--text-secondary);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 .card-formats {
@@ -1438,6 +1457,16 @@ body.is-modal-open {
   overflow: hidden;
   overscroll-behavior: contain;
   box-shadow: var(--card-rim), 0 28px 72px rgb(0 0 0 / 0.34);
+  opacity: 1;
+  scale: 1;
+  transition: opacity 180ms ease, scale 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.case-study-modal[open] {
+  @starting-style {
+    opacity: 0;
+    scale: 0.985;
+  }
 }
 
 .case-study-modal[data-provenance="build"] {
@@ -1459,6 +1488,14 @@ body.is-modal-open {
 .case-study-modal::backdrop {
   background-color: var(--backdrop);
   backdrop-filter: blur(6px);
+  opacity: 1;
+  transition: opacity 180ms ease;
+}
+
+.case-study-modal[open]::backdrop {
+  @starting-style {
+    opacity: 0;
+  }
 }
 
 .modal-surface {
@@ -1667,6 +1704,20 @@ body.is-modal-open {
   object-position: top center;
   border-radius: 0.45rem;
   border: 1px solid var(--border-hairline);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .modal-thumb {
+    filter: brightness(0.92) contrast(1.03);
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .modal-thumb {
+  filter: brightness(0.92) contrast(1.03);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) .modal-thumb {
+  filter: none;
 }
 
 .modal-grid {
