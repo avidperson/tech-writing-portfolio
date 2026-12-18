@@ -569,6 +569,17 @@
     if (!railEl || !winEl || winEl.dataset.dragBound === "true") return;
     winEl.dataset.dragBound = "true";
 
+    if (railEl.dataset.hoverBound !== "true") {
+      railEl.dataset.hoverBound = "true";
+      railEl.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "touch") return;
+        railEl.classList.add("is-hovered");
+      });
+      railEl.addEventListener("pointerleave", () => {
+        railEl.classList.remove("is-hovered");
+      });
+    }
+
     winEl.addEventListener("pointerdown", (event) => {
       if (event.pointerType === "touch" || event.button !== 0) return;
       if (!isDesktopPointer() || !winEl.classList.contains("is-draggable")) return;
