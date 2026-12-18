@@ -1022,6 +1022,7 @@
     const project = state.projects.find((p) => String(p.id) === String(projectId));
     if (!project || !dom.modal) return;
 
+    dom.modal.dataset.provenance = project.provenance || "core";
     dom.modalWave.textContent = CATEGORY_LABELS[project.id] || "Project";
 
     if (dom.modalProvenance) {
@@ -1055,11 +1056,6 @@
         dom.modalThumb.removeAttribute("src");
         dom.modalThumb.src = project.thumbnail;
         dom.modalThumb.alt = project.thumbnailAlt || `Visual preview of ${project.title}`;
-        if (isDeliverableReady(project)) {
-          dom.modalThumbFrame.href = project.liveUrl;
-        } else {
-          dom.modalThumbFrame.removeAttribute("href");
-        }
         dom.modalThumbFrame.hidden = false;
       } else {
         dom.modalThumbFrame.hidden = true;

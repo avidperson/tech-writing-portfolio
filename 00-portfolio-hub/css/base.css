@@ -22,16 +22,17 @@
   --bg-subtle: light-dark(#eef1f6, #242834);
   --bg-stage: light-dark(#f6f8fb, #151820);
   --bg-header: light-dark(#ffffff, #20242e);
-  --shadow-header: inset 0 -1px 0 light-dark(rgb(17 19 24 / 0.15), rgb(255 255 255 / 0.08));
+  --shadow-header: inset 0 -1px 0 light-dark(rgb(17 19 24 / 0.16), rgb(255 255 255 / 0.08));
 
   --text-primary: light-dark(#111318, #f4f4f5);
   --text-secondary: light-dark(#454c59, #c2c4cc);
   --text-muted: light-dark(#5d6575, #8f93a0);
 
-  --border-hairline: light-dark(#cfd6e4, #282d39);
-  --border-medium: light-dark(#b4bece, #343a49);
-  --border-solid-hairline: light-dark(#cfd6e4, #282d39);
-  --border-solid: light-dark(#b4bece, #343a49);
+  --border-hairline: light-dark(#dde2ec, #282d39);
+  --border-medium: light-dark(#c7cedd, #343a49);
+  --border-solid-hairline: light-dark(#dde2ec, #282d39);
+  --border-solid: light-dark(#c7cedd, #343a49);
+  --divider-line: light-dark(#b6c0d3, #2c3140);
 
   --accent: light-dark(#2563eb, #7aa2f7);
   --accent-hover: light-dark(#1d4ed8, #9bb8fa);
@@ -44,7 +45,7 @@
   --btn-pri-top-h: light-dark(#dde3ee, #41485b);
   --btn-pri-bot-h: light-dark(#c8d1e0, #2c3242);
   --btn-pri-fg: light-dark(#111318, #f4f4f5);
-  --btn-pri-bd: light-dark(#9aa7bc, #464e63);
+  --btn-pri-bd: light-dark(#b2bccd, #464e63);
   --btn-pri-rim: light-dark(rgb(255 255 255 / 0.88), rgb(255 255 255 / 0.16));
   --btn-pri-rim-h: light-dark(rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.22));
   --btn-pri-drop: light-dark(rgb(17 19 24 / 0.10), rgb(0 0 0 / 0.45));
@@ -56,8 +57,8 @@
   --btn-sec-bot-h: light-dark(#edf0f5, #1f232d);
   --btn-sec-fg: light-dark(#222631, #dcdfe7);
   --btn-sec-fg-h: light-dark(#111318, #ffffff);
-  --btn-sec-bd: light-dark(#bcc4d4, #313645);
-  --btn-sec-bd-h: light-dark(#96a1b5, #4a5268);
+  --btn-sec-bd: light-dark(#d2d7e2, #313645);
+  --btn-sec-bd-h: light-dark(#adb6c6, #4a5268);
   --btn-sec-rim: light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.06));
   --btn-sec-drop: light-dark(rgb(17 19 24 / 0.04), rgb(0 0 0 / 0.32));
 
