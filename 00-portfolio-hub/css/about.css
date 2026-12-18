@@ -34,6 +34,7 @@
   border: 1px solid var(--border-solid);
   border-radius: 1.4rem;
   box-shadow:
+    var(--card-rim),
     0 8px 24px light-dark(rgb(15 23 42 / 0.07), rgb(0 0 0 / 0.54)),
     0 28px 64px -14px light-dark(rgb(15 23 42 / 0.16), rgb(0 0 0 / 0.82));
   overflow: hidden;
@@ -48,6 +49,7 @@
 .split-theme-toggle {
   position: static;
   flex: none;
+  pointer-events: auto;
   z-index: 2;
 }
 
@@ -155,17 +157,22 @@
   flex-direction: column;
   justify-content: center;
   gap: clamp(1rem, 2.4vh, 1.5rem);
-  padding: clamp(1.65rem, 3.8vh, 2.35rem) clamp(1.65rem, 3.2vw, 2.5rem) clamp(1.2rem, 2.5vh, 1.65rem);
+  padding: clamp(1.85rem, 4vh, 2.5rem) clamp(1.65rem, 3.2vw, 2.5rem) clamp(1.35rem, 2.8vh, 1.85rem);
   min-width: 0;
 }
 
 .split-tag-row {
+  position: absolute;
+  inset-block-start: 1.15rem;
+  inset-inline-end: 1.25rem;
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 0.75rem;
   min-block-size: 2.2rem;
-  padding-inline-end: 0;
+  padding: 0;
+  pointer-events: none;
+  z-index: 3;
 }
 
 .split-pill,
@@ -196,6 +203,7 @@
 
 .split-lead {
   margin: 0;
+  padding-inline-end: 2.85rem;
   font-size: clamp(1.08rem, 1.38vw, 1.22rem);
   line-height: 1.46;
   font-weight: 560;
@@ -627,6 +635,7 @@
   }
 
   .split-lead {
+    padding-inline-end: 0;
     font-size: clamp(1.04rem, 2.1vw, 1.14rem);
     line-height: 1.46;
   }
@@ -1249,6 +1258,7 @@
   }
 
   .split-lead {
+    padding-inline-end: 0;
     font-size: 0.88rem;
     line-height: 1.36;
   }

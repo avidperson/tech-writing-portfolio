@@ -67,10 +67,13 @@
   --btn-gho-bg-h: light-dark(#eef0f4, #222631);
   --btn-gho-bd-h: light-dark(#b7bfcf, #3d4354);
 
+  --card-rim: inset 0 1px 0 light-dark(rgb(255 255 255 / 0.88), rgb(255 255 255 / 0.045));
   --shadow-card:
+    var(--card-rim),
     0 1px 2px light-dark(rgb(17 19 24 / 0.05), rgb(0 0 0 / 0.36)),
     0 12px 28px -12px light-dark(rgb(17 19 24 / 0.12), rgb(0 0 0 / 0.62));
   --shadow-card-hover:
+    var(--card-rim),
     0 5px 15px light-dark(rgb(17 19 24 / 0.08), rgb(0 0 0 / 0.48)),
     0 20px 38px -14px light-dark(rgb(37 99 235 / 0.16), rgb(0 0 0 / 0.76));
   --shadow-frame: 0 5px 16px light-dark(rgb(17 19 24 / 0.11), rgb(0 0 0 / 0.55));
