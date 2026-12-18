@@ -559,11 +559,11 @@ body.is-scroll-ready .vertical-progress-rail {
 }
 
 .v-progress-seg[data-provenance="build"] {
-  --seg-color: light-dark(#0f766e, #5eead4);
+  --seg-color: var(--build-color);
 }
 
 .v-progress-seg[data-provenance="learning"] {
-  --seg-color: light-dark(#9a4408, #fcd34d);
+  --seg-color: var(--learn-color);
 }
 
 .v-progress-track {
@@ -571,7 +571,7 @@ body.is-scroll-ready .vertical-progress-rail {
   width: 0.3125rem;
   height: 100%;
   border-radius: var(--radius-pill);
-  background-color: light-dark(rgb(17 19 24 / 0.13), rgb(244 244 245 / 0.13));
+  background-color: light-dark(rgb(17 19 24 / 0.15), rgb(244 244 245 / 0.13));
   transition: width 150ms ease;
 }
 
@@ -1009,7 +1009,7 @@ body.is-rail-dragging .v-progress-tip {
   flex-direction: column;
   gap: 0.3rem;
   padding-bottom: 0.72rem;
-  border-bottom: 1px solid var(--divider-line);
+  border-bottom: 1px solid var(--divider-canvas);
 }
 
 .project-group-title-row {
@@ -1145,11 +1145,11 @@ body.is-rail-dragging .v-progress-tip {
 }
 
 .project-card[data-provenance="build"] {
-  --motif-accent: light-dark(#0f766e, #5eead4);
+  --motif-accent: var(--build-color);
 }
 
 .project-card[data-provenance="learning"] {
-  --motif-accent: light-dark(#9a4408, #fcd34d);
+  --motif-accent: var(--learn-color);
 }
 
 .card-motif-banner {

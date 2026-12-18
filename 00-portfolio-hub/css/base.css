@@ -22,30 +22,31 @@
   --bg-subtle: light-dark(#eef1f6, #242834);
   --bg-stage: light-dark(#f6f8fb, #151820);
   --bg-header: light-dark(#f2f5fa, #20242e);
-  --shadow-header: inset 0 -1px 0 light-dark(rgb(17 19 24 / 0.16), rgb(255 255 255 / 0.08));
+  --shadow-header: inset 0 -1px 0 light-dark(rgb(17 19 24 / 0.12), rgb(255 255 255 / 0.08));
 
-  --text-primary: light-dark(#111318, #f4f4f5);
-  --text-secondary: light-dark(#454c59, #c2c4cc);
-  --text-muted: light-dark(#5d6575, #8f93a0);
+  --text-primary: light-dark(#1d222d, #f4f4f5);
+  --text-secondary: light-dark(#3e4552, #c2c4cc);
+  --text-muted: light-dark(#505868, #8f93a0);
 
-  --border-hairline: light-dark(#dde2ec, #282d39);
-  --border-medium: light-dark(#c7cedd, #343a49);
-  --border-solid-hairline: light-dark(#dde2ec, #282d39);
-  --border-solid: light-dark(#c7cedd, #343a49);
-  --divider-line: light-dark(#b6c0d3, #2c3140);
+  --border-hairline: light-dark(#e1e6ef, #282d39);
+  --border-medium: light-dark(#b4bfd2, #343a49);
+  --border-solid-hairline: light-dark(#e1e6ef, #282d39);
+  --border-solid: light-dark(#b4bfd2, #343a49);
+  --divider-line: light-dark(#ccd5e3, #2c3140);
+  --divider-canvas: light-dark(#a7b4c9, #2c3140);
 
-  --accent: light-dark(#2563eb, #7aa2f7);
-  --accent-hover: light-dark(#1d4ed8, #9bb8fa);
+  --accent: light-dark(#1b48c8, #7aa2f7);
+  --accent-hover: light-dark(#173da9, #9bb8fa);
   --accent-contrast: light-dark(#ffffff, #0c111d);
-  --accent-soft: light-dark(rgb(37 99 235 / 0.08), rgb(122 162 247 / 0.14));
+  --accent-soft: light-dark(rgb(27 72 200 / 0.085), rgb(122 162 247 / 0.14));
 
   /* Tactile Linear Bevel Buttons (Light: Sculpted Platinum Mirror | Dark: Graphite Depth) */
   --btn-pri-top: light-dark(#e7ebf2, #353b4b);
   --btn-pri-bot: light-dark(#d5dce8, #242936);
   --btn-pri-top-h: light-dark(#dde3ee, #41485b);
   --btn-pri-bot-h: light-dark(#c8d1e0, #2c3242);
-  --btn-pri-fg: light-dark(#111318, #f4f4f5);
-  --btn-pri-bd: light-dark(#b2bccd, #464e63);
+  --btn-pri-fg: light-dark(#1d222d, #f4f4f5);
+  --btn-pri-bd: light-dark(#aeb9cb, #464e63);
   --btn-pri-rim: light-dark(rgb(255 255 255 / 0.88), rgb(255 255 255 / 0.16));
   --btn-pri-rim-h: light-dark(rgb(255 255 255 / 0.92), rgb(255 255 255 / 0.22));
   --btn-pri-drop: light-dark(rgb(17 19 24 / 0.10), rgb(0 0 0 / 0.45));
@@ -55,10 +56,10 @@
   --btn-sec-bot: light-dark(#f7f8fa, #191c24);
   --btn-sec-top-h: light-dark(#ffffff, #292e3b);
   --btn-sec-bot-h: light-dark(#edf0f5, #1f232d);
-  --btn-sec-fg: light-dark(#222631, #dcdfe7);
-  --btn-sec-fg-h: light-dark(#111318, #ffffff);
-  --btn-sec-bd: light-dark(#d2d7e2, #313645);
-  --btn-sec-bd-h: light-dark(#adb6c6, #4a5268);
+  --btn-sec-fg: light-dark(#2a303c, #dcdfe7);
+  --btn-sec-fg-h: light-dark(#1d222d, #ffffff);
+  --btn-sec-bd: light-dark(#d4dae5, #313645);
+  --btn-sec-bd-h: light-dark(#a9b4c6, #4a5268);
   --btn-sec-rim: light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.06));
   --btn-sec-drop: light-dark(rgb(17 19 24 / 0.04), rgb(0 0 0 / 0.32));
 
@@ -84,18 +85,18 @@
   --chip-rim: inset 0 1px 0 light-dark(#ffffff, rgb(255 255 255 / 0.06));
   --chip-drop: light-dark(rgb(17 19 24 / 0.03), rgb(0 0 0 / 0.24));
 
-  --core-whisper: light-dark(rgb(37 99 235 / 0.045), rgb(122 162 247 / 0.07));
-  --core-bd: light-dark(rgb(37 99 235 / 0.26), rgb(122 162 247 / 0.30));
+  --core-whisper: light-dark(rgb(27 72 200 / 0.045), rgb(122 162 247 / 0.07));
+  --core-bd: light-dark(rgb(27 72 200 / 0.28), rgb(122 162 247 / 0.30));
 
-  --build-color: light-dark(#0f766e, #5eead4);
-  --build-whisper: light-dark(rgb(15 118 110 / 0.045), rgb(45 212 191 / 0.07));
-  --build-soft: light-dark(rgb(15 118 110 / 0.10), rgb(45 212 191 / 0.14));
-  --build-bd: light-dark(rgb(15 118 110 / 0.26), rgb(45 212 191 / 0.30));
+  --build-color: light-dark(#0d635d, #5eead4);
+  --build-whisper: light-dark(rgb(13 99 93 / 0.045), rgb(45 212 191 / 0.07));
+  --build-soft: light-dark(rgb(13 99 93 / 0.10), rgb(45 212 191 / 0.14));
+  --build-bd: light-dark(rgb(13 99 93 / 0.28), rgb(45 212 191 / 0.30));
 
-  --learn-color: light-dark(#a84d08, #fcd34d);
-  --learn-whisper: light-dark(rgb(168 77 8 / 0.045), rgb(251 191 36 / 0.07));
-  --learn-soft: light-dark(rgb(168 77 8 / 0.10), rgb(251 191 36 / 0.14));
-  --learn-bd: light-dark(rgb(168 77 8 / 0.26), rgb(251 191 36 / 0.30));
+  --learn-color: light-dark(#8c3f06, #fcd34d);
+  --learn-whisper: light-dark(rgb(140 63 6 / 0.045), rgb(251 191 36 / 0.07));
+  --learn-soft: light-dark(rgb(140 63 6 / 0.10), rgb(251 191 36 / 0.14));
+  --learn-bd: light-dark(rgb(140 63 6 / 0.28), rgb(251 191 36 / 0.30));
 
   --live-whisper: light-dark(rgb(22 163 74 / 0.07), rgb(74 222 128 / 0.09));
 
