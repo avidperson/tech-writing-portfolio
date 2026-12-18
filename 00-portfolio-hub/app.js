@@ -327,15 +327,9 @@
     article.dataset.projectId = String(project.id);
     article.dataset.provenance = project.provenance || "core";
 
-    // Option 3: 76px Vector Motif Banner (theme-aware bespoke SVG across all screen sizes)
-    const banner = document.createElement(ready ? "a" : "div");
+    // Option 3: 76px Vector Motif Banner (non-clickable artwork strip across all screen sizes)
+    const banner = document.createElement("div");
     banner.className = "card-motif-banner";
-    if (ready) {
-      banner.href = project.liveUrl;
-      banner.target = "_blank";
-      banner.rel = "noopener noreferrer";
-      banner.setAttribute("aria-label", `Open project: ${project.title}`);
-    }
 
     const motifTop = document.createElement("div");
     motifTop.className = "card-motif-top";
@@ -419,14 +413,14 @@
 
     const caseStudyBtn = document.createElement("button");
     caseStudyBtn.type = "button";
-    caseStudyBtn.className = "btn-ghost";
+    caseStudyBtn.className = "btn-secondary";
     caseStudyBtn.dataset.openCaseStudy = String(project.id);
     caseStudyBtn.append(
       createButtonLabel("Case Study"),
       createVisuallyHidden(`: ${project.title}`)
     );
 
-    actions.append(sampleLink, caseStudyBtn);
+    actions.append(caseStudyBtn, sampleLink);
 
     article.append(banner, body, actions);
     li.appendChild(article);
@@ -1050,16 +1044,6 @@
     if (scrollEl) scrollEl.scrollTop = 0;
 
     dom.modalActions.replaceChildren();
-    if (isDeliverableReady(project)) {
-      const openBtn = document.createElement("a");
-      openBtn.className = "btn-primary";
-      openBtn.href = project.liveUrl;
-      openBtn.target = "_blank";
-      openBtn.rel = "noopener noreferrer";
-      openBtn.appendChild(createButtonLabel("View Project"));
-      dom.modalActions.appendChild(openBtn);
-    }
-
     const sourceUrl = resolveSourceUrl(project);
     if (/^https?:\/\//i.test(sourceUrl) || window.location.pathname.includes("/00-portfolio-hub/")) {
       const srcBtn = document.createElement("a");
@@ -1071,6 +1055,16 @@
       }
       srcBtn.appendChild(createButtonLabel("View Source ↗"));
       dom.modalActions.appendChild(srcBtn);
+    }
+
+    if (isDeliverableReady(project)) {
+      const openBtn = document.createElement("a");
+      openBtn.className = "btn-primary";
+      openBtn.href = project.liveUrl;
+      openBtn.target = "_blank";
+      openBtn.rel = "noopener noreferrer";
+      openBtn.appendChild(createButtonLabel("View Project"));
+      dom.modalActions.appendChild(openBtn);
     }
 
     lockBackgroundScroll();
