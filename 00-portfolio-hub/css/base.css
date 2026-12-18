@@ -23,7 +23,7 @@
   --bg-stage: light-dark(#f8f9fb, #14161b);
   --bg-header: light-dark(#ffffff, #1d2027);
   --shadow-header:
-    0 1px 0 light-dark(rgb(17 19 24 / 0.08), transparent),
+    inset 0 -1px 0 light-dark(rgb(17 19 24 / 0.08), transparent),
     0 3px 12px -4px light-dark(rgb(17 19 24 / 0.06), rgb(0 0 0 / 0.54));
 
   --text-primary: light-dark(#111318, #f4f4f5);
@@ -86,23 +86,30 @@
   --radius-lg: 1.05rem;
   --radius-pill: 999px;
 
-  /* Theme-resolved fade stops (same-hue 0-alpha end prevents dark gray sRGB banding in Light mode) */
+  /* Smooth 7-stop cubic ease-out fade stops (same-hue 0-alpha prevents gray sRGB banding) */
   --fade-stop-100: light-dark(rgb(244 245 247 / 1), rgb(16 17 20 / 1));
-  --fade-stop-92: light-dark(rgb(244 245 247 / 0.94), rgb(16 17 20 / 0.92));
-  --fade-stop-84: light-dark(rgb(244 245 247 / 0.86), rgb(16 17 20 / 0.86));
-  --fade-stop-66: light-dark(rgb(244 245 247 / 0.68), rgb(16 17 20 / 0.66));
-  --fade-stop-52: light-dark(rgb(244 245 247 / 0.52), rgb(16 17 20 / 0.54));
-  --fade-stop-32: light-dark(rgb(244 245 247 / 0.32), rgb(16 17 20 / 0.32));
-  --fade-stop-16: light-dark(rgb(244 245 247 / 0.16), rgb(16 17 20 / 0.18));
+  --fade-stop-82: light-dark(rgb(244 245 247 / 0.82), rgb(16 17 20 / 0.82));
+  --fade-stop-56: light-dark(rgb(244 245 247 / 0.56), rgb(16 17 20 / 0.56));
+  --fade-stop-30: light-dark(rgb(244 245 247 / 0.30), rgb(16 17 20 / 0.30));
+  --fade-stop-12: light-dark(rgb(244 245 247 / 0.12), rgb(16 17 20 / 0.12));
+  --fade-stop-3: light-dark(rgb(244 245 247 / 0.03), rgb(16 17 20 / 0.03));
   --fade-stop-0: light-dark(rgb(244 245 247 / 0), rgb(16 17 20 / 0));
 
+  --modal-fade-100: light-dark(rgb(255 255 255 / 1), rgb(24 26 31 / 1));
+  --modal-fade-82: light-dark(rgb(255 255 255 / 0.82), rgb(24 26 31 / 0.82));
+  --modal-fade-56: light-dark(rgb(255 255 255 / 0.56), rgb(24 26 31 / 0.56));
+  --modal-fade-30: light-dark(rgb(255 255 255 / 0.30), rgb(24 26 31 / 0.30));
+  --modal-fade-12: light-dark(rgb(255 255 255 / 0.12), rgb(24 26 31 / 0.12));
+  --modal-fade-3: light-dark(rgb(255 255 255 / 0.03), rgb(24 26 31 / 0.03));
+  --modal-fade-0: light-dark(rgb(255 255 255 / 0), rgb(24 26 31 / 0));
+
   /* Consistent proportional fade tokens across all pages & modals */
-  --fade-v: 3.25rem;
-  --fade-bottom: 5.5rem;
-  --fade-sticky: 2.25rem;
+  --fade-v: 2.75rem;
+  --fade-bottom: 4.25rem;
+  --fade-sticky: 2.5rem;
   --fade-h: 2.25rem;
-  --fade-modal: 2.5rem;
-  --fade-modal-bottom: 3.75rem;
+  --fade-modal: 2.25rem;
+  --fade-modal-bottom: 3.25rem;
 
   accent-color: var(--accent);
 }
@@ -272,9 +279,11 @@ body.is-scroll-ready .edge-fade {
   background: linear-gradient(
     to bottom,
     var(--fade-stop-100) 0%,
-    var(--fade-stop-84) 24%,
-    var(--fade-stop-52) 56%,
-    var(--fade-stop-16) 82%,
+    var(--fade-stop-82) 16%,
+    var(--fade-stop-56) 34%,
+    var(--fade-stop-30) 54%,
+    var(--fade-stop-12) 74%,
+    var(--fade-stop-3) 90%,
     var(--fade-stop-0) 100%
   );
 }
@@ -285,43 +294,45 @@ body.is-scroll-ready .edge-fade {
   background: linear-gradient(
     to top,
     var(--fade-stop-100) 0%,
-    var(--fade-stop-84) 26%,
-    var(--fade-stop-52) 56%,
-    var(--fade-stop-16) 82%,
+    var(--fade-stop-82) 16%,
+    var(--fade-stop-56) 34%,
+    var(--fade-stop-30) 54%,
+    var(--fade-stop-12) 74%,
+    var(--fade-stop-3) 90%,
     var(--fade-stop-0) 100%
   );
 }
 
 @media (max-width: 799px) {
   :root {
-    --fade-v: 2.75rem;
-    --fade-bottom: 4.75rem;
-    --fade-sticky: 2rem;
+    --fade-v: 2.5rem;
+    --fade-bottom: 3.75rem;
+    --fade-sticky: 2.1rem;
     --fade-h: 2.25rem;
-    --fade-modal: 2.25rem;
-    --fade-modal-bottom: 3.25rem;
+    --fade-modal: 2rem;
+    --fade-modal-bottom: 2.85rem;
   }
 }
 
 @media (max-width: 559px) {
   :root {
-    --fade-v: 2.5rem;
-    --fade-bottom: 4.5rem;
-    --fade-sticky: 1.75rem;
+    --fade-v: 2.25rem;
+    --fade-bottom: 3.5rem;
+    --fade-sticky: 1.85rem;
     --fade-h: 1.85rem;
-    --fade-modal: 2rem;
-    --fade-modal-bottom: 3rem;
+    --fade-modal: 1.85rem;
+    --fade-modal-bottom: 2.65rem;
   }
 }
 
 @media (max-height: 639px) {
   :root {
     --fade-v: 1.75rem;
-    --fade-bottom: 3.25rem;
-    --fade-sticky: 1.25rem;
+    --fade-bottom: 2.85rem;
+    --fade-sticky: 1.45rem;
     --fade-h: 1.65rem;
     --fade-modal: 1.5rem;
-    --fade-modal-bottom: 2.25rem;
+    --fade-modal-bottom: 2.15rem;
   }
 }
 

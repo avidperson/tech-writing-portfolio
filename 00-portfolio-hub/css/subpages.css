@@ -59,10 +59,12 @@
   pointer-events: none;
   background: linear-gradient(
     to bottom,
-    var(--fade-stop-92) 0%,
-    var(--fade-stop-66) 28%,
-    var(--fade-stop-32) 62%,
-    var(--fade-stop-16) 84%,
+    var(--fade-stop-100) 0%,
+    var(--fade-stop-82) 16%,
+    var(--fade-stop-56) 34%,
+    var(--fade-stop-30) 54%,
+    var(--fade-stop-12) 74%,
+    var(--fade-stop-3) 90%,
     var(--fade-stop-0) 100%
   );
   opacity: 0;
@@ -1458,6 +1460,52 @@ body.is-modal-open {
   flex-direction: column;
 }
 
+.modal-body-wrap::before,
+.modal-body-wrap::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.modal-body-wrap::before {
+  inset-block-start: 0;
+  height: var(--fade-modal);
+  background: linear-gradient(
+    to bottom,
+    var(--modal-fade-100) 0%,
+    var(--modal-fade-82) 16%,
+    var(--modal-fade-56) 34%,
+    var(--modal-fade-30) 54%,
+    var(--modal-fade-12) 74%,
+    var(--modal-fade-3) 90%,
+    var(--modal-fade-0) 100%
+  );
+}
+
+.modal-body-wrap::after {
+  inset-block-end: 0;
+  height: var(--fade-modal-bottom);
+  background: linear-gradient(
+    to top,
+    var(--modal-fade-100) 0%,
+    var(--modal-fade-82) 16%,
+    var(--modal-fade-56) 34%,
+    var(--modal-fade-30) 54%,
+    var(--modal-fade-12) 74%,
+    var(--modal-fade-3) 90%,
+    var(--modal-fade-0) 100%
+  );
+}
+
+.modal-body-wrap.is-fade-top::before,
+.modal-body-wrap.is-fade-bottom::after {
+  opacity: 1;
+}
+
 .modal-scroll {
   flex: 1;
   overflow-y: auto;
@@ -1468,37 +1516,6 @@ body.is-modal-open {
   display: flex;
   flex-direction: column;
   gap: 1.25rem;
-}
-
-.modal-scroll.is-fade-top {
-  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) calc(var(--fade-modal) * 0.4), #000 var(--fade-modal), #000 100%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.45) calc(var(--fade-modal) * 0.4), #000 var(--fade-modal), #000 100%);
-}
-
-.modal-scroll.is-fade-bottom {
-  mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - var(--fade-modal-bottom)), rgba(0, 0, 0, 0.45) calc(100% - var(--fade-modal-bottom) * 0.4), transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 calc(100% - var(--fade-modal-bottom)), rgba(0, 0, 0, 0.45) calc(100% - var(--fade-modal-bottom) * 0.4), transparent 100%);
-}
-
-.modal-scroll.is-fade-top.is-fade-bottom {
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(0, 0, 0, 0.45) calc(var(--fade-modal) * 0.4),
-    #000 var(--fade-modal),
-    #000 calc(100% - var(--fade-modal-bottom)),
-    rgba(0, 0, 0, 0.45) calc(100% - var(--fade-modal-bottom) * 0.4),
-    transparent 100%
-  );
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgba(0, 0, 0, 0.45) calc(var(--fade-modal) * 0.4),
-    #000 var(--fade-modal),
-    #000 calc(100% - var(--fade-modal-bottom)),
-    rgba(0, 0, 0, 0.45) calc(100% - var(--fade-modal-bottom) * 0.4),
-    transparent 100%
-  );
 }
 
 .modal-hero {

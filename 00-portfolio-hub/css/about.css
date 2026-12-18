@@ -8,9 +8,11 @@
 .about-body {
   --fade-bg: light-dark(#f0f2f6, #0c0d10);
   --fade-stop-100: light-dark(rgb(240 242 246 / 1), rgb(12 13 16 / 1));
-  --fade-stop-84: light-dark(rgb(240 242 246 / 0.86), rgb(12 13 16 / 0.86));
-  --fade-stop-52: light-dark(rgb(240 242 246 / 0.52), rgb(12 13 16 / 0.54));
-  --fade-stop-16: light-dark(rgb(240 242 246 / 0.16), rgb(12 13 16 / 0.18));
+  --fade-stop-82: light-dark(rgb(240 242 246 / 0.82), rgb(12 13 16 / 0.82));
+  --fade-stop-56: light-dark(rgb(240 242 246 / 0.56), rgb(12 13 16 / 0.56));
+  --fade-stop-30: light-dark(rgb(240 242 246 / 0.30), rgb(12 13 16 / 0.30));
+  --fade-stop-12: light-dark(rgb(240 242 246 / 0.12), rgb(12 13 16 / 0.12));
+  --fade-stop-3: light-dark(rgb(240 242 246 / 0.03), rgb(12 13 16 / 0.03));
   --fade-stop-0: light-dark(rgb(240 242 246 / 0), rgb(12 13 16 / 0));
   min-height: 100dvh;
   background-color: var(--fade-bg);
@@ -702,9 +704,11 @@
   .about-body {
     --fade-bg: var(--bg-canvas);
     --fade-stop-100: light-dark(rgb(244 245 247 / 1), rgb(16 17 20 / 1));
-    --fade-stop-84: light-dark(rgb(244 245 247 / 0.86), rgb(16 17 20 / 0.86));
-    --fade-stop-52: light-dark(rgb(244 245 247 / 0.52), rgb(16 17 20 / 0.54));
-    --fade-stop-16: light-dark(rgb(244 245 247 / 0.16), rgb(16 17 20 / 0.18));
+    --fade-stop-82: light-dark(rgb(244 245 247 / 0.82), rgb(16 17 20 / 0.82));
+    --fade-stop-56: light-dark(rgb(244 245 247 / 0.56), rgb(16 17 20 / 0.56));
+    --fade-stop-30: light-dark(rgb(244 245 247 / 0.30), rgb(16 17 20 / 0.30));
+    --fade-stop-12: light-dark(rgb(244 245 247 / 0.12), rgb(16 17 20 / 0.12));
+    --fade-stop-3: light-dark(rgb(244 245 247 / 0.03), rgb(16 17 20 / 0.03));
     --fade-stop-0: light-dark(rgb(244 245 247 / 0), rgb(16 17 20 / 0));
     background-color: var(--bg-canvas);
     background-image: none;
@@ -1103,9 +1107,11 @@
   .about-body {
     --fade-bg: var(--bg-canvas);
     --fade-stop-100: light-dark(rgb(244 245 247 / 1), rgb(16 17 20 / 1));
-    --fade-stop-84: light-dark(rgb(244 245 247 / 0.86), rgb(16 17 20 / 0.86));
-    --fade-stop-52: light-dark(rgb(244 245 247 / 0.52), rgb(16 17 20 / 0.54));
-    --fade-stop-16: light-dark(rgb(244 245 247 / 0.16), rgb(16 17 20 / 0.18));
+    --fade-stop-82: light-dark(rgb(244 245 247 / 0.82), rgb(16 17 20 / 0.82));
+    --fade-stop-56: light-dark(rgb(244 245 247 / 0.56), rgb(16 17 20 / 0.56));
+    --fade-stop-30: light-dark(rgb(244 245 247 / 0.30), rgb(16 17 20 / 0.30));
+    --fade-stop-12: light-dark(rgb(244 245 247 / 0.12), rgb(16 17 20 / 0.12));
+    --fade-stop-3: light-dark(rgb(244 245 247 / 0.03), rgb(16 17 20 / 0.03));
     --fade-stop-0: light-dark(rgb(244 245 247 / 0), rgb(16 17 20 / 0));
     background-color: var(--bg-canvas);
     background-image: none;

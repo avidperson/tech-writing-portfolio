@@ -493,10 +493,29 @@
     }
 
     const docEl = document.documentElement;
+    const viewportH = getLiveViewportHeight();
     const scrollTop = window.scrollY || docEl.scrollTop || 0;
-    const maxScroll = Math.max(0, docEl.scrollHeight - window.innerHeight);
-    document.body.classList.toggle("has-fade-top", scrollTop > 8);
-    document.body.classList.toggle("has-fade-bottom", maxScroll - scrollTop > 8);
+    const maxScroll = Math.max(0, docEl.scrollHeight - docEl.clientHeight);
+
+    let hasTopFade = scrollTop > 8;
+    let hasBottomFade = maxScroll - scrollTop > 8;
+
+    if (dom.pageType === "samples" || dom.pageType === "experience") {
+      const contentEl = dom.pageType === "samples" ? dom.catalogGroups : dom.expCardList;
+      if (contentEl) {
+        const rect = contentEl.getBoundingClientRect();
+        const headerBottom = dom.stickyHeader ? dom.stickyHeader.getBoundingClientRect().bottom : 0;
+        hasTopFade = scrollTop > 4 && rect.top < headerBottom + 4;
+        hasBottomFade = maxScroll - scrollTop > 4 && rect.bottom > viewportH + 4;
+      }
+    } else if (dom.pageType === "about" && dom.splitFolio) {
+      const rect = dom.splitFolio.getBoundingClientRect();
+      hasTopFade = scrollTop > 4 && rect.top < 4;
+      hasBottomFade = maxScroll - scrollTop > 4 && rect.bottom > viewportH + 4;
+    }
+
+    document.body.classList.toggle("has-fade-top", hasTopFade);
+    document.body.classList.toggle("has-fade-bottom", hasBottomFade);
 
     const isScrollable = maxScroll > 60;
     const threshold = Math.max(36, Math.min(100, maxScroll * 0.22));
@@ -621,7 +640,14 @@
     if (contentEl) {
       const contentRect = contentEl.getBoundingClientRect();
       const gutterCenter = Math.max(8, contentRect.left / 2);
-      railEl.style.setProperty("--rail-center-x", `${gutterCenter.toFixed(2)}px`);
+      const isNonMobile =
+        window.innerWidth >= 560 &&
+        !(viewportH <= 435 && window.innerWidth / Math.max(1, viewportH) >= 1.6);
+      const maxContentGap = 36;
+      const railCenterX = isNonMobile
+        ? Math.max(gutterCenter, contentRect.left - maxContentGap)
+        : gutterCenter;
+      railEl.style.setProperty("--rail-center-x", `${railCenterX.toFixed(2)}px`);
     }
 
     railEl.style.setProperty("--rail-top", `${topPx}px`);
@@ -803,9 +829,21 @@
   function updateModalScrollFades() {
     if (!dom.modalScroll) return;
     const el = dom.modalScroll;
+    const wrap = el.parentElement;
     const maxScroll = Math.max(0, el.scrollHeight - el.clientHeight);
-    el.classList.toggle("is-fade-top", el.scrollTop > 6);
-    el.classList.toggle("is-fade-bottom", maxScroll - el.scrollTop > 6);
+    const cs = getComputedStyle(el);
+    const padTop = parseFloat(cs.paddingTop) || 0;
+    const padBottom = parseFloat(cs.paddingBottom) || 0;
+
+    const topThreshold = Math.max(4, padTop - 8);
+    const bottomThreshold = Math.max(4, padBottom - 16);
+    const hasTopFade = el.scrollTop > topThreshold;
+    const hasBottomFade = maxScroll - el.scrollTop > bottomThreshold;
+
+    if (wrap) {
+      wrap.classList.toggle("is-fade-top", hasTopFade);
+      wrap.classList.toggle("is-fade-bottom", hasBottomFade);
+    }
 
     const isScrollable = maxScroll > 50;
     const threshold = Math.max(32, Math.min(72, maxScroll * 0.20));
@@ -955,6 +993,7 @@
       document.body.style.top = "";
     }
     window.scrollTo({ top: restoreY, behavior: "instant" });
+    syncViewportState();
   }
 
   function openCaseStudyModal(projectId) {
@@ -1276,6 +1315,15 @@
 
       if (dom.modalScroll) {
         dom.modalScroll.addEventListener("scroll", updateModalScrollFades, { passive: true });
+        if (dom.modalThumb) {
+          dom.modalThumb.addEventListener("load", updateModalScrollFades, { passive: true });
+        }
+        if (typeof ResizeObserver === "function") {
+          const modalRo = new ResizeObserver(() => {
+            if (dom.modal.open) updateModalScrollFades();
+          });
+          modalRo.observe(dom.modalScroll);
+        }
         window.addEventListener("resize", () => {
           if (dom.modal.open) updateModalScrollFades();
         }, { passive: true });
