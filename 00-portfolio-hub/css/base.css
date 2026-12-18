@@ -17,21 +17,21 @@
 :root {
   color-scheme: light dark;
 
-  --bg-canvas: light-dark(#f4f5f7, #101114);
-  --bg-surface: light-dark(#ffffff, #181a1f);
-  --bg-subtle: light-dark(#f2f4f7, #22252e);
-  --bg-stage: light-dark(#f8f9fb, #14161b);
-  --bg-header: light-dark(#ffffff, #1d2027);
-  --shadow-header: inset 0 -1px 0 light-dark(rgb(17 19 24 / 0.08), rgb(255 255 255 / 0.06));
+  --bg-canvas: light-dark(#e6eaf1, #090a0d);
+  --bg-surface: light-dark(#ffffff, #1b1e26);
+  --bg-subtle: light-dark(#eef1f6, #242834);
+  --bg-stage: light-dark(#f6f8fb, #151820);
+  --bg-header: light-dark(#ffffff, #20242e);
+  --shadow-header: inset 0 -1px 0 light-dark(rgb(17 19 24 / 0.11), rgb(255 255 255 / 0.08));
 
   --text-primary: light-dark(#111318, #f4f4f5);
   --text-secondary: light-dark(#454c59, #c2c4cc);
   --text-muted: light-dark(#5d6575, #8f93a0);
 
-  --border-hairline: light-dark(#e6e8ef, #242730);
-  --border-medium: light-dark(#d8dce6, #2c303a);
-  --border-solid-hairline: light-dark(#e6e8ef, #242730);
-  --border-solid: light-dark(#d8dce6, #2c303a);
+  --border-hairline: light-dark(#dde2ec, #282d39);
+  --border-medium: light-dark(#c7cedd, #343a49);
+  --border-solid-hairline: light-dark(#dde2ec, #282d39);
+  --border-solid: light-dark(#c7cedd, #343a49);
 
   --accent: light-dark(#2563eb, #7aa2f7);
   --accent-hover: light-dark(#1d4ed8, #9bb8fa);
@@ -61,25 +61,25 @@
   --btn-sec-rim: light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.06));
   --btn-sec-drop: light-dark(rgb(17 19 24 / 0.04), rgb(0 0 0 / 0.32));
 
-  --card-rim: inset 0 1px 0 light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.045));
+  --card-rim: inset 0 1px 0 light-dark(#ffffff, rgb(255 255 255 / 0.065));
   --shadow-card:
     var(--card-rim),
-    0 1px 2px light-dark(rgb(17 19 24 / 0.03), rgb(0 0 0 / 0.36)),
-    0 8px 20px -12px light-dark(rgb(17 19 24 / 0.08), rgb(0 0 0 / 0.62));
+    0 1px 3px light-dark(rgb(17 19 24 / 0.055), rgb(0 0 0 / 0.52)),
+    0 12px 26px -11px light-dark(rgb(17 19 24 / 0.12), rgb(0 0 0 / 0.78));
   --shadow-card-hover:
     var(--card-rim),
-    0 5px 14px light-dark(rgb(17 19 24 / 0.06), rgb(0 0 0 / 0.48)),
-    0 18px 34px -14px light-dark(rgb(37 99 235 / 0.14), rgb(0 0 0 / 0.76));
-  --shadow-frame: 0 4px 14px light-dark(rgb(17 19 24 / 0.09), rgb(0 0 0 / 0.55));
-  --backdrop: light-dark(rgb(17 19 24 / 0.42), rgb(4 5 8 / 0.78));
+    0 6px 16px light-dark(rgb(17 19 24 / 0.08), rgb(0 0 0 / 0.58)),
+    0 20px 38px -12px light-dark(rgb(37 99 235 / 0.16), rgb(0 0 0 / 0.86));
+  --shadow-frame: 0 4px 14px light-dark(rgb(17 19 24 / 0.10), rgb(0 0 0 / 0.60));
+  --backdrop: light-dark(rgb(17 19 24 / 0.42), rgb(4 5 8 / 0.80));
 
   --status-live-bg: light-dark(#dcfce7, #052e16);
   --status-live-text: light-dark(#166534, #bbf7d0);
   --status-live-border: light-dark(#86efac, #15803d);
 
   /* Option B: Sculpted Soft Tonal Pills & Chips (999px Full Pill) */
-  --chip-top: light-dark(#ffffff, #1f222b);
-  --chip-bot: light-dark(#f4f6fa, #181a21);
+  --chip-top: light-dark(#ffffff, #232732);
+  --chip-bot: light-dark(#f4f6fa, #1b1e27);
   --chip-rim: inset 0 1px 0 light-dark(#ffffff, rgb(255 255 255 / 0.06));
   --chip-drop: light-dark(rgb(17 19 24 / 0.03), rgb(0 0 0 / 0.24));
 
@@ -105,22 +105,22 @@
   --radius-lg: 1.05rem;
   --radius-pill: 999px;
 
-  /* Smooth 7-stop cubic ease-out fade stops (same-hue 0-alpha prevents gray sRGB banding) */
-  --fade-stop-100: light-dark(rgb(244 245 247 / 1), rgb(16 17 20 / 1));
-  --fade-stop-82: light-dark(rgb(244 245 247 / 0.82), rgb(16 17 20 / 0.82));
-  --fade-stop-56: light-dark(rgb(244 245 247 / 0.56), rgb(16 17 20 / 0.56));
-  --fade-stop-30: light-dark(rgb(244 245 247 / 0.30), rgb(16 17 20 / 0.30));
-  --fade-stop-12: light-dark(rgb(244 245 247 / 0.12), rgb(16 17 20 / 0.12));
-  --fade-stop-3: light-dark(rgb(244 245 247 / 0.03), rgb(16 17 20 / 0.03));
-  --fade-stop-0: light-dark(rgb(244 245 247 / 0), rgb(16 17 20 / 0));
+  /* Smooth 7-stop cubic ease-out fade stops (exact match to --bg-canvas & --bg-surface) */
+  --fade-stop-100: light-dark(rgb(230 234 241 / 1), rgb(9 10 13 / 1));
+  --fade-stop-82: light-dark(rgb(230 234 241 / 0.82), rgb(9 10 13 / 0.82));
+  --fade-stop-56: light-dark(rgb(230 234 241 / 0.56), rgb(9 10 13 / 0.56));
+  --fade-stop-30: light-dark(rgb(230 234 241 / 0.30), rgb(9 10 13 / 0.30));
+  --fade-stop-12: light-dark(rgb(230 234 241 / 0.12), rgb(9 10 13 / 0.12));
+  --fade-stop-3: light-dark(rgb(230 234 241 / 0.03), rgb(9 10 13 / 0.03));
+  --fade-stop-0: light-dark(rgb(230 234 241 / 0), rgb(9 10 13 / 0));
 
-  --modal-fade-100: light-dark(rgb(255 255 255 / 1), rgb(24 26 31 / 1));
-  --modal-fade-82: light-dark(rgb(255 255 255 / 0.82), rgb(24 26 31 / 0.82));
-  --modal-fade-56: light-dark(rgb(255 255 255 / 0.56), rgb(24 26 31 / 0.56));
-  --modal-fade-30: light-dark(rgb(255 255 255 / 0.30), rgb(24 26 31 / 0.30));
-  --modal-fade-12: light-dark(rgb(255 255 255 / 0.12), rgb(24 26 31 / 0.12));
-  --modal-fade-3: light-dark(rgb(255 255 255 / 0.03), rgb(24 26 31 / 0.03));
-  --modal-fade-0: light-dark(rgb(255 255 255 / 0), rgb(24 26 31 / 0));
+  --modal-fade-100: light-dark(rgb(255 255 255 / 1), rgb(27 30 38 / 1));
+  --modal-fade-82: light-dark(rgb(255 255 255 / 0.82), rgb(27 30 38 / 0.82));
+  --modal-fade-56: light-dark(rgb(255 255 255 / 0.56), rgb(27 30 38 / 0.56));
+  --modal-fade-30: light-dark(rgb(255 255 255 / 0.30), rgb(27 30 38 / 0.30));
+  --modal-fade-12: light-dark(rgb(255 255 255 / 0.12), rgb(27 30 38 / 0.12));
+  --modal-fade-3: light-dark(rgb(255 255 255 / 0.03), rgb(27 30 38 / 0.03));
+  --modal-fade-0: light-dark(rgb(255 255 255 / 0), rgb(27 30 38 / 0));
 
   /* Consistent proportional fade tokens across all pages & modals */
   --fade-v: 2.75rem;
