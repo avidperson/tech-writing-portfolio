@@ -150,8 +150,9 @@ body.is-filter-open .page-sticky-header::after {
   align-items: center;
 }
 
-/* Writing Samples Desktop Header (>= 840px): inline pills + title on 1 row regardless of window height */
+/* Unified Desktop Header (>= 840px): left-aligned title next to About Me on both Projects & Work Experience */
 @media (min-width: 840px) {
+  .page-header-inner,
   .samples-header-bar {
     display: flex;
     align-items: center;
@@ -160,6 +161,7 @@ body.is-filter-open .page-sticky-header::after {
     min-block-size: 3.6rem;
   }
 
+  .page-header-title,
   .samples-header-title {
     margin-inline-end: auto;
     margin-inline-start: 0.2rem;
@@ -453,8 +455,9 @@ html.is-filter-open {
   }
 }
 
-/* Wide Landscape Mobile (>= 740px, <= 435px tall, >= 16:10 aspect): single 46px row with inline filter pills */
+/* Wide Landscape Mobile (>= 740px, <= 435px tall, >= 16:10 aspect): single 46px row with left-aligned title */
 @media (min-width: 740px) and (max-height: 435px) and (min-aspect-ratio: 16/10) {
+  .page-header-inner,
   .samples-header-bar {
     display: flex;
     align-items: center;
@@ -463,8 +466,10 @@ html.is-filter-open {
     min-block-size: 2.85rem;
   }
 
+  .page-header-title,
   .samples-header-title {
     margin-inline-end: auto;
+    margin-inline-start: 0.2rem;
     font-size: 0.94rem;
   }
 
