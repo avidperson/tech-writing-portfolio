@@ -25,23 +25,23 @@
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding: clamp(0.85rem, 3vh, 2.5rem) clamp(0.85rem, 3.5vw, 3rem);
+  padding: clamp(1rem, 3.2vh, 2.75rem) clamp(1rem, 3.5vw, 3rem);
 }
 
 .split-folio {
   position: relative;
-  width: min(100%, 66rem);
+  width: min(100%, 70rem);
   background-color: var(--bg-surface);
   background-clip: padding-box;
   border: 1px solid var(--border-solid);
-  border-radius: 1.4rem;
+  border-radius: 1.6rem;
   box-shadow:
     var(--card-rim),
     0 10px 26px light-dark(rgb(17 19 24 / 0.075), rgb(0 0 0 / 0.68)),
     0 28px 60px -14px light-dark(rgb(17 19 24 / 0.15), rgb(0 0 0 / 0.92));
   overflow: hidden;
   display: grid;
-  grid-template-columns: clamp(19.5rem, 32%, 21.5rem) minmax(0, 1fr);
+  grid-template-columns: clamp(21.5rem, 33.4%, 23.375rem) minmax(0, 1fr);
   grid-template-rows: 1fr auto;
   grid-template-areas:
     "aside body"
@@ -63,8 +63,8 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: clamp(1.15rem, 2.5vh, 1.45rem);
-  padding: clamp(1.75rem, 4vh, 2.5rem) clamp(0.9rem, 1.5vw, 1.4rem);
+  gap: clamp(1.5rem, 3.2vh, 2rem);
+  padding: clamp(2.5rem, 5.2vh, 3.5rem) clamp(0.9rem, 1.4vw, 1.35rem);
   background-color: var(--bg-stage);
   background-image: radial-gradient(
     90% 55% at 50% 18%,
@@ -82,16 +82,16 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  gap: 1.05rem;
+  gap: clamp(1.1rem, 2.2vh, 1.375rem);
   padding-inline: 0.25rem;
 }
 
 .split-portrait-frame {
   display: grid;
   place-items: center;
-  width: clamp(10rem, 14.5vw, 11.5rem);
+  width: clamp(12.25rem, 15vw, 14rem);
   aspect-ratio: 1 / 1;
-  padding: 5px;
+  padding: 6px;
   border-radius: 50%;
   background-color: var(--bg-surface);
   border: 1.5px solid light-dark(rgb(37 99 235 / 0.26), rgb(122 162 247 / 0.34));
@@ -110,12 +110,12 @@
 
 .split-identity {
   min-width: 0;
-  max-width: 19rem;
+  max-width: 21rem;
 }
 
 .split-name {
   margin: 0;
-  font-size: clamp(1.45rem, 1.9vw, 1.65rem);
+  font-size: clamp(1.6rem, 1.95vw, 1.84rem);
   font-weight: 750;
   letter-spacing: -0.03em;
   line-height: 1.15;
@@ -123,16 +123,16 @@
 }
 
 .split-role {
-  margin: 0.34rem 0 0;
-  font-size: clamp(0.9rem, 1.02vw, 0.96rem);
+  margin: 0.38rem 0 0;
+  font-size: clamp(0.96rem, 1.08vw, 1.03rem);
   font-weight: 600;
   line-height: 1.38;
   color: var(--accent);
 }
 
 .split-credentials {
-  margin: 0.3rem 0 0;
-  font-size: clamp(0.8rem, 0.9vw, 0.825rem);
+  margin: 0.36rem 0 0;
+  font-size: clamp(0.84rem, 0.94vw, 0.89rem);
   font-weight: 500;
   line-height: 1.45;
   color: var(--text-muted);
@@ -158,15 +158,15 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(1rem, 2.4vh, 1.5rem);
-  padding: clamp(1.85rem, 4vh, 2.5rem) clamp(1.65rem, 3.2vw, 2.5rem) clamp(1.35rem, 2.8vh, 1.85rem);
+  gap: clamp(1.45rem, 3.2vh, 2.1rem);
+  padding: clamp(2.5rem, 5vh, 3.35rem) clamp(2.15rem, 3.4vw, 3.125rem) clamp(1.85rem, 3.6vh, 2.5rem);
   min-width: 0;
 }
 
 .split-tag-row {
   position: absolute;
-  inset-block-start: 1.15rem;
-  inset-inline-end: 1.25rem;
+  inset-block-start: 1.25rem;
+  inset-inline-end: 1.35rem;
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -200,14 +200,14 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 0.56rem;
+  gap: 0.8rem;
 }
 
 .split-lead {
   margin: 0;
   padding-inline-end: 2.85rem;
-  font-size: clamp(1.08rem, 1.38vw, 1.22rem);
-  line-height: 1.46;
+  font-size: clamp(1.24rem, 1.5vw, 1.4rem);
+  line-height: 1.45;
   font-weight: 560;
   letter-spacing: -0.015em;
   color: var(--text-primary);
@@ -216,8 +216,8 @@
 
 .split-sublead {
   margin: 0;
-  font-size: clamp(0.875rem, 0.98vw, 0.92rem);
-  line-height: 1.56;
+  font-size: clamp(0.94rem, 1.04vw, 1rem);
+  line-height: 1.62;
   color: var(--text-secondary);
   text-wrap: pretty;
 }
@@ -281,7 +281,7 @@
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem 0;
-  padding-block-start: clamp(0.95rem, 2.2vh, 1.3rem);
+  padding-block-start: clamp(1.35rem, 2.8vh, 1.875rem);
   border-block-start: 1px solid var(--divider-line);
 }
 
@@ -289,18 +289,18 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding-inline-end: 1.25rem;
+  padding-inline-end: 1.45rem;
 }
 
 .split-column + .split-column {
-  padding-inline-start: 1.25rem;
+  padding-inline-start: 1.45rem;
   padding-inline-end: 0;
   border-inline-start: 1px solid var(--divider-line);
 }
 
 .split-column h2 {
-  margin: 0 0 0.72rem;
-  font-size: 0.6875rem;
+  margin: 0 0 0.88rem;
+  font-size: 0.725rem;
   font-weight: 700;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -313,14 +313,14 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.46rem;
+  gap: 0.64rem;
 }
 
 .split-column ul:not(.split-chip-list) li {
   position: relative;
-  padding-inline-start: 0.9rem;
-  font-size: clamp(0.84rem, 0.96vw, 0.88rem);
-  line-height: 1.45;
+  padding-inline-start: 0.95rem;
+  font-size: clamp(0.89rem, 0.98vw, 0.94rem);
+  line-height: 1.48;
   color: var(--text-secondary);
 }
 
@@ -338,17 +338,17 @@
   padding: 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.38rem;
+  gap: 0.48rem;
 }
 
 .split-chip {
   display: inline-block;
   text-align: center;
   line-height: 1;
-  font-size: 0.6875rem;
+  font-size: 0.78rem;
   font-weight: 500;
-  letter-spacing: 0.015em;
-  padding: 0.42rem 0.7rem;
+  letter-spacing: 0.012em;
+  padding: 0.46rem 0.76rem;
   border-radius: var(--radius-pill);
   background: linear-gradient(180deg, var(--chip-top) 0%, var(--chip-bot) 100%);
   border: 1px solid var(--border-hairline);
@@ -361,17 +361,17 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.42rem;
+  gap: 0.4rem;
   padding: 0;
 }
 
 .split-social .btn-secondary,
 .split-social .btn-ghost {
   width: auto;
-  gap: 0.36rem;
-  min-block-size: 2.05rem;
-  padding: 0.34rem 0.68rem;
-  font-size: 0.76rem;
+  gap: 0.34rem;
+  min-block-size: 2.15rem;
+  padding: 0.38rem 0.72rem;
+  font-size: 0.79rem;
 }
 
 .utility-icon {
@@ -385,8 +385,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.7rem;
-  padding: 1.15rem clamp(1.65rem, 3.2vw, 2.5rem);
+  gap: 0.8rem;
+  padding: clamp(1.25rem, 2.4vh, 1.55rem) clamp(2.15rem, 3.4vw, 3.125rem) clamp(1.45rem, 2.8vh, 1.85rem);
   background-color: transparent;
   border-block-start: 1px solid var(--divider-line);
 }
@@ -394,145 +394,323 @@
 .split-cta .btn-primary,
 .split-cta .btn-exp-page {
   width: auto;
-  min-block-size: 2.5rem;
-  padding: 0.44rem 1.25rem;
-  font-size: 0.85rem;
+  min-block-size: 2.75rem;
+  padding: 0.52rem 1.55rem;
+  font-size: 0.93rem;
 }
 
-/* Narrow Desktop / Compact Laptop (800px - 1080px): keep 2-col desktop split and 1-row social pills */
-@media (min-width: 800px) and (max-width: 1080px) {
+/* Mid-Width Desktop / Landscape Tablet (960px - 1159px): balanced Refined 2-col desktop split */
+@media (min-width: 960px) and (max-width: 1159px) {
   .split-folio {
-    grid-template-columns: clamp(18rem, 30%, 19.25rem) minmax(0, 1fr);
+    width: min(100%, 66rem);
+    border-radius: 1.45rem;
+    grid-template-columns: clamp(19.25rem, 31.5%, 21rem) minmax(0, 1fr);
   }
   .split-aside {
-    padding-inline: 0.65rem;
+    gap: clamp(1.25rem, 2.6vh, 1.65rem);
+    padding: clamp(2rem, 4.2vh, 2.75rem) 0.7rem;
   }
   .split-portrait-frame {
-    width: 9.25rem;
+    width: clamp(10.5rem, 13.5vw, 11.75rem);
+    padding: 5px;
   }
-  .split-body {
-    padding-inline: clamp(1.35rem, 2.4vw, 1.85rem);
+  .split-name {
+    font-size: 1.54rem;
   }
-  .split-columns {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  .split-role {
+    font-size: 0.94rem;
   }
-  .split-column {
-    padding-inline-end: 0.95rem;
-  }
-  .split-column + .split-column {
-    padding-inline-start: 0.95rem;
-  }
-  .split-chip-list {
-    gap: 0.32rem;
-  }
-  .split-chip {
-    font-size: 0.675rem;
-    padding: 0.38rem 0.62rem;
+  .split-credentials {
+    font-size: 0.82rem;
   }
   .split-social {
     gap: 0.3rem;
   }
   .split-social .btn-secondary,
   .split-social .btn-ghost {
-    min-block-size: 1.95rem;
-    padding: 0.3rem 0.56rem;
+    min-block-size: 1.98rem;
+    padding: 0.32rem 0.56rem;
     font-size: 0.73rem;
   }
+  .split-body {
+    gap: clamp(1.2rem, 2.6vh, 1.65rem);
+    padding: clamp(2rem, 4.2vh, 2.65rem) clamp(1.75rem, 2.8vw, 2.35rem) clamp(1.45rem, 3vh, 2rem);
+  }
+  .split-bio-group {
+    gap: 0.65rem;
+  }
+  .split-lead {
+    font-size: 1.2rem;
+  }
+  .split-sublead {
+    font-size: 0.91rem;
+    line-height: 1.56;
+  }
+  .split-columns {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    padding-block-start: clamp(1.1rem, 2.2vh, 1.45rem);
+  }
+  .split-column {
+    padding-inline-end: 1.1rem;
+  }
+  .split-column + .split-column {
+    padding-inline-start: 1.1rem;
+  }
+  .split-column ul:not(.split-chip-list) {
+    gap: 0.5rem;
+  }
+  .split-column ul:not(.split-chip-list) li {
+    font-size: 0.87rem;
+  }
+  .split-chip-list {
+    gap: 0.38rem;
+  }
+  .split-chip {
+    font-size: 0.72rem;
+    padding: 0.4rem 0.66rem;
+  }
   .split-cta {
-    padding-inline: clamp(1.35rem, 2.4vw, 1.85rem);
+    padding: 1.15rem clamp(1.75rem, 2.8vw, 2.35rem) 1.35rem;
+  }
+  .split-cta .btn-primary,
+  .split-cta .btn-exp-page {
+    min-block-size: 2.55rem;
+    padding: 0.46rem 1.35rem;
+    font-size: 0.88rem;
   }
 }
 
-/* Compact Half-Screen Desktop Widths (800px - 919px): stay in crisp 2-col desktop split */
-@media (min-width: 800px) and (max-width: 919px) {
+/* Compact Half-Screen Desktop Widths (800px - 959px): stay in crisp 2-col desktop split */
+@media (min-width: 800px) and (max-width: 959px) {
   .split-canvas {
     padding-inline: clamp(0.85rem, 2.4vw, 1.5rem);
   }
   .split-folio {
-    grid-template-columns: 16.5rem minmax(0, 1fr);
+    border-radius: 1.35rem;
+    grid-template-columns: clamp(16.75rem, 32%, 18rem) minmax(0, 1fr);
   }
   .split-aside {
-    padding: 1.5rem 0.45rem;
-    gap: 1rem;
+    padding: clamp(1.75rem, 3.6vh, 2.35rem) 0.55rem;
+    gap: 1.15rem;
+  }
+  .split-profile {
+    gap: 0.9rem;
   }
   .split-portrait-frame {
-    width: 8.5rem;
+    width: 9.25rem;
+    padding: 5px;
   }
   .split-name {
-    font-size: 1.32rem;
+    font-size: 1.36rem;
   }
   .split-role {
-    font-size: 0.86rem;
+    font-size: 0.88rem;
   }
   .split-credentials {
-    font-size: 0.76rem;
+    font-size: 0.78rem;
   }
   .split-social {
-    gap: 0.24rem;
+    gap: 0.28rem;
   }
   .split-social .btn-secondary,
   .split-social .btn-ghost {
-    min-block-size: 1.85rem;
-    padding: 0.26rem 0.44rem;
-    font-size: 0.7rem;
-    gap: 0.24rem;
+    min-block-size: 1.9rem;
+    padding: 0.28rem 0.48rem;
+    font-size: 0.72rem;
+    gap: 0.26rem;
   }
   .split-social .utility-icon {
     width: 12px;
     height: 12px;
   }
   .split-body {
-    padding: 1.4rem 1.35rem 1.05rem;
-    gap: 0.95rem;
+    padding: clamp(1.75rem, 3.6vh, 2.3rem) 1.45rem clamp(1.25rem, 2.6vh, 1.65rem);
+    gap: 1.1rem;
+  }
+  .split-bio-group {
+    gap: 0.55rem;
   }
   .split-lead {
-    font-size: 1.04rem;
+    font-size: 1.08rem;
   }
   .split-sublead {
-    font-size: 0.85rem;
+    font-size: 0.86rem;
+    line-height: 1.52;
   }
   .split-columns {
     grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+    padding-block-start: 1rem;
   }
   .split-column {
-    padding-inline-end: 0.75rem;
+    padding-inline-end: 0.8rem;
   }
   .split-column + .split-column {
-    padding-inline-start: 0.8rem;
+    padding-inline-start: 0.85rem;
+  }
+  .split-column h2 {
+    margin-bottom: 0.65rem;
+    font-size: 0.68rem;
+  }
+  .split-column ul:not(.split-chip-list) {
+    gap: 0.42rem;
   }
   .split-column ul:not(.split-chip-list) li {
-    font-size: 0.81rem;
+    font-size: 0.82rem;
+  }
+  .split-chip-list {
+    gap: 0.32rem;
+  }
+  .split-chip {
+    font-size: 0.68rem;
+    padding: 0.36rem 0.6rem;
   }
   .split-cta {
-    padding: 0.95rem 1.35rem;
-    gap: 0.55rem;
+    padding: 1rem 1.45rem 1.15rem;
+    gap: 0.6rem;
   }
   .split-cta .btn-primary,
   .split-cta .btn-exp-page {
-    min-block-size: 2.3rem;
-    padding: 0.38rem 1rem;
-    font-size: 0.82rem;
+    min-block-size: 2.35rem;
+    padding: 0.4rem 1.1rem;
+    font-size: 0.83rem;
   }
 }
 
-/* Short Desktop / Laptop Heights (e.g., 1024x680, 1280x720, 1440x480): proportional tightening */
-@media (max-height: 750px) and (min-width: 800px) {
+/* Mid-Height Wide Laptops (e.g., 1366x668, 1536x724 at 125% Windows scaling, 1440x700):
+   keep a rich Refined-scale cardbox (~485-510px tall, 0px scroll) instead of collapsing small */
+@media (min-width: 960px) and (min-height: 600px) and (max-height: 739px) {
+  .split-canvas {
+    padding-block: 1.15rem;
+  }
+  .split-folio {
+    width: min(100%, 68rem);
+  }
   .split-portrait-frame {
-    width: 8.75rem;
+    width: clamp(10.5rem, 15.5vh, 11.75rem);
+    padding: 5px;
   }
   .split-aside {
-    gap: 1rem;
-    padding-block: 1.4rem;
+    gap: 1.35rem;
+    padding-block: 2rem;
   }
   .split-profile {
-    gap: 0.8rem;
+    gap: 0.95rem;
+  }
+  .split-name {
+    font-size: clamp(1.5rem, 1.8vw, 1.68rem);
   }
   .split-body {
-    gap: 0.85rem;
-    padding-block: 1.35rem 0.95rem;
+    gap: 1.35rem;
+    padding-block: 2rem 1.55rem;
+  }
+  .split-bio-group {
+    gap: 0.6rem;
+  }
+  .split-lead {
+    font-size: clamp(1.16rem, 1.35vw, 1.28rem);
+  }
+  .split-sublead {
+    font-size: clamp(0.89rem, 0.98vw, 0.95rem);
+    line-height: 1.56;
+  }
+  .split-columns {
+    padding-block-start: 1.2rem;
+  }
+  .split-column h2 {
+    margin-bottom: 0.7rem;
+  }
+  .split-column ul:not(.split-chip-list) {
+    gap: 0.5rem;
   }
   .split-cta {
-    padding-block: 0.95rem;
+    padding-block: 1.1rem 1.25rem;
+  }
+  .split-cta .btn-primary,
+  .split-cta .btn-exp-page {
+    min-block-size: 2.55rem;
+    padding: 0.46rem 1.35rem;
+    font-size: 0.88rem;
+  }
+}
+
+/* Short Desktop Windows (436px - 599px tall, e.g., 1280x560, 1440x520): compact zero-scroll fit */
+@media (min-width: 800px) and (max-height: 599px) {
+  .split-canvas {
+    padding-block: 0.85rem;
+  }
+  .split-folio {
+    width: min(100%, 66rem);
+    border-radius: 1.35rem;
+  }
+  .split-portrait-frame {
+    width: 8.75rem;
+    padding: 4px;
+  }
+  .split-aside {
+    gap: 0.95rem;
+    padding-block: 1.35rem;
+  }
+  .split-profile {
+    gap: 0.72rem;
+  }
+  .split-name {
+    font-size: 1.42rem;
+  }
+  .split-role {
+    font-size: 0.88rem;
+  }
+  .split-credentials {
+    font-size: 0.78rem;
+  }
+  .split-social .btn-secondary,
+  .split-social .btn-ghost {
+    min-block-size: 1.95rem;
+    padding: 0.3rem 0.62rem;
+    font-size: 0.74rem;
+  }
+  .split-body {
+    gap: 0.9rem;
+    padding-block: 1.35rem 1rem;
+  }
+  .split-bio-group {
+    gap: 0.42rem;
+  }
+  .split-lead {
+    font-size: 1.08rem;
+    line-height: 1.42;
+  }
+  .split-sublead {
+    font-size: 0.86rem;
+    line-height: 1.48;
+  }
+  .split-columns {
+    padding-block-start: 0.9rem;
+  }
+  .split-column h2 {
+    margin-bottom: 0.55rem;
+    font-size: 0.68rem;
+  }
+  .split-column ul:not(.split-chip-list) {
+    gap: 0.38rem;
+  }
+  .split-column ul:not(.split-chip-list) li {
+    font-size: 0.83rem;
+  }
+  .split-chip-list {
+    gap: 0.34rem;
+  }
+  .split-chip {
+    font-size: 0.7rem;
+    padding: 0.36rem 0.64rem;
+  }
+  .split-cta {
+    padding-block: 0.9rem;
+  }
+  .split-cta .btn-primary,
+  .split-cta .btn-exp-page {
+    min-block-size: 2.35rem;
+    padding: 0.4rem 1.15rem;
+    font-size: 0.83rem;
   }
 }
 
@@ -676,6 +854,42 @@
   .split-social .btn-ghost {
     padding: 0.34rem 0.74rem;
     font-size: 0.78rem;
+  }
+}
+
+/* Tall Portrait Tablets (640px - 799px wide & >= 860px tall, e.g., iPad 768x1024): generous editorial presence */
+@media (min-width: 640px) and (max-width: 799px) and (min-height: 860px) {
+  .split-folio {
+    width: min(100%, 45.5rem);
+    border-radius: 1.45rem;
+  }
+  .split-aside {
+    gap: 1.15rem;
+    padding: 2.15rem 2rem 1.75rem;
+  }
+  .split-portrait-frame {
+    width: 9.25rem;
+    padding: 5px;
+  }
+  .split-name {
+    font-size: 1.65rem;
+  }
+  .split-bio-group {
+    gap: 0.62rem;
+    padding: 1.85rem 2.25rem 1.45rem;
+  }
+  .split-lead {
+    font-size: 1.18rem;
+  }
+  .split-sublead {
+    font-size: 0.93rem;
+  }
+  .split-columns {
+    margin-inline: 2.25rem;
+    padding-block: 1.45rem 1.75rem;
+  }
+  .split-cta {
+    padding: 1.25rem 1.75rem 1.4rem;
   }
 }
 

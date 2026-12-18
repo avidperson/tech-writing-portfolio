@@ -21,7 +21,7 @@
   --bg-surface: light-dark(#ffffff, #1b1e26);
   --bg-subtle: light-dark(#eef1f6, #242834);
   --bg-stage: light-dark(#f6f8fb, #151820);
-  --bg-header: light-dark(#ffffff, #20242e);
+  --bg-header: light-dark(#edf1f7, #20242e);
   --shadow-header: inset 0 -1px 0 light-dark(rgb(17 19 24 / 0.16), rgb(255 255 255 / 0.08));
 
   --text-primary: light-dark(#111318, #f4f4f5);
