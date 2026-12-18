@@ -556,12 +556,23 @@
     return window.innerHeight;
   }
 
+  function isMobileDevice() {
+    if (navigator.userAgentData && typeof navigator.userAgentData.mobile === "boolean") {
+      return navigator.userAgentData.mobile;
+    }
+    const coarseTouch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
+    if (!coarseTouch) return false;
+    const smallPhysicalScreen = Math.min(window.screen.width || 9999, window.screen.height || 9999) <= 600;
+    const mobileUA = /Android|iPhone|iPod|Mobile/i.test(navigator.userAgent || "");
+    return smallPhysicalScreen || mobileUA;
+  }
+
   function isDesktopPointer() {
-    return (
-      window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
-      window.innerWidth >= 560 &&
-      !(window.innerHeight <= 435 && window.innerWidth / Math.max(1, window.innerHeight) >= 1.6)
-    );
+    return !isMobileDevice() && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  }
+
+  function syncDeviceClass() {
+    document.documentElement.classList.toggle("is-mobile-device", isMobileDevice());
   }
 
   function bindPillDrag(railEl, winEl) {
@@ -658,11 +669,8 @@
 
     if (contentRect) {
       const gutterCenter = Math.max(8, contentRect.left / 2);
-      const isNonMobile =
-        winW >= 560 &&
-        !(viewportH <= 435 && winW / Math.max(1, viewportH) >= 1.6);
       const maxContentGap = 36;
-      const railCenterX = isNonMobile
+      const railCenterX = !isMobileDevice()
         ? Math.max(gutterCenter, contentRect.left - maxContentGap)
         : gutterCenter;
       railEl.style.setProperty("--rail-center-x", `${railCenterX.toFixed(2)}px`);
@@ -1242,12 +1250,16 @@
       "(max-height: 435px)",
       "(max-height: 639px)",
       "(min-height: 820px)",
-      "(min-aspect-ratio: 16/10)"
+      "(min-aspect-ratio: 16/10)",
+      "(hover: none) and (pointer: coarse)"
     ];
     for (const query of watchedBreakpoints) {
       const mql = window.matchMedia(query);
       if (typeof mql.addEventListener === "function") {
-        mql.addEventListener("change", syncViewportState);
+        mql.addEventListener("change", () => {
+          syncDeviceClass();
+          syncViewportState();
+        });
       }
     }
 
@@ -1665,6 +1677,7 @@
   }
 
   async function init() {
+    syncDeviceClass();
     bindEvents();
 
     if (dom.pageType === "error") {

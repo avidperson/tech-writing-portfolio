@@ -638,6 +638,12 @@ body.is-rail-dragging .vertical-progress-rail .v-progress-track {
   width: 0.4375rem;
 }
 
+@media (max-width: 559px), (min-width: 560px) and (max-height: 435px) and (min-aspect-ratio: 16/10) {
+  body.is-rail-dragging .vertical-progress-rail .v-progress-track {
+    width: 0.36rem;
+  }
+}
+
 body.is-rail-dragging .v-progress-window.is-draggable {
   cursor: grabbing;
 }
@@ -2165,36 +2171,25 @@ body.about-body.is-about-scrollable .split-canvas {
         0 20px 38px -14px color-mix(in srgb, var(--motif-accent) 22%, transparent);
     }
 
-  .v-progress-window.is-draggable {
+  html:not(.is-mobile-device) .v-progress-window.is-draggable {
       pointer-events: auto;
       cursor: grab;
     }
 
-  .v-progress-window.is-draggable::after {
+  html:not(.is-mobile-device) .v-progress-window.is-draggable::after {
       content: "";
       position: absolute;
       inset-inline: -7px;
       inset-block: -2px;
     }
 
-  .vertical-progress-rail:has(.v-progress-window.is-draggable:hover) .v-progress-track {
+  html:not(.is-mobile-device) .vertical-progress-rail:has(.v-progress-window.is-draggable:hover) .v-progress-track {
       width: 0.4375rem;
     }
 
   @media (max-width: 559px), (min-width: 560px) and (max-height: 435px) and (min-aspect-ratio: 16/10) {
-    .v-progress-window.is-draggable {
-      pointer-events: none;
-      cursor: default;
-    }
-
-    .vertical-progress-rail:has(.v-progress-window.is-draggable:hover) .v-progress-track {
-      width: 0.22rem;
-    }
-  }
-
-  @media (min-width: 560px) and (max-height: 435px) and (min-aspect-ratio: 16/10) {
-    .vertical-progress-rail:has(.v-progress-window.is-draggable:hover) .v-progress-track {
-      width: 0.24rem;
+    html:not(.is-mobile-device) .vertical-progress-rail:has(.v-progress-window.is-draggable:hover) .v-progress-track {
+      width: 0.36rem;
     }
   }
 
