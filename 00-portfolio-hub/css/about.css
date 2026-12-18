@@ -350,8 +350,9 @@
   letter-spacing: 0.015em;
   padding: 0.42rem 0.7rem;
   border-radius: var(--radius-pill);
-  background-color: var(--bg-subtle);
+  background: linear-gradient(180deg, var(--chip-top) 0%, var(--chip-bot) 100%);
   border: 1px solid var(--border-hairline);
+  box-shadow: var(--chip-rim);
   color: var(--text-secondary);
 }
 

@@ -747,19 +747,21 @@ body.is-rail-dragging .v-progress-tip {
   line-height: 1;
   padding: 0.44rem 0.8rem;
   border-radius: var(--radius-pill);
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-hairline);
+  background: linear-gradient(180deg, var(--chip-top) 0%, var(--chip-bot) 100%);
+  border: 1px solid var(--border-solid);
+  box-shadow: var(--chip-rim);
   font-size: 0.76rem;
-  font-weight: 650;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
   color: var(--text-secondary);
   white-space: nowrap;
 }
 
 .exp-date-pill.is-primary {
-  background-color: var(--accent-soft);
-  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+  background: linear-gradient(180deg, var(--core-whisper) 0%, var(--accent-soft) 100%);
+  border-color: var(--core-bd);
   color: var(--accent);
+  box-shadow: var(--chip-rim);
 }
 
 .exp-card-body {
@@ -820,8 +822,9 @@ body.is-rail-dragging .v-progress-tip {
   letter-spacing: 0.015em;
   padding: 0.4rem 0.68rem;
   border-radius: var(--radius-pill);
-  background-color: var(--bg-subtle);
+  background: linear-gradient(180deg, var(--chip-top) 0%, var(--chip-bot) 100%);
   border: 1px solid var(--border-hairline);
+  box-shadow: var(--chip-rim);
   color: var(--text-secondary);
 }
 
@@ -981,13 +984,14 @@ body.is-rail-dragging .v-progress-tip {
 .project-group-count {
   margin-inline-start: auto;
   font-size: 0.76rem;
-  font-weight: 600;
+  font-weight: 650;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
-  padding: 0.16rem 0.52rem;
+  padding: 0.18rem 0.54rem;
   border-radius: var(--radius-pill);
-  background-color: var(--bg-subtle);
+  background: linear-gradient(180deg, var(--chip-top) 0%, var(--chip-bot) 100%);
   border: 1px solid var(--border-hairline);
+  box-shadow: var(--chip-rim);
 }
 
 .project-group-desc {
@@ -1003,30 +1007,31 @@ body.is-rail-dragging .v-progress-tip {
   justify-content: center;
   line-height: 1;
   font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  padding: 0.3rem 0.6rem;
+  font-weight: 650;
+  letter-spacing: 0.025em;
+  padding: 0.3rem 0.64rem;
   border-radius: var(--radius-pill);
   border: 1px solid transparent;
+  box-shadow: var(--chip-rim), 0 1px 2px var(--chip-drop);
   white-space: nowrap;
 }
 
 .provenance-pill.is-core {
-  background-color: var(--accent-soft);
+  background: linear-gradient(180deg, var(--core-whisper) 0%, var(--accent-soft) 100%);
   color: var(--accent);
-  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+  border-color: var(--core-bd);
 }
 
 .provenance-pill.is-build {
-  background-color: light-dark(rgb(13 148 136 / 0.11), rgb(45 212 191 / 0.14));
-  color: light-dark(#0f766e, #5eead4);
-  border-color: light-dark(rgb(13 148 136 / 0.28), rgb(45 212 191 / 0.3));
+  background: linear-gradient(180deg, var(--build-whisper) 0%, var(--build-soft) 100%);
+  color: var(--build-color);
+  border-color: var(--build-bd);
 }
 
 .provenance-pill.is-learning {
-  background-color: light-dark(rgb(180 83 9 / 0.10), rgb(251 191 36 / 0.14));
-  color: light-dark(#9a4408, #fcd34d);
-  border-color: light-dark(rgb(180 83 9 / 0.28), rgb(251 191 36 / 0.30));
+  background: linear-gradient(180deg, var(--learn-whisper) 0%, var(--learn-soft) 100%);
+  color: var(--learn-color);
+  border-color: var(--learn-bd);
 }
 
 @media (max-width: 559px) {
@@ -1151,17 +1156,40 @@ body.is-rail-dragging .v-progress-tip {
 }
 
 .featured-badge {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.24rem;
   text-align: center;
   line-height: 1;
-  font-size: 0.66rem;
+  font-size: 0.625rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 0.28rem 0.52rem;
+  padding: 0.28rem 0.56rem;
   border-radius: var(--radius-pill);
-  background-color: var(--accent-soft);
+  background: linear-gradient(180deg, var(--core-whisper) 0%, var(--accent-soft) 100%);
+  border: 1px solid var(--core-bd);
+  box-shadow: var(--chip-rim);
   color: var(--accent);
+}
+
+.featured-badge::before {
+  content: "✦";
+  font-size: 0.6rem;
+  line-height: 1;
+}
+
+.project-card[data-provenance="build"] .featured-badge {
+  background: linear-gradient(180deg, var(--build-whisper) 0%, var(--build-soft) 100%);
+  border-color: var(--build-bd);
+  color: var(--build-color);
+}
+
+.project-card[data-provenance="learning"] .featured-badge {
+  background: linear-gradient(180deg, var(--learn-whisper) 0%, var(--learn-soft) 100%);
+  border-color: var(--learn-bd);
+  color: var(--learn-color);
 }
 
 .card-category {
@@ -1223,8 +1251,9 @@ body.is-rail-dragging .v-progress-tip {
   letter-spacing: 0.015em;
   padding: 0.4rem 0.68rem;
   border-radius: var(--radius-pill);
-  background-color: var(--bg-subtle);
+  background: linear-gradient(180deg, var(--chip-top) 0%, var(--chip-bot) 100%);
   border: 1px solid var(--border-hairline);
+  box-shadow: var(--chip-rim);
   color: var(--text-secondary);
 }
 
@@ -1333,18 +1362,20 @@ body.is-rail-dragging .v-progress-tip {
   text-align: center;
   line-height: 1;
   gap: 0.35rem;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
-  padding: 0.34rem 0.65rem;
+  padding: 0.32rem 0.66rem;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-medium);
-  background-color: var(--bg-subtle);
+  background: linear-gradient(180deg, var(--chip-top) 0%, var(--chip-bot) 100%);
+  box-shadow: var(--chip-rim);
   color: var(--text-secondary);
 }
 
 .status-pill.is-live {
   border-color: var(--status-live-border);
-  background-color: var(--status-live-bg);
+  background: linear-gradient(180deg, var(--live-whisper) 0%, var(--status-live-bg) 100%);
+  box-shadow: var(--chip-rim);
   color: var(--status-live-text);
 }
 
@@ -1420,17 +1451,28 @@ body.is-modal-open {
 }
 
 .meta-chip {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.24rem;
   text-align: center;
   line-height: 1;
-  font-size: 0.6875rem;
+  font-size: 0.65rem;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  padding: 0.34rem 0.64rem;
+  padding: 0.32rem 0.62rem;
   border-radius: var(--radius-pill);
-  background-color: var(--accent-soft);
+  background: linear-gradient(180deg, var(--core-whisper) 0%, var(--accent-soft) 100%);
+  border: 1px solid var(--core-bd);
+  box-shadow: var(--chip-rim);
   color: var(--accent);
+}
+
+.meta-chip::before {
+  content: "✦";
+  font-size: 0.6rem;
+  line-height: 1;
 }
 
 .modal-close-btn {

@@ -77,6 +77,27 @@
   --status-live-text: light-dark(#166534, #bbf7d0);
   --status-live-border: light-dark(#86efac, #15803d);
 
+  /* Option B: Sculpted Soft Tonal Pills & Chips (999px Full Pill) */
+  --chip-top: light-dark(#ffffff, #1f222b);
+  --chip-bot: light-dark(#f4f6fa, #181a21);
+  --chip-rim: inset 0 1px 0 light-dark(#ffffff, rgb(255 255 255 / 0.06));
+  --chip-drop: light-dark(rgb(17 19 24 / 0.03), rgb(0 0 0 / 0.24));
+
+  --core-whisper: light-dark(rgb(37 99 235 / 0.045), rgb(122 162 247 / 0.07));
+  --core-bd: light-dark(rgb(37 99 235 / 0.26), rgb(122 162 247 / 0.30));
+
+  --build-color: light-dark(#0f766e, #5eead4);
+  --build-whisper: light-dark(rgb(15 118 110 / 0.045), rgb(45 212 191 / 0.07));
+  --build-soft: light-dark(rgb(15 118 110 / 0.10), rgb(45 212 191 / 0.14));
+  --build-bd: light-dark(rgb(15 118 110 / 0.26), rgb(45 212 191 / 0.30));
+
+  --learn-color: light-dark(#a84d08, #fcd34d);
+  --learn-whisper: light-dark(rgb(168 77 8 / 0.045), rgb(251 191 36 / 0.07));
+  --learn-soft: light-dark(rgb(168 77 8 / 0.10), rgb(251 191 36 / 0.14));
+  --learn-bd: light-dark(rgb(168 77 8 / 0.26), rgb(251 191 36 / 0.30));
+
+  --live-whisper: light-dark(rgb(22 163 74 / 0.07), rgb(74 222 128 / 0.09));
+
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
 
   --max-width: 66rem;
