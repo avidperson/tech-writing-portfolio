@@ -514,8 +514,10 @@
   let railDragState = null;
 
   function getLiveViewportHeight() {
-    if (window.visualViewport && window.visualViewport.height > 0) {
-      return window.visualViewport.height;
+    const vv = window.visualViewport;
+    // Ignore visualViewport height shrink during pinch-zoom (scale > 1), since position:fixed stays anchored to the layout viewport
+    if (vv && vv.height > 0 && (!vv.scale || vv.scale <= 1.02)) {
+      return vv.height;
     }
     return window.innerHeight;
   }
