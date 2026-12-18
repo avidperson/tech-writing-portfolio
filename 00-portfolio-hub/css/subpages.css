@@ -642,21 +642,21 @@ body.is-rail-dragging .v-progress-tip {
   opacity: 0;
 }
 
-/* Symmetric left/right content spacing — rail X center is dynamically locked to gutter midpoint */
+/* Symmetric left/right content spacing present from first paint (zero CLS when rail initializes) */
 @media (max-width: 1319px) {
-  .subpage-body[data-page="samples"].has-progress-rail .subpage-main {
+  .subpage-body[data-page="samples"] .subpage-main {
     padding-inline: 1.55rem;
   }
 }
 
 @media (max-width: 979px) {
-  .subpage-body[data-page="experience"].has-progress-rail .subpage-main {
+  .subpage-body[data-page="experience"] .subpage-main {
     padding-inline: 1.55rem;
   }
 }
 
 @media (max-width: 600px) {
-  .subpage-body.has-progress-rail .subpage-main {
+  .subpage-body .subpage-main {
     padding-inline: 1.25rem;
   }
 }
@@ -674,7 +674,7 @@ body.is-rail-dragging .v-progress-tip {
     width: 0.22rem;
   }
 
-  .subpage-body.has-progress-rail .subpage-main {
+  .subpage-body .subpage-main {
     padding-inline: 0.95rem;
   }
 }
@@ -692,7 +692,7 @@ body.is-rail-dragging .v-progress-tip {
     width: 0.24rem;
   }
 
-  .subpage-body.has-progress-rail .subpage-main {
+  .subpage-body .subpage-main {
     padding-inline-start: calc(1.15rem + env(safe-area-inset-left, 0px));
     padding-inline-end: calc(1.15rem + env(safe-area-inset-right, 0px));
   }

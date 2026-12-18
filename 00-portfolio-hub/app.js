@@ -498,42 +498,42 @@
     if (!document.body) return;
     if (document.body.classList.contains("is-modal-open")) return;
 
+    const docEl = document.documentElement;
+    const viewportH = getLiveViewportHeight();
+    const scrollTop = window.scrollY || docEl.scrollTop || 0;
+
     // On About Me, add bottom clearance for Back-to-Top only when content naturally overflows the viewport
+    let folioRect = null;
     if (dom.pageType === "about" && dom.splitFolio) {
       const canvasStyle = dom.splitCanvas ? getComputedStyle(dom.splitCanvas) : null;
       const topPad = canvasStyle ? parseFloat(canvasStyle.paddingTop) || 0 : 0;
       const naturalHeight = dom.splitFolio.offsetHeight + topPad * 2;
       const aboutScrollable = naturalHeight - window.innerHeight > 24;
+      folioRect = dom.splitFolio.getBoundingClientRect();
       document.body.classList.toggle("is-about-scrollable", aboutScrollable);
     }
 
-    // Update header progress rail visibility first so fade math uses final layout scrollHeight
+    // Batch layout reads before style/class writes inside the rail updaters
+    let layoutInfo = null;
     if (dom.pageType === "samples") {
-      updateSectionProgressRail();
+      layoutInfo = updateSectionProgressRail();
     } else if (dom.pageType === "experience") {
-      updateExperienceProgressRail();
+      layoutInfo = updateExperienceProgressRail();
     }
 
-    const docEl = document.documentElement;
-    const viewportH = getLiveViewportHeight();
-    const scrollTop = window.scrollY || docEl.scrollTop || 0;
-    const maxScroll = Math.max(0, docEl.scrollHeight - docEl.clientHeight);
+    const maxScroll = layoutInfo
+      ? layoutInfo.docMaxScroll
+      : Math.max(0, docEl.scrollHeight - docEl.clientHeight);
 
     let hasTopFade = scrollTop > 8;
     let hasBottomFade = maxScroll - scrollTop > 8;
 
-    if (dom.pageType === "samples" || dom.pageType === "experience") {
-      const contentEl = dom.pageType === "samples" ? dom.catalogGroups : dom.expCardList;
-      if (contentEl) {
-        const rect = contentEl.getBoundingClientRect();
-        const headerBottom = dom.stickyHeader ? dom.stickyHeader.getBoundingClientRect().bottom : 0;
-        hasTopFade = scrollTop > 4 && rect.top < headerBottom + 4;
-        hasBottomFade = maxScroll - scrollTop > 4 && rect.bottom > viewportH + 4;
-      }
-    } else if (dom.pageType === "about" && dom.splitFolio) {
-      const rect = dom.splitFolio.getBoundingClientRect();
-      hasTopFade = scrollTop > 4 && rect.top < 4;
-      hasBottomFade = maxScroll - scrollTop > 4 && rect.bottom > viewportH + 4;
+    if (layoutInfo && layoutInfo.contentRect) {
+      hasTopFade = scrollTop > 4 && layoutInfo.contentRect.top < layoutInfo.headerBottom + 4;
+      hasBottomFade = maxScroll - scrollTop > 4 && layoutInfo.contentRect.bottom > viewportH + 4;
+    } else if (dom.pageType === "about" && folioRect) {
+      hasTopFade = scrollTop > 4 && folioRect.top < 4;
+      hasBottomFade = maxScroll - scrollTop > 4 && folioRect.bottom > viewportH + 4;
     }
 
     document.body.classList.toggle("has-fade-top", hasTopFade);
@@ -631,17 +631,15 @@
     winEl.addEventListener("pointercancel", endDrag);
   }
 
-  function syncVerticalRailGeometry(railEl, contentEl) {
-    if (!railEl) return { headerBottom: 0, viewportH: getLiveViewportHeight() };
+  function applyVerticalRailGeometry(railEl, { headerBottom, viewportH, winW, contentRect }) {
+    if (!railEl) return;
 
-    const viewportH = getLiveViewportHeight();
-    const headerBottom = dom.stickyHeader ? dom.stickyHeader.getBoundingClientRect().bottom : 0;
     const availH = Math.max(120, viewportH - headerBottom);
 
     let heightPx;
-    if (viewportH <= 435 && window.innerWidth >= 560) {
+    if (viewportH <= 435 && winW >= 560) {
       heightPx = Math.round(Math.min(180, Math.max(100, availH * 0.54)));
-    } else if (window.innerWidth <= 559) {
+    } else if (winW <= 559) {
       heightPx = Math.round(Math.min(310, Math.max(150, availH * 0.44)));
     } else {
       heightPx = Math.round(Math.min(380, Math.max(180, availH * 0.52)));
@@ -659,12 +657,11 @@
     }
     lastViewportHeight = viewportH;
 
-    if (contentEl) {
-      const contentRect = contentEl.getBoundingClientRect();
+    if (contentRect) {
       const gutterCenter = Math.max(8, contentRect.left / 2);
       const isNonMobile =
-        window.innerWidth >= 560 &&
-        !(viewportH <= 435 && window.innerWidth / Math.max(1, viewportH) >= 1.6);
+        winW >= 560 &&
+        !(viewportH <= 435 && winW / Math.max(1, viewportH) >= 1.6);
       const maxContentGap = 36;
       const railCenterX = isNonMobile
         ? Math.max(gutterCenter, contentRect.left - maxContentGap)
@@ -674,35 +671,39 @@
 
     railEl.style.setProperty("--rail-top", `${topPx}px`);
     railEl.style.setProperty("--rail-height", `${heightPx}px`);
-
-    return { headerBottom, viewportH };
   }
 
   function updateExperienceProgressRail() {
-    if (!dom.pageProgressRail) return;
+    if (!dom.pageProgressRail) return null;
     const trail = dom.pageProgressRail.querySelector(".v-progress-trail");
     const win = dom.pageProgressRail.querySelector(".v-progress-window");
     const target = dom.expCardList || document.getElementById("main-content");
-    if (!trail || !win || !target) return;
+    if (!trail || !win || !target) return null;
 
     bindPillDrag(dom.pageProgressRail, win);
 
+    // Phase 1: Batch all layout reads before any DOM writes
     const docEl = document.documentElement;
     const viewportH = getLiveViewportHeight();
-    const maxScroll = Math.max(0, docEl.scrollHeight - viewportH);
+    const winW = window.innerWidth;
+    const scrollH = docEl.scrollHeight;
+    const docMaxScroll = Math.max(0, scrollH - docEl.clientHeight);
+    const maxScroll = Math.max(0, scrollH - viewportH);
+    const headerBottom = dom.stickyHeader ? dom.stickyHeader.getBoundingClientRect().bottom : 0;
+    const rect = target.getBoundingClientRect();
     const shouldShow = maxScroll > 24;
 
+    // Phase 2: Batch all DOM writes
     dom.pageProgressRail.hidden = !shouldShow;
     if (document.body) {
       document.body.classList.toggle("has-progress-rail", shouldShow);
     }
-    if (!shouldShow) return;
+    if (!shouldShow) return { headerBottom, contentRect: rect, docMaxScroll };
 
-    const { headerBottom } = syncVerticalRailGeometry(dom.pageProgressRail, target);
+    applyVerticalRailGeometry(dom.pageProgressRail, { headerBottom, viewportH, winW, contentRect: rect });
     const viewTop = headerBottom;
     const viewBottom = viewportH;
 
-    const rect = target.getBoundingClientRect();
     const rectH = Math.max(1, rect.height);
     const visStart = Math.max(rect.top, viewTop);
     const visEnd = Math.min(rect.bottom, viewBottom);
@@ -727,20 +728,22 @@
       win.classList.remove("is-draggable");
       dom.pageProgressRail.setAttribute("aria-valuenow", rect.bottom <= viewTop ? "100" : "0");
     }
+
+    return { headerBottom, contentRect: rect, docMaxScroll };
   }
 
-  function buildSectionProgressRail() {
+  function buildSectionProgressRail({ deferMeasure = false } = {}) {
     if (dom.pageType !== "samples" || !dom.sectionProgressRail || !dom.catalogGroups) return;
 
     const sections = Array.from(dom.catalogGroups.querySelectorAll(".project-group"));
-    dom.sectionProgressRail.replaceChildren();
-
     if (sections.length === 0) {
+      dom.sectionProgressRail.replaceChildren();
       dom.sectionProgressRail.hidden = true;
       if (document.body) document.body.classList.remove("has-progress-rail");
       return;
     }
 
+    const frag = document.createDocumentFragment();
     sections.forEach((section, idx) => {
       const key = section.dataset.provenance || "core";
       const title = section.dataset.groupTitle || "Projects";
@@ -771,46 +774,56 @@
       tip.textContent = title;
 
       seg.append(track, tip);
-      dom.sectionProgressRail.appendChild(seg);
+      frag.appendChild(seg);
     });
 
-    updateSectionProgressRail();
+    dom.sectionProgressRail.replaceChildren(frag);
+    if (!deferMeasure) {
+      syncViewportState();
+    }
   }
 
   function updateSectionProgressRail() {
-    if (!dom.sectionProgressRail || !dom.catalogGroups) return;
-    if (document.body && document.body.classList.contains("is-modal-open")) return;
+    if (!dom.sectionProgressRail || !dom.catalogGroups) return null;
+    if (document.body && document.body.classList.contains("is-modal-open")) return null;
 
     const sections = Array.from(dom.catalogGroups.querySelectorAll(".project-group"));
     const segments = Array.from(dom.sectionProgressRail.querySelectorAll(".v-progress-seg"));
     if (sections.length === 0 || segments.length !== sections.length) {
       dom.sectionProgressRail.hidden = true;
       if (document.body) document.body.classList.remove("has-progress-rail");
-      return;
+      return null;
     }
 
+    // Phase 1: Batch all layout reads before any DOM writes (eliminates forced reflows)
     const docEl = document.documentElement;
     const viewportH = getLiveViewportHeight();
-    const maxScroll = Math.max(0, docEl.scrollHeight - viewportH);
+    const winW = window.innerWidth;
+    const scrollH = docEl.scrollHeight;
+    const docMaxScroll = Math.max(0, scrollH - docEl.clientHeight);
+    const maxScroll = Math.max(0, scrollH - viewportH);
+    const headerBottom = dom.stickyHeader ? dom.stickyHeader.getBoundingClientRect().bottom : 0;
+    const contentRect = dom.catalogGroups.getBoundingClientRect();
+    const sectionRects = sections.map((section) => section.getBoundingClientRect());
     const shouldShow = maxScroll > 24;
 
+    // Phase 2: Batch all DOM writes
     dom.sectionProgressRail.hidden = !shouldShow;
     if (document.body) {
       document.body.classList.toggle("has-progress-rail", shouldShow);
     }
-    if (!shouldShow) return;
+    if (!shouldShow) return { headerBottom, contentRect, docMaxScroll };
 
-    const { headerBottom } = syncVerticalRailGeometry(dom.sectionProgressRail, dom.catalogGroups);
+    applyVerticalRailGeometry(dom.sectionProgressRail, { headerBottom, viewportH, winW, contentRect });
     const viewTop = headerBottom;
     const viewBottom = viewportH;
 
-    sections.forEach((section, idx) => {
+    sectionRects.forEach((rect, idx) => {
       const seg = segments[idx];
       const trail = seg.querySelector(".v-progress-trail");
       const win = seg.querySelector(".v-progress-window");
       if (!trail || !win) return;
 
-      const rect = section.getBoundingClientRect();
       const rectH = Math.max(1, rect.height);
       const visStart = Math.max(rect.top, viewTop);
       const visEnd = Math.min(rect.bottom, viewBottom);
@@ -834,6 +847,8 @@
         win.classList.remove("is-draggable");
       }
     });
+
+    return { headerBottom, contentRect, docMaxScroll };
   }
 
   let viewportSyncRaf = 0;
@@ -912,7 +927,6 @@
 
     const visibleProjects = getVisibleProjects();
     updateFilterCounts(visibleProjects);
-    dom.catalogGroups.replaceChildren();
     dom.catalogGroups.removeAttribute("aria-busy");
 
     const filtered =
@@ -922,6 +936,7 @@
             (p) => Array.isArray(p.tracks) && p.tracks.includes(resolvedTrack)
           );
 
+    const catalogFrag = document.createDocumentFragment();
     let cardIndex = 0;
     for (const group of PROVENANCE_GROUPS) {
       const groupProjects = filtered.filter((p) => (p.provenance || "core") === group.key);
@@ -985,14 +1000,16 @@
       });
 
       section.append(header, grid);
-      dom.catalogGroups.appendChild(section);
+      catalogFrag.appendChild(section);
     }
+
+    dom.catalogGroups.replaceChildren(catalogFrag);
 
     if (updateHash && window.scrollY > 24) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    buildSectionProgressRail();
+    buildSectionProgressRail({ deferMeasure: !updateHash });
     updatePageScrollFades();
     syncViewportState();
   }
@@ -1369,7 +1386,6 @@
   }
 
   function markScrollReady() {
-    updatePageScrollFades();
     requestAnimationFrame(() => {
       updatePageScrollFades();
       requestAnimationFrame(() => {
